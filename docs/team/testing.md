@@ -4,7 +4,8 @@
 
 在仓库根目录运行 `uv run --locked pytest -q`。想单独看题库，加上 `tests/behavior`。Python 和 pytest 只用于开发，使用独立 Skill 无需安装它们。
 
-- [打包检查](../../tests/package/test_standalone_copy.py)实际复制一次，沿入口链接逐一打开同一副本内的文件，核对三份 Markdown 和演讲 PDF。页码与解释是否准确要另查原文。
+- [独立副本检查](../../tests/package/test_standalone_copy.py)实际复制一次，沿入口链接逐一打开同一副本内的文件，核对三份 Markdown 和演讲 PDF。页码与解释是否准确要另查原文。
+- [发行附件检查](../../tests/package/test_release.py)模拟版本错误、缺少附件、下载损坏和误带实验资料。[发布流程](deployment.md)另外用真实压缩包安装和卸载。
 - [题库检查](../../tests/behavior/test_catalog.py)把每道题放到新目录，核对实际输入，再运行工具复现旧命令错误和日报漏行。这里检查复制范围，客户端还能访问什么要在实跑前另查。
 - [验收样例](../../tests/behavior/test_checks.py)会抓住“换个分隔符就好”和“碰巧读到 37 却没试旧命令”等错误。代码样例都是仓库内预先审核过的函数，不能让 pytest 直接执行 Agent 回答中的代码。
 
@@ -33,7 +34,7 @@ uv run --locked python -m tests.behavior.run tests/behavior/experiments/prefligh
 uv run --locked python -m tests.behavior.evaluation.results tests/behavior/runs/check1
 ```
 
-去掉 `--limit 1`、保留同一名字即可继续剩余位置。切到 `agy-check.json` 或 `codex-check.json` 时换个批次名。查看[十次预检结果](experiments/000-client-check/report.md)了解本机可核实的字段。日常 CI 只调用 pytest。
+去掉 `--limit 1`、保留同一名字即可继续剩余位置。切到 `agy-check.json` 或 `codex-check.json` 时换个批次名。查看[十次预检结果](experiments/000-client-check/report.md)了解本机可核实的字段。日常 CI 不启动真实模型。
 
 ### 会写哪些文件
 

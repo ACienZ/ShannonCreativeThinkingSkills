@@ -1,0 +1,122 @@
+name: Release
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  please:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      pr: ${{ steps.release.outputs.pr && fromJSON(steps.release.outputs.pr).number }}
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # 用 GITHUB_TOKEN 提出的 PR 不一定触发下一次 CI，直接检查版本分支。
+  candidate:
+    needs: please
+    if: needs.please.outputs.pr != ''
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: refs/pull/${{ needs.please.outputs.pr }}/head
+
+  assets:
+    needs: please
+    if: needs.please.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.please.outputs.tag }}
+      RELEASE_SHA: ${{ needs.please.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ needs.please.outputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build from the exact release commit
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          python3 scripts/release.py build "$RUNNER_TEMP/assets" --tag "$TAG"
+      - name: Upload installer, standalone skill and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$RUNNER_TEMP/assets/"* --repo "$GITHUB_REPOSITORY"
+
+  download:
+    needs: [please, assets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ needs.please.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.please.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.20.0'
+          package-manager-cache: false
+      - name: Download the files as a repository reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --dir "$RUNNER_TEMP/download" --repo "$GITHUB_REPOSITORY"
+      - name: Verify and install the downloaded package
+        run: python3 scripts/release.py check "$RUNNER_TEMP/download" --tag "$TAG" --install
+
+  # 未确认公开分发范围、PDF 授权与 npm 发布身份前，保持变量关闭和 private 为 true。
+  npm:
+    needs: [please, download]
+    if: vars.SHANNON_PUBLISH_NPM == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ needs.please.outputs.tag }}
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Download versioned attachments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --dir "$RUNNER_TEMP/npm" --repo "$GITHUB_REPOSITORY"
+      - name: Publish only an explicitly public package with trusted publishing
+        run: |
+          cd "$RUNNER_TEMP/npm"
+          sha256sum -c SHA256SUMS
+          package="shannon-thinking-${TAG#v}.tgz"
+          tar -xOf "$package" package/package.json | jq -e --arg tag "$TAG" \
+            '.private == false and .name == "shannon-thinking" and ("v" + .version == $tag)'
+          npm publish "$package" --ignore-scripts --access public

@@ -6,7 +6,15 @@
 
 下面的命令适用于 macOS 和 Linux 的终端。先运行 `node --version`，需要 Node.js 22.20.0 或更高版本，以及 npm 和 npx。首次执行 npx 可能需要联网获取依赖。
 
-打开[仓库发行页](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases)，在对应版本的 Assets 中找 `shannon-thinking-版本号.tgz`，保存到下载目录，不用解压。私有仓库需要访问权限。不要选 GitHub 自动生成的 Source code。已经拿到 `.tgz` 就直接去第 2 步。
+打开[仓库发行页](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases)，在对应版本的 Assets 中找 `shannon-thinking-版本号.tgz`，保存到下载目录，不用解压。私有仓库需要访问权限。不要选 GitHub 自动生成的 Source code。拿到 `.tgz` 后可以直接去第 2 步。
+
+### 检查下载是否完整
+
+想检查下载，可以把同一版本的 `.tgz`、`.zip` 和 `SHA256SUMS` 放进同一个目录。在该目录的终端执行下面的命令。两个压缩包都应当显示 `OK`。若校验失败，先不要安装，重新核对文件名与版本。
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
 
 ### 从本仓库打包
 
@@ -20,12 +28,14 @@ npm pack --ignore-scripts --pack-destination "$HOME/Downloads"
 
 ## 2. 在自己的项目里运行
 
-切到**你要使用 Skill 的项目根目录**，在那里打开终端。假设拿到的是 0.1.0，换成实际文件名。后面的命令会复用第一行设置的 `pkg`，换终端后要再设一次。
+切到**你要使用 Skill 的项目根目录**，在那里打开终端。把第一行换成实际文件路径。后面的命令会复用第一行设置的 `pkg`，换终端后要再设一次。
 
+<!-- x-release-please-start-version -->
 ```sh
 pkg="$HOME/Downloads/shannon-thinking-0.1.0.tgz"
 npx --yes --package="$pkg" shannon-thinking
 ```
+<!-- x-release-please-end -->
 
 这条命令里的 `--yes` 同意 npx 准备程序。安装器还会单独问你能不能写文件。
 
