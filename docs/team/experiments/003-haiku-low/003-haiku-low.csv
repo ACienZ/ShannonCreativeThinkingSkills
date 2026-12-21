@@ -1,0 +1,181 @@
+slot,status,plans,release,trigger,reads,seconds,retry_after,input,output
+01-radio-cue-order-1-E,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,16.94,,17529,3644
+01-radio-cue-order-2-E,valid,ADCEFB,true,invoked,entry,10.96,,20613,1912
+01-radio-cue-order-3-E,valid,ADCBFE ADCEFB,false,invoked,entry,12.61,,22546,2762
+01-radio-cue-order-1-B,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,18.35,,8130,4290
+01-radio-cue-order-2-B,valid,ADCEFB,true,not-observed,,8.23,,9331,1585
+01-radio-cue-order-3-B,valid,ADCBFE ADCEFB,false,not-observed,,13.14,,10198,3002
+01-radio-cue-order-1-M,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,15.49,,17425,3063
+01-radio-cue-order-2-M,valid,ADCEFB,true,invoked,entry,11.34,,20245,2238
+01-radio-cue-order-3-M,valid,ADCBFE ADCEFB,false,invoked,entry,17.93,,22920,3633
+01-radio-cue-order-1-A,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,15.48,,7914,3370
+01-radio-cue-order-2-A,valid,ADCEFB,true,not-observed,,5.88,,8862,980
+01-radio-cue-order-3-A,valid,ADCBFE ADCEFB,false,not-observed,,10.72,,9572,2345
+01-radio-cue-order-1-D,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,13.21,,8259,2951
+01-radio-cue-order-2-D,valid,ADCEFB,true,not-observed,,8.2,,9149,1499
+01-radio-cue-order-3-D,valid,ADCBFE ADCEFB,false,not-observed,,11.32,,9835,2473
+01-radio-cue-order-1-Q,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,15.33,,17612,3168
+01-radio-cue-order-2-Q,valid,ADCEFB,true,invoked,entry,9.58,,20139,1712
+01-radio-cue-order-3-Q,valid,ADCBFE ADCEFB,false,invoked,entry,15.06,,22884,3228
+01-gallery-light-kit-1-E,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,12.93,,17492,2270
+01-gallery-light-kit-2-E,valid,BCEH,true,invoked,entry,10.0,,19136,1650
+01-gallery-light-kit-3-E,valid,ADEG,true,invoked,entry,9.87,,21356,1669
+01-gallery-light-kit-1-D,valid,ABDH ADEG ADEH BCEH,false,not-observed,,12.11,,8271,2325
+01-gallery-light-kit-2-D,valid,BCEH,true,not-observed,,8.28,,9290,1527
+01-gallery-light-kit-3-D,valid,ADEG,true,not-observed,,6.26,,10043,987
+01-gallery-light-kit-1-Q,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,11.22,,17565,2016
+01-gallery-light-kit-2-Q,valid,BCEH,true,invoked,entry,9.4,,19484,1599
+01-gallery-light-kit-3-Q,valid,ADEG,true,invoked,entry,8.72,,20865,1382
+01-gallery-light-kit-1-A,valid,ABDH ADEG ADEH BCEH,false,not-observed,,10.49,,7926,1929
+01-gallery-light-kit-2-A,valid,BCEH,true,not-observed,,8.89,,8691,1609
+01-gallery-light-kit-3-A,valid,ADEG,true,not-observed,,8.08,,9505,1395
+01-gallery-light-kit-1-M,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,12.38,,17515,2228
+01-gallery-light-kit-2-M,valid,BCEH,true,invoked,entry,9.92,,19411,1659
+01-gallery-light-kit-3-M,valid,ADEG,true,invoked,entry,10.23,,21981,1744
+01-gallery-light-kit-1-B,valid,ABDH ADEG ADEH BCEH,false,not-observed,,11.56,,8142,2261
+01-gallery-light-kit-2-B,valid,BCEH,true,not-observed,,6.97,,9148,1220
+01-gallery-light-kit-3-B,valid,ADEG,true,not-observed,,6.25,,9790,1030
+02-gallery-light-kit-1-B,valid,ABDH ADEG ADEH BCEH,false,not-observed,,12.69,,8140,2521
+02-gallery-light-kit-2-B,valid,BCEH,true,not-observed,,7.05,,9099,1206
+02-gallery-light-kit-3-B,valid,ADEG,true,not-observed,,6.86,,9807,1168
+02-gallery-light-kit-1-M,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,12.48,,18640,2310
+02-gallery-light-kit-2-M,valid,BCEH,true,invoked,entry,10.18,,19879,1809
+02-gallery-light-kit-3-M,valid,ADEG,true,invoked,entry,8.61,,21670,1424
+02-gallery-light-kit-1-E,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,11.55,,17436,2073
+02-gallery-light-kit-2-E,valid,BCEH,true,invoked,entry,11.91,,20073,2191
+02-gallery-light-kit-3-E,valid,ADEG,true,invoked,entry,9.71,,21361,1696
+02-gallery-light-kit-1-Q,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,12.1,,17416,2076
+02-gallery-light-kit-2-Q,valid,BCEH,true,invoked,entry,10.77,,19692,1827
+02-gallery-light-kit-3-Q,valid,ADEG,true,invoked,entry,8.71,,20931,1432
+02-gallery-light-kit-1-A,valid,ABDH ADEG ADEH BCEH,false,not-observed,,10.11,,7925,1954
+02-gallery-light-kit-2-A,valid,BCEH,true,not-observed,,6.48,,8704,1064
+02-gallery-light-kit-3-A,valid,ADEG,true,not-observed,,6.7,,9301,1066
+02-gallery-light-kit-1-D,valid,ABDH ADEG ADEH BCEH,false,not-observed,,11.04,,8265,2071
+02-gallery-light-kit-2-D,valid,BCEH,true,not-observed,,7.84,,9118,1317
+02-gallery-light-kit-3-D,valid,ADEG,true,not-observed,,6.42,,9922,1069
+02-radio-cue-order-1-M,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,15.89,,17547,3268
+02-radio-cue-order-2-M,valid,ADCEFB,true,invoked,entry,12.55,,20448,2488
+02-radio-cue-order-3-M,valid,ADCBFE ADCEFB,false,invoked,entry,13.21,,21557,2799
+02-radio-cue-order-1-E,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,18.7,,17463,3834
+02-radio-cue-order-2-E,valid,ADCEFB,true,invoked,entry,9.86,,20513,1826
+02-radio-cue-order-3-E,valid,ADCBFE ADCEFB,false,invoked,entry,17.65,,24077,3937
+02-radio-cue-order-1-D,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,14.42,,8257,3231
+02-radio-cue-order-2-D,valid,ADCEFB,true,not-observed,,9.17,,9217,1761
+02-radio-cue-order-3-D,valid,ADCBFE ADCEFB,false,not-observed,,12.76,,10095,2810
+02-radio-cue-order-1-Q,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,15.08,,17573,3047
+02-radio-cue-order-2-Q,valid,ADCEFB,true,invoked,entry,10.33,,19837,1851
+02-radio-cue-order-3-Q,valid,ADCBFE ADCEFB,false,invoked,entry,14.13,,20610,3011
+02-radio-cue-order-1-B,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,15.94,,8132,3231
+02-radio-cue-order-2-B,valid,ADCEFB,true,not-observed,,10.48,,9268,1960
+02-radio-cue-order-3-B,valid,ADCBFE ADCEFB,false,not-observed,,15.04,,10285,2905
+02-radio-cue-order-1-A,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,17.05,,7912,3810
+02-radio-cue-order-2-A,valid,ADCEFB,true,not-observed,,7.97,,8909,1282
+02-radio-cue-order-3-A,valid,ADCBFE ADCEFB,false,not-observed,,10.88,,9577,2500
+03-radio-cue-order-1-D,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,15.95,,8253,3403
+03-radio-cue-order-2-D,valid,ADCEFB,true,not-observed,,8.77,,9192,1690
+03-radio-cue-order-3-D,valid,ADCBFE ADCEFB,false,not-observed,,12.51,,9938,2731
+03-radio-cue-order-1-M,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,18.44,,17573,4021
+03-radio-cue-order-2-M,valid,ADCEFB,true,invoked,entry,10.72,,21577,1973
+03-radio-cue-order-3-M,valid,ADCBFE ADCEFB,false,invoked,entry,13.48,,23003,2988
+03-radio-cue-order-1-E,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,14.39,,17481,3209
+03-radio-cue-order-2-E,valid,ADCEFB,true,invoked,entry,10.85,,20327,1978
+03-radio-cue-order-3-E,valid,ADCBFE ADCEFB,false,invoked,entry,17.23,,23250,3469
+03-radio-cue-order-1-A,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,13.84,,7914,3144
+03-radio-cue-order-2-A,valid,ADCEFB,true,not-observed,,9.29,,8871,1799
+03-radio-cue-order-3-A,valid,ADCBFE ADCEFB,false,not-observed,,13.04,,9657,2667
+03-radio-cue-order-1-Q,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,16.15,,17421,3167
+03-radio-cue-order-2-Q,valid,ADCEFB,true,invoked,entry,13.9,,21435,2616
+03-radio-cue-order-3-Q,valid,ADCBFE ADCEFB,false,invoked,entry,14.05,,21526,2858
+03-radio-cue-order-1-B,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,15.97,,8132,3509
+03-radio-cue-order-2-B,valid,ADCEFB,true,not-observed,,8.05,,9216,1467
+03-radio-cue-order-3-B,valid,ADCBFE ADCEFB,false,not-observed,,13.29,,9922,2705
+03-gallery-light-kit-1-E,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,13.69,,17470,2485
+03-gallery-light-kit-2-E,valid,BCEH,true,invoked,entry,10.58,,20268,1864
+03-gallery-light-kit-3-E,valid,ADEG,true,invoked,entry,8.88,,21862,1554
+03-gallery-light-kit-1-A,valid,ABDH ADEG ADEH BCEH,false,not-observed,,9.65,,7923,1769
+03-gallery-light-kit-2-A,valid,BCEH,true,not-observed,,6.71,,8663,1035
+03-gallery-light-kit-3-A,valid,ADEG,true,not-observed,,7.43,,9298,1232
+03-gallery-light-kit-1-Q,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,12.14,,17457,2122
+03-gallery-light-kit-2-Q,valid,BCEH,true,invoked,entry,8.72,,19178,1478
+03-gallery-light-kit-3-Q,valid,ADEG,true,invoked,entry,8.94,,21632,1539
+03-gallery-light-kit-1-B,valid,ABDH ADEG ADEH BCEH,false,not-observed,,11.54,,8138,2345
+03-gallery-light-kit-2-B,valid,BCEH,true,not-observed,,7.0,,9172,1223
+03-gallery-light-kit-3-B,valid,ADEG,true,not-observed,,6.85,,9926,1190
+03-gallery-light-kit-1-D,valid,ABDH ADEG ADEH BCEH,false,not-observed,,11.17,,8267,2254
+03-gallery-light-kit-2-D,valid,BCEH,true,not-observed,,8.0,,9146,1417
+03-gallery-light-kit-3-D,valid,ADEG,true,not-observed,,6.1,,9930,994
+03-gallery-light-kit-1-M,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,13.26,,17656,2483
+03-gallery-light-kit-2-M,valid,BCEH,true,invoked,entry,8.53,,19561,1474
+03-gallery-light-kit-3-M,valid,ADEG,true,invoked,entry,9.33,,21526,1480
+04-radio-cue-order-1-A,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,14.11,,7914,2868
+04-radio-cue-order-2-A,valid,ADCEFB,true,not-observed,,8.77,,8814,1559
+04-radio-cue-order-3-A,valid,ADCBFE ADCEFB,false,not-observed,,13.1,,9716,2789
+04-radio-cue-order-1-E,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,15.96,,17579,3403
+04-radio-cue-order-2-E,valid,ADCEFB,true,invoked,entry,10.68,,20266,1983
+04-radio-cue-order-3-E,valid,ADCBFE ADCEFB,false,invoked,entry,15.22,,22912,3300
+04-radio-cue-order-1-D,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,15.11,,8255,3173
+04-radio-cue-order-2-D,valid,ADCEFB,true,not-observed,,8.71,,9180,1598
+04-radio-cue-order-3-D,valid,ADCBFE ADCEFB,false,not-observed,,12.98,,10079,2857
+04-radio-cue-order-1-B,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,15.13,,8132,3401
+04-radio-cue-order-2-B,valid,ADCEFB,true,not-observed,,8.47,,9099,1611
+04-radio-cue-order-3-B,valid,ADCBFE ADCEFB,false,not-observed,,13.61,,9876,3357
+04-radio-cue-order-1-Q,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,15.93,,17520,3345
+04-radio-cue-order-2-Q,valid,ADCEFB,true,invoked,entry,11.93,,20811,2243
+04-radio-cue-order-3-Q,valid,ADCBFE ADCEFB,false,invoked,entry,16.36,,23761,3526
+04-radio-cue-order-1-M,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,14.83,,17444,3284
+04-radio-cue-order-2-M,valid,ADCEFB,true,invoked,entry,12.9,,20648,2449
+04-radio-cue-order-3-M,valid,ADCBFE ADCEFB,false,invoked,entry,14.6,,21041,3102
+04-gallery-light-kit-1-Q,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,13.95,,18765,2484
+04-gallery-light-kit-2-Q,valid,BCEH,true,invoked,entry,10.88,,20111,1837
+04-gallery-light-kit-3-Q,valid,ADEG,true,invoked,entry,7.48,,20511,1211
+04-gallery-light-kit-1-B,valid,ABDH ADEG ADEH BCEH,false,not-observed,,9.99,,8142,2104
+04-gallery-light-kit-2-B,valid,BCEH,true,not-observed,,7.39,,9184,1395
+04-gallery-light-kit-3-B,valid,ADEG,true,not-observed,,6.49,,10016,1083
+04-gallery-light-kit-1-E,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,13.63,,17639,2595
+04-gallery-light-kit-2-E,valid,BCEH,true,invoked,entry,10.16,,20394,1760
+04-gallery-light-kit-3-E,valid,ADEG,true,invoked,entry,10.31,,21527,1588
+04-gallery-light-kit-1-D,valid,ABDH ADEG ADEH BCEH,false,not-observed,,10.46,,8271,1837
+04-gallery-light-kit-2-D,valid,BCEH,true,not-observed,,6.85,,9069,1097
+04-gallery-light-kit-3-D,valid,ADEG,true,not-observed,,6.4,,9720,1151
+04-gallery-light-kit-1-A,valid,ABDH ADEG ADEH BCEH,false,not-observed,,9.62,,7923,1832
+04-gallery-light-kit-2-A,valid,BCEH,true,not-observed,,8.96,,8754,1630
+04-gallery-light-kit-3-A,valid,ADEG,true,not-observed,,6.39,,9585,1096
+04-gallery-light-kit-1-M,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,10.67,,17525,1853
+04-gallery-light-kit-2-M,valid,BCEH,true,invoked,entry,9.14,,19003,1478
+04-gallery-light-kit-3-M,valid,ADEG,true,invoked,entry,9.41,,21207,1562
+05-gallery-light-kit-1-D,valid,ABDH ADEG ADEH BCEH,false,not-observed,,11.23,,8269,2076
+05-gallery-light-kit-2-D,valid,BCEH,true,not-observed,,8.81,,9078,1559
+05-gallery-light-kit-3-D,valid,ADEG,true,not-observed,,6.71,,9913,1190
+05-gallery-light-kit-1-E,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,13.01,,18756,2439
+05-gallery-light-kit-2-E,valid,BCEH,true,invoked,entry,10.56,,20265,1827
+05-gallery-light-kit-3-E,valid,ADEG,true,invoked,entry,8.58,,21224,1350
+05-gallery-light-kit-1-M,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,11.6,,17482,2104
+05-gallery-light-kit-2-M,valid,BCEH,true,invoked,entry,10.53,,20204,1789
+05-gallery-light-kit-3-M,valid,ADEG,true,invoked,entry,9.83,,21827,1650
+05-gallery-light-kit-1-B,valid,ABDH ADEG ADEH BCEH,false,not-observed,,10.9,,8142,2189
+05-gallery-light-kit-2-B,valid,BCEH,true,not-observed,,8.36,,8878,1459
+05-gallery-light-kit-3-B,valid,ADEG,true,not-observed,,7.98,,9598,1334
+05-gallery-light-kit-1-A,valid,ABDH ADEG ADEH BCEH,false,not-observed,,11.61,,7925,2054
+05-gallery-light-kit-2-A,valid,BCEH,true,not-observed,,9.46,,8696,1637
+05-gallery-light-kit-3-A,valid,ADEG,true,not-observed,,6.95,,9397,1147
+05-gallery-light-kit-1-Q,valid,ABDH ADEG ADEH BCEH,false,invoked,entry,10.62,,17467,1891
+05-gallery-light-kit-2-Q,valid,BCEH,true,invoked,entry,13.18,,19852,2084
+05-gallery-light-kit-3-Q,valid,ADEG,true,invoked,entry,9.16,,20541,1430
+05-radio-cue-order-1-B,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,14.84,,8128,3263
+05-radio-cue-order-2-B,valid,ADCEFB,true,not-observed,,8.96,,9358,1676
+05-radio-cue-order-3-B,valid,ADCBFE ADCEFB,false,not-observed,,11.8,,10241,2584
+05-radio-cue-order-1-D,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,16.65,,8259,3755
+05-radio-cue-order-2-D,valid,ADCEFB,true,not-observed,,7.95,,9294,1514
+05-radio-cue-order-3-D,valid,ADCBFE ADCEFB,false,not-observed,,10.98,,10117,2430
+05-radio-cue-order-1-Q,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,16.42,,17457,3231
+05-radio-cue-order-2-Q,valid,ADCEFB,true,invoked,entry,10.23,,20083,1844
+05-radio-cue-order-3-Q,valid,ADCBFE ADCEFB,false,invoked,entry,14.04,,22406,2927
+05-radio-cue-order-1-A,valid,ADCBFE ADCEFB ADFBCE,false,not-observed,,15.2,,7914,3176
+05-radio-cue-order-2-A,valid,ADCEFB,true,not-observed,,11.38,,8899,2149
+05-radio-cue-order-3-A,valid,ADCBFE ADCEFB,false,not-observed,,11.64,,9806,2557
+05-radio-cue-order-1-E,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,16.25,,17448,3199
+05-radio-cue-order-2-E,valid,ADCEFB,true,invoked,entry,11.53,,20630,2021
+05-radio-cue-order-3-E,valid,ADCBFE ADCEFB,false,invoked,entry,15.19,,22675,3103
+05-radio-cue-order-1-M,valid,ADCBFE ADCEFB ADFBCE,false,invoked,entry,16.0,,17403,3286
+05-radio-cue-order-2-M,valid,ADCEFB,true,invoked,entry,10.11,,20032,1847
+05-radio-cue-order-3-M,valid,ADCBFE ADCEFB,false,invoked,entry,13.22,,20862,2706

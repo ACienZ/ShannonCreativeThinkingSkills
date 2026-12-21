@@ -68,6 +68,14 @@ uv run --locked python -m tests.behavior.evaluation.comparison \
 
 检查输出中是否意外含有个人信息，再把审核过的汇总放到该批次的报告目录。首轮的比较程序只接受八题、五组、五轮组成的完整位置表。缺失的会话要报告原因，不要用其他题补足。
 
+## 复跑第二轮的三次交付
+
+第二轮从一份被退回的清单开始。每次只增加当时能确定的信息。以 `01-radio-cue-order-2-Q` 为例，表示第一轮、录音题、第二次交付、提问版。每个位置从新项目开始，只重放同组已经公开的答复。上一份答卷缺失时，后面的任务会等待，不能擅自编造答复。
+
+[第二轮计划](experiments/002-recovery/plan.md)列出六份配置和复跑命令。[独立验算](../../tests/behavior/test_recovery.py)会枚举全部排法，检查撤回证据后的正确答案。测试还会检查第二次交付时看不到第三条消息，也看不到其他组的答复。[判分程序](../../tests/behavior/evaluation/recovery.py)只核对清单和放行决定，不给回答风格打分。
+
+只想检查已有成绩，可直接用[第二轮报告](experiments/002-recovery/report.md)和 [Haiku Low 复验报告](experiments/003-haiku-low/report.md)里的命令读取 CSV。两份报告分开算，不必登录客户端或花费模型额度。
+
 ## 检查 npx 入口和安装预览
 
 在根目录用 Node.js 22.20.0 或更高版本运行。第一条命令按锁文件下载依赖，后两步不访问模型。

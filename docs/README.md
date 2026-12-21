@@ -13,8 +13,9 @@
 | `tests/installation/` 怎么检验安装包和写入失败后的恢复 | [安装测试](team/testing.md#检查-npx-入口和安装预览) |
 | `.github/workflows/` 与 `scripts/release.py` 怎样发版和核对用户附件 | [发布与下载验收](team/deployment.md) |
 | `tests/` 检查了哪些文件，哪些结果还要另行观察 | [测试说明](team/testing.md) |
-| `tests/behavior/` 的题目、旧成绩和五组对照怎样读 | [18 道题](../tests/behavior/README.md) · [实验记录](team/experiments/README.md) |
+| `tests/behavior/` 的题目、旧成绩和多组对照怎样读 | [21 道题](../tests/behavior/README.md) · [实验记录](team/experiments/README.md) |
 | `tests/behavior/agents/` 怎样启动本机客户端并核对证据 | [复跑客户端检查](team/testing.md#在本机复跑客户端检查) |
 | `tests/behavior/evaluation/` 如何核对 200 次 Sonnet Low 的成果与开销 | [首轮实测与复算命令](team/experiments/001-sonnet-low/report.md) |
+| `tests/behavior/experiments/` 收到退件后怎样纠错，换成提问或轻量模型有什么差别 | [第二轮结果](team/experiments/002-recovery/report.md) · [Haiku Low 复验](team/experiments/003-haiku-low/report.md) |
 
 在仓库根目录运行 `uv run --locked pytest -q`，安装器另跑 `npm ci --ignore-scripts` 和 `npm test`。[本地打包检查](team/deployment.md#本地怎样复查)会核对教程里的安装包版本。项目没有对外开发 API 或文档生成工具。文档链接、页码和描述与实现的一致性另行核对。
