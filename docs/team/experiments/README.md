@@ -9,6 +9,7 @@
 - 想看当时到底测了什么，读[前两轮试验回顾](history.md)。
 - 想直接看发给 Agent 的问题和每道题怎么判，打开[题库](../../../tests/behavior/README.md)。
 - 想知道一个答案怎样算通过，读[比较和评分规则](methodology.md)。
+- 想知道三个客户端哪些事件可以核实，读[十次环境预检](000-client-check/report.md)。
 - 想知道正式实验准备怎么跑，读[首轮 Sonnet Low 计划](001-sonnet-low/plan.md)。这份计划没有实测成绩。
 
 ## 谁会读到哪些内容
@@ -29,15 +30,15 @@
 3. **先测原始能力，再比较五组。** 在看成绩前固定题面、评分和次数。按题报告成功、失败和无效运行，附上可以重新执行的配置与版本。结果不足时明确写出原因。
 4. **单独研究失败恢复和提示词写法。** 给不同组相同的失败记录或追加证据。对照指令式、提问式和两者结合的版本，最后拿没参与改写的新题验证。
 
-## 拟放在仓库里的位置
+## 到哪里找文件
 
 | 路径 | 负责的内容 |
 | --- | --- |
-| `tests/package/`、`tests/installation/` | 分发是否完整，安装、更新、卸载有没有改坏用户已有文件 |
+| `tests/package/` | 分发是否完整。安装、更新与卸载的检查随安装器另加 |
 | `tests/behavior/cases/<题名>/` | 一道题的说明、发给 Agent 的原话、输入资料和验收办法 |
 | `tests/behavior/agents/`、`run.py` | 启动新的客户端会话，记录实际读到的资料和最终交付 |
 | `tests/behavior/instructions/`、`experiments/` | 可复用的分组指令和机器可读的运行设置 |
-| `tests/behavior/evaluation/` | 客观判分、匿名对比和汇总 |
+| `tests/behavior/evaluation/` | 客观条件检查和会话汇总。评阅方法见上面的比较规则 |
 | `docs/team/experiments/<编号和名称>/` | 运行前的 plan.md、运行后的 report.md 和可公开复核的汇总数据 |
 | `tests/behavior/runs/` | 本机临时产物。排除在 Git 和分发包之外 |
 
