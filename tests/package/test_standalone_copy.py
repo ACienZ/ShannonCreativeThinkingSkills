@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 
 def test_standalone_copy(tmp_path: Path):
-    source = Path(__file__).resolve().parents[1] / "skills" / "shannon-thinking"
+    source = Path(__file__).resolve().parents[2] / "skills" / "shannon-thinking"
     package = shutil.copytree(
         source, tmp_path / source.name, ignore=shutil.ignore_patterns(".DS_Store")
     )
@@ -33,3 +33,10 @@ def test_standalone_copy(tmp_path: Path):
             assert target.is_relative_to(package.resolve()) and target.is_file(), href
             pending.append(target)
     assert visited == {path.resolve() for path in package.rglob("*") if path.is_file()}
+    # 即使从入口误链到一份开发资料，也不能悄悄把它一起交给用户。
+    assert {path.relative_to(package.resolve()).as_posix() for path in visited} == {
+        "SKILL.md",
+        "references/methods.md",
+        "references/cases.md",
+        "references/claude-shannon-creative-thinking-1952.pdf",
+    }

@@ -11,8 +11,8 @@ wheels/
 # Virtual environments
 .venv
 
-# Local Codex behavior experiments
-/tests/behavior/
+# Private run artifacts, including visible agent answers
+/tests/behavior/runs/
 
 # macOS
 .DS_Store

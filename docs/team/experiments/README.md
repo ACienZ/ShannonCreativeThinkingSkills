@@ -7,6 +7,7 @@
 ## 从哪里看起
 
 - 想看当时到底测了什么，读[前两轮试验回顾](history.md)。
+- 想直接看发给 Agent 的问题和每道题怎么判，打开[题库](../../../tests/behavior/README.md)。
 - 想知道一个答案怎样算通过，读[比较和评分规则](methodology.md)。
 - 想知道正式实验准备怎么跑，读[首轮 Sonnet Low 计划](001-sonnet-low/plan.md)。这份计划没有实测成绩。
 
