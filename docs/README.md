@@ -8,5 +8,6 @@
 | 为什么 `npx` 需要安装器，如何保护已有指令，发布哪些包 | [安装规划](team/planning.md) |
 | 现在的 `skills/shannon-thinking/` 能做什么，什么时候读参考资料 | [调用与文件边界](team/api.md) |
 | `tests/` 检查了哪些文件，哪些结果还要另行观察 | [测试说明](team/testing.md) |
+| `tests/behavior/` 的题目、旧成绩和五组对照怎样读 | [18 道题](../tests/behavior/README.md) · [实验记录](team/experiments/README.md) |
 
 在仓库根目录运行 `uv run --locked pytest -q`。项目没有对外开发 API 或文档生成工具。项目文档链接、页码和描述与实现的一致性另行核对。
