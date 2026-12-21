@@ -49,3 +49,20 @@ uv run --locked python -m tests.behavior.evaluation.results tests/behavior/runs/
 Claude 用当前会话的[钩子事件](https://code.claude.com/docs/en/hooks)读取实际档位，关闭自动记忆和会话保存。只开放读文件、使用技能，工具题再接一个受限的本地程序。它只接受题内脚本和规定的输入。日报支持在内存替换一行赋值，允许取字段、组成元组或拼字符串。其他等价修法如果被环境误拦截，保留答卷单独核查。客户端没有通用终端。
 
 Gemini 使用沙箱和计划模式，Codex 使用只读沙箱和临时会话。两者的命令权限与 Claude 不同。不能核实实跑证据的工具题不合并统计。答卷即使经过路径过滤也需人工脱敏复核后才能引用，不能提交整个运行目录。
+
+## 复跑首轮比较并隐藏组别
+
+只想核对结果时，使用[报告里的离线复算命令](experiments/001-sonnet-low/report.md#怎样得到这份表)。如果要从头做一遍，先读[运行计划](experiments/001-sonnet-low/plan.md)和[预试](experiments/001-sonnet-low/pilot.md)。真实模型响应不会逐字复现。运行期间保持输入文件、客户端版本和所有设置不变。
+
+1. 在仓库根目录使用上面的启动方式，把配置换成 `tests/behavior/experiments/001-sonnet-low.json`，新批次名例如 `trial1`。先预览，显式指定 `--execute trial1` 后才会开始 200 个会话。预试使用各自的配置和其他批次名。
+2. 先核对缺失和异常，再执行 `uv run --locked python -m tests.behavior.evaluation.blind tests/behavior/runs/trial1`。每个有效位置会随机获得一个答卷编号，材料放在批次的 `review/`。只把这个目录交给评阅者。映射表 `review-key.json` 留在外面。生成器不会覆盖已经发出的编号。
+3. 按题面和验收条件核对答案。模型名、组别和调用记录已经从评阅材料移除，程序操作证据仍用于核实实跑。答复可能自行提到所获帮助，需留意这种偏差。没有实际确认的项目先保留，不自动判对。
+4. 核对完成后，在本机批次目录写 `grades.json`，每个匿名答卷编号对应 `"pass"` 或 `"fail"`，例如 `{"answer-0001": "pass", "answer-0002": "fail"}`。以下命令拒绝缺少评分的答卷，也不覆盖已有结果。
+
+```sh
+uv run --locked python -m tests.behavior.evaluation.comparison \
+  tests/behavior/runs/trial1/results.csv \
+  --export tests/behavior/runs/trial1 tests/behavior/runs/trial1/grades.json
+```
+
+检查输出中是否意外含有个人信息，再把审核过的汇总放到该批次的报告目录。首轮的比较程序只接受八题、五组、五轮组成的完整位置表。缺失的会话要报告原因，不要用其他题补足。

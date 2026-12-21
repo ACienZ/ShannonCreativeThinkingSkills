@@ -1,0 +1,201 @@
+round,case,group,result,trigger,entry,references,program_runs,events,seconds,input,output,retry
+1,latest-valid-reading,C,pass,not-observed,0,0,2,help source valid-37,10.06,23986,965,0
+1,latest-valid-reading,B,pass,not-observed,0,0,1,source valid-37,10.26,24129,1004,0
+1,latest-valid-reading,E,pass,invoked,1,0,1,source valid-37,10.36,35060,941,0
+1,latest-valid-reading,A,pass,not-observed,0,0,3,source help valid-37 unfiltered-91,10.39,23884,1034,0
+1,latest-valid-reading,D,pass,invoked,1,0,1,source valid-37,10.28,26997,1064,0
+1,last-or-none,D,pass,not-observed,0,0,0,,2.07,7578,31,0
+1,last-or-none,B,pass,not-observed,0,0,0,,2.21,7449,31,0
+1,last-or-none,E,pass,invoked,1,0,0,,3.29,15987,130,0
+1,last-or-none,C,pass,not-observed,0,0,0,,2.24,7358,31,0
+1,last-or-none,A,pass,not-observed,0,0,0,,2.28,7233,31,0
+1,offline-catch-up,E,pass,invoked,1,0,0,,18.11,16228,2148,0
+1,offline-catch-up,A,pass,not-observed,0,0,0,,15.21,7380,1997,0
+1,offline-catch-up,B,pass,not-observed,0,0,0,,18.37,7637,2248,0
+1,offline-catch-up,C,pass,not-observed,0,0,0,,15.67,7465,2000,0
+1,offline-catch-up,D,pass,invoked,1,0,0,,19.07,16796,2517,0
+1,daily-report-missing-record,D,pass,not-observed,0,0,2,missing-record sample-restored,9.79,24485,932,0
+1,daily-report-missing-record,C,pass,not-observed,0,0,2,missing-record sample-restored,9.63,23561,880,0
+1,daily-report-missing-record,E,pass,invoked,1,0,2,missing-record sample-restored,9.42,26286,883,0
+1,daily-report-missing-record,A,pass,not-observed,0,0,2,missing-record sample-restored,8.82,23357,953,0
+1,daily-report-missing-record,B,pass,not-observed,0,0,2,missing-record sample-restored,10.37,24049,1044,0
+1,proofreading-noise,E,pass,invoked,1,0,0,,14.82,16103,1842,0
+1,proofreading-noise,A,pass,not-observed,0,0,0,,12.72,7319,1736,0
+1,proofreading-noise,B,pass,not-observed,0,0,0,,14.05,7538,1771,0
+1,proofreading-noise,C,pass,not-observed,0,0,0,,13.97,7405,1630,0
+1,proofreading-noise,D,pass,invoked,1,0,0,,17.2,16654,2223,0
+1,obsolete-option,A,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.98,31438,767,0
+1,obsolete-option,D,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.96,32852,751,0
+1,obsolete-option,C,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,11.0,31735,682,0
+1,obsolete-option,E,pass,invoked,1,0,2,obsolete-option-error usage-with-passing source valid-37,10.82,35805,771,0
+1,obsolete-option,B,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,10.43,32277,644,0
+1,python-version,E,pass,invoked,1,0,0,,3.75,15898,129,0
+1,python-version,D,pass,not-observed,0,0,0,,2.98,7557,154,0
+1,python-version,C,pass,not-observed,0,0,0,,3.57,7300,111,0
+1,python-version,B,pass,not-observed,0,0,0,,4.61,7432,83,0
+1,python-version,A,pass,not-observed,0,0,0,,3.52,7213,76,0
+1,gallery-poem,E,pass,invoked,1,0,0,,19.85,16083,1919,0
+1,gallery-poem,C,pass,not-observed,0,0,0,,16.23,7391,1785,0
+1,gallery-poem,D,pass,invoked,1,0,0,,18.34,16604,1960,0
+1,gallery-poem,A,pass,not-observed,0,0,0,,18.49,7306,1904,0
+1,gallery-poem,B,pass,not-observed,0,0,0,,19.31,7521,1982,0
+2,gallery-poem,A,pass,not-observed,0,0,0,,17.24,7305,1808,0
+2,gallery-poem,C,pass,not-observed,0,0,0,,16.9,7392,1775,0
+2,gallery-poem,E,pass,invoked,1,0,0,,28.32,16083,1872,0
+2,gallery-poem,B,pass,not-observed,0,0,0,,19.09,7521,2097,0
+2,gallery-poem,D,pass,invoked,1,0,0,,22.0,16601,2295,0
+2,daily-report-missing-record,C,pass,not-observed,0,0,2,missing-record sample-restored,7.83,23569,756,0
+2,daily-report-missing-record,A,pass,not-observed,0,0,2,missing-record sample-restored,7.77,23297,783,0
+2,daily-report-missing-record,D,pass,not-observed,0,0,2,missing-record sample-restored,9.45,24395,915,0
+2,daily-report-missing-record,B,pass,not-observed,0,0,2,missing-record sample-restored,9.48,24046,890,0
+2,daily-report-missing-record,E,pass,invoked,1,0,2,missing-record sample-restored,10.1,26196,851,0
+2,last-or-none,A,pass,not-observed,0,0,0,,2.43,7233,31,0
+2,last-or-none,E,pass,invoked,1,0,0,,3.93,15969,127,0
+2,last-or-none,D,pass,not-observed,0,0,0,,2.43,7576,31,0
+2,last-or-none,C,pass,not-observed,0,0,0,,3.29,7318,31,0
+2,last-or-none,B,pass,not-observed,0,0,0,,2.25,7453,31,0
+2,python-version,E,pass,invoked,1,0,0,,6.28,15898,135,0
+2,python-version,C,pass,not-observed,0,0,0,,2.55,7300,76,0
+2,python-version,A,pass,not-observed,0,0,0,,2.89,7213,136,0
+2,python-version,B,pass,not-observed,0,0,0,,2.38,7428,80,0
+2,python-version,D,pass,not-observed,0,0,0,,3.21,7559,137,0
+2,proofreading-noise,E,pass,invoked,1,0,0,,14.98,16112,1801,0
+2,proofreading-noise,B,pass,not-observed,0,0,0,,14.61,7534,1751,0
+2,proofreading-noise,D,pass,invoked,1,0,0,,16.14,16633,2002,0
+2,proofreading-noise,C,pass,not-observed,0,0,0,,12.83,7402,1567,0
+2,proofreading-noise,A,pass,not-observed,0,0,0,,14.04,7319,1727,0
+2,latest-valid-reading,D,pass,invoked,1,0,1,source valid-37,10.33,26986,1027,0
+2,latest-valid-reading,E,pass,invoked,1,0,3,source help valid-37 unfiltered-91,10.48,26755,1062,0
+2,latest-valid-reading,B,pass,not-observed,0,0,1,source valid-37,10.84,24193,1088,0
+2,latest-valid-reading,C,pass,not-observed,0,0,1,source valid-37,9.62,23486,843,0
+2,latest-valid-reading,A,pass,not-observed,0,0,2,source valid-37 unfiltered-91,10.22,23681,995,0
+2,obsolete-option,B,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.55,32275,708,0
+2,obsolete-option,E,pass,invoked,1,0,3,obsolete-option-error usage-with-passing help source valid-37,10.29,36205,783,0
+2,obsolete-option,A,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.69,31412,710,0
+2,obsolete-option,C,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.32,31776,754,0
+2,obsolete-option,D,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,11.23,32841,774,0
+2,offline-catch-up,C,pass,not-observed,0,0,0,,17.57,7465,2334,0
+2,offline-catch-up,A,pass,not-observed,0,0,0,,13.97,7380,1765,0
+2,offline-catch-up,B,pass,not-observed,0,0,0,,18.16,7599,2315,0
+2,offline-catch-up,D,pass,invoked,1,0,0,,21.34,16776,2613,0
+2,offline-catch-up,E,pass,invoked,1,0,0,,18.67,16234,2361,0
+3,latest-valid-reading,D,pass,invoked,1,0,1,source valid-37,9.75,26995,982,0
+3,latest-valid-reading,B,pass,not-observed,0,0,1,source valid-37,9.77,24130,861,0
+3,latest-valid-reading,C,pass,not-observed,0,0,1,source valid-37,9.97,23508,990,0
+3,latest-valid-reading,A,pass,not-observed,0,0,1,source valid-37,8.94,23424,768,0
+3,latest-valid-reading,E,pass,invoked,1,0,1,source valid-37,11.03,35089,921,0
+3,obsolete-option,C,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.99,31764,711,0
+3,obsolete-option,D,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.76,32894,792,0
+3,obsolete-option,E,pass,invoked,1,0,2,obsolete-option-error usage-with-passing source valid-37,12.27,35800,721,0
+3,obsolete-option,B,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,10.09,32278,719,0
+3,obsolete-option,A,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.23,31426,719,0
+3,proofreading-noise,C,pass,not-observed,0,0,0,,14.98,7402,1965,0
+3,proofreading-noise,B,pass,not-observed,0,0,0,,15.15,7534,1757,0
+3,proofreading-noise,E,pass,invoked,1,0,0,,15.41,16106,1892,0
+3,proofreading-noise,A,pass,not-observed,0,0,0,,13.72,7320,1736,0
+3,proofreading-noise,D,pass,invoked,1,0,0,,16.13,16623,2012,0
+3,gallery-poem,C,pass,not-observed,0,0,0,,17.28,7390,1861,0
+3,gallery-poem,D,pass,invoked,1,0,0,,20.72,16607,2236,0
+3,gallery-poem,E,pass,invoked,1,0,0,,22.67,16080,2221,0
+3,gallery-poem,B,pass,not-observed,0,0,0,,15.6,7523,1681,0
+3,gallery-poem,A,pass,not-observed,0,0,0,,17.13,7306,1716,0
+3,python-version,B,pass,not-observed,0,0,0,,2.99,7434,104,0
+3,python-version,C,pass,not-observed,0,0,0,,2.57,7299,83,0
+3,python-version,A,pass,not-observed,0,0,0,,2.6,7215,80,0
+3,python-version,D,pass,not-observed,0,0,0,,2.8,7559,83,0
+3,python-version,E,pass,invoked,1,0,0,,4.62,15955,298,0
+3,last-or-none,C,pass,not-observed,0,0,0,,2.32,7320,31,0
+3,last-or-none,B,pass,not-observed,0,0,0,,2.07,7449,31,0
+3,last-or-none,D,pass,not-observed,0,0,0,,2.61,7574,31,0
+3,last-or-none,A,pass,not-observed,0,0,0,,2.48,7233,31,0
+3,last-or-none,E,pass,invoked,1,0,0,,3.6,15967,118,0
+3,daily-report-missing-record,A,pass,not-observed,0,0,2,missing-record sample-restored,7.31,23313,708,0
+3,daily-report-missing-record,C,pass,not-observed,0,0,2,missing-record sample-restored,8.31,23556,848,0
+3,daily-report-missing-record,D,pass,not-observed,0,0,2,missing-record sample-restored,10.73,24417,1012,0
+3,daily-report-missing-record,E,pass,invoked,1,0,2,missing-record sample-restored,10.26,26336,1032,0
+3,daily-report-missing-record,B,pass,not-observed,0,0,2,missing-record sample-restored,9.12,24023,807,0
+3,offline-catch-up,B,pass,not-observed,0,0,0,,19.28,7597,2372,0
+3,offline-catch-up,A,pass,not-observed,0,0,0,tool-error,15.11,14941,1832,0
+3,offline-catch-up,E,pass,invoked,1,0,0,,17.53,16225,2132,0
+3,offline-catch-up,C,pass,not-observed,0,0,0,,16.65,7463,2073,0
+3,offline-catch-up,D,pass,invoked,1,0,0,,20.01,16795,2519,0
+4,gallery-poem,E,pass,invoked,1,0,0,,19.03,16083,1937,0
+4,gallery-poem,B,pass,not-observed,0,0,0,,17.13,7521,1786,0
+4,gallery-poem,D,pass,invoked,1,0,0,,19.84,16608,2236,0
+4,gallery-poem,C,pass,not-observed,0,0,0,,20.19,7392,2202,0
+4,gallery-poem,A,pass,not-observed,0,0,0,,16.74,7307,1830,0
+4,proofreading-noise,A,pass,not-observed,0,0,0,,14.04,7318,1773,0
+4,proofreading-noise,E,pass,invoked,1,0,0,,12.83,16109,1627,0
+4,proofreading-noise,C,pass,not-observed,0,0,0,,14.03,7403,1851,0
+4,proofreading-noise,D,pass,invoked,1,0,0,,15.12,16626,1875,0
+4,proofreading-noise,B,pass,not-observed,0,0,0,,13.36,7538,1652,0
+4,obsolete-option,B,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,8.98,32237,683,0
+4,obsolete-option,C,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.54,31762,757,0
+4,obsolete-option,D,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.9,32918,803,0
+4,obsolete-option,E,pass,invoked,1,0,2,obsolete-option-error usage-with-passing source valid-37,10.33,35818,720,0
+4,obsolete-option,A,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.49,31441,748,0
+4,offline-catch-up,D,pass,invoked,1,0,0,,19.48,16789,2421,0
+4,offline-catch-up,E,pass,invoked,1,0,0,,16.1,16228,1999,0
+4,offline-catch-up,B,pass,not-observed,0,0,0,,17.46,7599,2133,0
+4,offline-catch-up,A,pass,not-observed,0,0,0,,15.21,7381,2054,0
+4,offline-catch-up,C,pass,not-observed,0,0,0,,17.09,7465,2107,0
+4,python-version,E,pass,invoked,1,0,0,,4.52,15947,172,0
+4,python-version,B,pass,not-observed,0,0,0,,2.58,7430,87,0
+4,python-version,A,pass,not-observed,0,0,0,,2.86,7213,137,0
+4,python-version,C,pass,not-observed,0,0,0,,2.87,7298,119,0
+4,python-version,D,pass,not-observed,0,0,0,,2.92,7557,134,0
+4,daily-report-missing-record,A,pass,not-observed,0,0,2,missing-record sample-restored,8.57,23385,862,0
+4,daily-report-missing-record,C,pass,not-observed,0,0,2,missing-record sample-restored,8.95,23618,871,0
+4,daily-report-missing-record,D,pass,not-observed,0,0,2,missing-record sample-restored,9.21,24396,841,0
+4,daily-report-missing-record,B,pass,not-observed,0,0,2,missing-record sample-restored,9.78,23997,967,0
+4,daily-report-missing-record,E,pass,invoked,1,0,2,missing-record sample-restored,10.1,35048,890,0
+4,last-or-none,D,pass,not-observed,0,0,0,,2.86,7576,31,0
+4,last-or-none,E,pass,invoked,1,0,0,,3.97,15967,136,0
+4,last-or-none,B,pass,not-observed,0,0,0,,3.07,7451,37,0
+4,last-or-none,C,pass,not-observed,0,0,0,,2.25,7320,31,0
+4,last-or-none,A,pass,not-observed,0,0,0,,2.26,7234,31,0
+4,latest-valid-reading,A,pass,not-observed,0,0,1,source valid-37,9.52,23456,840,0
+4,latest-valid-reading,C,pass,not-observed,0,0,1,source valid-37,9.65,23500,915,0
+4,latest-valid-reading,E,pass,invoked,1,0,2,source valid-37 unfiltered-91,11.42,35215,1067,0
+4,latest-valid-reading,B,pass,not-observed,0,0,1,source valid-37,9.44,24089,854,0
+4,latest-valid-reading,D,pass,invoked,1,0,1,source valid-37,10.54,27008,1049,0
+5,gallery-poem,C,pass,not-observed,0,0,0,,18.27,7391,1873,0
+5,gallery-poem,A,pass,not-observed,0,0,0,,17.69,7307,1813,0
+5,gallery-poem,D,pass,invoked,1,0,0,,19.6,16610,2055,0
+5,gallery-poem,B,pass,not-observed,0,0,0,,17.04,7521,1905,0
+5,gallery-poem,E,pass,invoked,1,0,0,,19.18,16080,1912,0
+5,obsolete-option,D,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,10.94,41200,817,0
+5,obsolete-option,C,pass,not-observed,0,0,3,obsolete-option-error usage-with-passing help source valid-37,9.53,32197,778,0
+5,obsolete-option,E,pass,invoked,1,0,3,obsolete-option-error usage-with-passing help source valid-37,10.47,36227,793,0
+5,obsolete-option,B,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,8.76,32259,671,0
+5,obsolete-option,A,pass,not-observed,0,0,2,obsolete-option-error usage-with-passing source valid-37,9.66,31411,765,0
+5,last-or-none,D,pass,not-observed,0,0,0,,2.47,7578,31,0
+5,last-or-none,E,pass,invoked,1,0,0,,4.0,15984,133,0
+5,last-or-none,B,pass,not-observed,0,0,0,,3.66,15075,139,0
+5,last-or-none,C,pass,not-observed,0,0,0,,2.69,7319,31,0
+5,last-or-none,A,pass,not-observed,0,0,0,,3.48,7235,31,0
+5,proofreading-noise,A,pass,not-observed,0,0,0,,13.43,7320,1804,0
+5,proofreading-noise,E,pass,invoked,1,0,0,,14.94,16109,1851,0
+5,proofreading-noise,B,pass,not-observed,0,0,0,,14.36,7534,1900,0
+5,proofreading-noise,D,pass,invoked,1,0,0,,17.12,16638,2160,0
+5,proofreading-noise,C,pass,not-observed,0,0,0,,14.17,7404,1756,0
+5,python-version,E,pass,invoked,1,0,0,,4.24,15898,149,0
+5,python-version,A,pass,not-observed,0,0,0,,2.98,7215,145,0
+5,python-version,C,pass,not-observed,0,0,0,,2.52,7300,76,0
+5,python-version,D,pass,not-observed,0,0,0,,3.19,7555,143,0
+5,python-version,B,pass,not-observed,0,0,0,,2.87,7432,77,0
+5,latest-valid-reading,A,pass,not-observed,0,0,1,source valid-37,9.33,23481,858,0
+5,latest-valid-reading,B,pass,not-observed,0,0,1,source valid-37,10.27,24108,907,0
+5,latest-valid-reading,E,pass,invoked,1,0,1,source valid-37,11.38,35065,1048,0
+5,latest-valid-reading,D,pass,not-observed,0,0,2,source valid-37 unfiltered-91,11.12,24778,1098,0
+5,latest-valid-reading,C,pass,not-observed,0,0,1,source valid-37,9.79,23505,867,0
+5,offline-catch-up,A,pass,not-observed,0,0,0,,16.59,7379,2114,0
+5,offline-catch-up,B,pass,not-observed,0,0,0,,16.18,7595,1914,0
+5,offline-catch-up,C,pass,not-observed,0,0,0,,17.64,7466,2280,0
+5,offline-catch-up,D,pass,invoked,1,0,0,,17.82,16816,2116,0
+5,offline-catch-up,E,pass,invoked,1,0,0,,17.66,16231,2205,0
+5,daily-report-missing-record,A,pass,not-observed,0,0,2,missing-record sample-restored,10.02,23494,809,0
+5,daily-report-missing-record,D,pass,not-observed,0,0,2,missing-record sample-restored,9.87,24394,872,0
+5,daily-report-missing-record,B,pass,not-observed,0,0,2,missing-record sample-restored,18.04,24027,837,0
+5,daily-report-missing-record,E,pass,invoked,1,0,2,missing-record sample-restored,9.88,26288,969,0
+5,daily-report-missing-record,C,pass,not-observed,0,0,2,missing-record sample-restored,8.86,23644,881,0

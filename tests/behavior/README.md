@@ -56,3 +56,4 @@
 3. [commands.py](agents/commands.py) 准备副本和客户端命令。[exercise.py](agents/exercise.py) 让 Claude 运行仪器或日报。[effort.py](agents/effort.py) 只记实际档位。
 4. [evidence.py](agents/evidence.py) 从工具结果提取证据。[results.py](evaluation/results.py) 按组数出有多少答卷、几次调用、几次没能核实。答案对错回到上面的题目逐条判定。
 5. 对应的 [test_run.py](test_run.py)、[test_exercise.py](test_exercise.py)、[test_evidence.py](test_evidence.py) 和 [test_results.py](test_results.py) 用临时目录、模拟事件和已知答案检查这些步骤，不需要模型账号。
+6. [blind.py](evaluation/blind.py) 把分组信息与评阅材料分开。[comparison.py](evaluation/comparison.py) 根据评阅结果计算五组差异。[test_comparison.py](test_comparison.py) 用模拟数据检查漏项、配对和计权。实际数字见[首轮报告](../../docs/team/experiments/001-sonnet-low/report.md)。
