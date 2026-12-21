@@ -11,5 +11,8 @@ wheels/
 # Virtual environments
 .venv
 
+# Local Codex behavior experiments
+/tests/behavior/
+
 # macOS
 .DS_Store
