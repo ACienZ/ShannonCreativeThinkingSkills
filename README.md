@@ -1,30 +1,31 @@
 # Shannon Thinking
 
-当 Agent 反复尝试同一个办法时，`shannon-thinking` 帮它换个角度，做一次能分清原因的验证。适合陌生工具、调试、科研和开放式设计。熟悉的简单任务直接完成。
+让 Codex 和 Claude Code 在卡住时换个办法，再用一次小实验判断方向对不对。
 
-## 它能帮我做什么？
-
-假设日报一直漏行，刷新缓存和调整排序都没用。可以这样请 Agent 排查。
-
-> 两条不同的记录合并了。请用最少的数据复现，找出原因。修好后要保留原来的顺序，编号里允许出现任意分隔符。
-
-把数据缩到两条，问题就能看清了。`("c:a", "b")` 和 `("c", "a:b")` 用冒号拼接都会得到 `c:a:b`。换个分隔符仍可能撞上。保留两个字段作为一组，再用原始数据检查顺序和去重，才能知道修复是否有效。
-
-这是一个简化问题、换种问法再恢复约束的例子。[三个完整案例](skills/shannon-thinking/references/cases.md)还演示了怎样从照片推回数量、定位旧稿覆盖新稿的环节，以及判断旋律转调后保留了什么。
+例如，日报少了一行。刷新缓存、调整排序都没用。能不能只用两条记录重现问题？如果换个分隔符今天能修好，明天编号里出现这个字符怎么办？
 
 ## 在一个项目里试用
 
-从本仓库取出整个 [shannon-thinking](skills/shannon-thinking/) 文件夹，放进要使用它的项目。保留文件夹里的 `references/`，已有同名目录时先核对内容。
+需要 Node.js 22.20.0 或更高版本。在[私有发行页](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases)选安装器 `.tgz`。还没有发行包时，可以[从本仓库打包](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md#从本仓库打包)。项目尚未发布到公共 npm。
 
-| 客户端 | 放好后应当能找到 | 在新会话里点名使用 |
-| --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/shannon-thinking/SKILL.md` | `$shannon-thinking` 加上你的问题 |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/shannon-thinking/SKILL.md` | `/shannon-thinking` 加上你的问题 |
+在**要使用它的项目根目录**打开终端。以下以下载目录里的 0.1.0 为例，文件名换成你拿到的版本。
 
-Skill 自身只需要 Markdown。试用时可以让它分析上面的日报问题。检查它有没有给出能复现错误的例子，以及如何验证修复。能在列表里看到 Skill，只说明客户端发现了它，自动调用还取决于客户端和当前任务。
+```sh
+npx --yes --package="$HOME/Downloads/shannon-thinking-0.1.0.tgz" shannon-thinking
+```
 
-## 方法从哪里来？
+选当前项目和客户端。希望 Agent 碰到陌生任务时主动想起它，就选“添加”短指令。最后看一遍路径，确认才写入。想只复制文件，也可以[手动安装](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md#手动安装)，无需 Node.js。
 
-[香农 1952 年的演讲原文](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf)随包提供。简化、重述、泛化、分解、反演和类比来自这次演讲。选择探索深度、调用工具和核对结果是针对 Agent 的扩展，详见[方法与出处](skills/shannon-thinking/references/methods.md#source)。
+## 新开会话，试一道题
 
-[项目文档](docs/README.md) · [交互式安装器规划](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/1)
+在 Codex 输入下面这句。Claude Code 用户把开头换成 `/shannon-thinking`。
+
+> $shannon-thinking 日报按“客户号:订单号”去重。客户号和订单号里都能出现冒号。请复现漏行，给个修法，检查去重和顺序。
+
+两笔不同的订单都要留下，真正重复的订单只保留第一次。看它能不能构造例子验证这两点。[日常用法](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md)里有完整示例和其他领域的问法。
+
+## 方法从哪里来
+
+简化、重述、泛化、分解、反演和类比来自[香农 1952 年的演讲](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf)。选择探索深度、调用工具和验证结果是给 Agent 增加的做法。可以看[方法与出处](skills/shannon-thinking/references/methods.md#source)和[三个案例](skills/shannon-thinking/references/cases.md)。
+
+[安装、升级与卸载](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md) · [选项与排障](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/configuration.md) · [全部文档](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/README.md)
