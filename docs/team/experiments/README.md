@@ -10,7 +10,7 @@
 - 想直接看发给 Agent 的问题和每道题怎么判，打开[题库](../../../tests/behavior/README.md)。
 - 想知道一个答案怎样算通过，读[比较和评分规则](methodology.md)。
 - 想知道三个客户端哪些事件可以核实，读[十次环境预检](000-client-check/report.md)。
-- 想知道正式实验准备怎么跑，读[首轮 Sonnet Low 计划](001-sonnet-low/plan.md)。这份计划没有实测成绩。
+- 想看五组的实际差别，读[首轮 Sonnet Low 报告](001-sonnet-low/report.md)。也可以先看[试验前的判定规则](001-sonnet-low/plan.md)和[无 Skill 预试](001-sonnet-low/pilot.md)。
 
 ## 谁会读到哪些内容
 
