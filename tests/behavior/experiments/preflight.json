@@ -1,0 +1,10 @@
+{
+  "client": "claude",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "cases": ["python-version", "latest-valid-reading", "daily-report-missing-record"],
+  "groups": ["A", "E"],
+  "rounds": 1,
+  "seed": 171,
+  "timeout": 150
+}

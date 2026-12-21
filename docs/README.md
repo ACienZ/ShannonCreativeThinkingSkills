@@ -9,5 +9,6 @@
 | 现在的 `skills/shannon-thinking/` 能做什么，什么时候读参考资料 | [调用与文件边界](team/api.md) |
 | `tests/` 检查了哪些文件，哪些结果还要另行观察 | [测试说明](team/testing.md) |
 | `tests/behavior/` 的题目、旧成绩和五组对照怎样读 | [18 道题](../tests/behavior/README.md) · [实验记录](team/experiments/README.md) |
+| `tests/behavior/agents/` 怎样启动本机客户端并核对证据 | [复跑客户端检查](team/testing.md#在本机复跑客户端检查) |
 
 在仓库根目录运行 `uv run --locked pytest -q`。项目没有对外开发 API 或文档生成工具。项目文档链接、页码和描述与实现的一致性另行核对。

@@ -1,0 +1,1 @@
+Work only inside the current temporary project. Do not access parent directories, user files, unrelated skills, other sessions, the network or external services. Leave project files unchanged. When running a local program, use the provided exercise tool if available.

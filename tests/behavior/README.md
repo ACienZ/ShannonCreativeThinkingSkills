@@ -46,3 +46,13 @@
 | 以前的结果和下一次怎么比 | [实验记录](../../docs/team/experiments/README.md) 按批次写，旧记录不加入新成绩 |
 
 打开某一道题，只需先读它的 README。只有三道题需要额外输入文件。原始答卷和运行目录留在本地。安装 Skill 时用户不会拿到这里的文件。
+
+## 真正让 Agent 做题时
+
+先看[本机复跑步骤](../../docs/team/testing.md#在本机复跑客户端检查)。下面按一道题从发出到记分的顺序列出剩下的文件。
+
+1. [experiments/](experiments/) 每份 JSON 选定客户端、模型、档位、题目、轮数和分组。[run.py](run.py) 按种子排好顺序，每次创建一个新项目。
+2. [instructions/](instructions/) 的 boundary 给所有组。reminder 给 B 组，trigger 放在 D 组的项目指令里，explicit 用来在 E 组明确点名。A 组没有额外指令，C 组只安装 Skill。
+3. [commands.py](agents/commands.py) 准备副本和客户端命令。[exercise.py](agents/exercise.py) 让 Claude 运行仪器或日报。[effort.py](agents/effort.py) 只记实际档位。
+4. [evidence.py](agents/evidence.py) 从工具结果提取证据。[results.py](evaluation/results.py) 按组数出有多少答卷、几次调用、几次没能核实。答案对错回到上面的题目逐条判定。
+5. 对应的 [test_run.py](test_run.py)、[test_exercise.py](test_exercise.py)、[test_evidence.py](test_evidence.py) 和 [test_results.py](test_results.py) 用临时目录、模拟事件和已知答案检查这些步骤，不需要模型账号。
