@@ -32,11 +32,12 @@ task impossible.
    - **Restatement** — Express the goal as a different representation or observable outcome.
    - **Generalization** — Find a broader rule that makes this case easier, then specialize it.
    - **Decomposition** — Connect knowns to the goal with checkable intermediate results.
-   - **Inversion** — Work backward from success. Separate necessary from sufficient conditions, then test forward.
+   - **Inversion** — Can a trial answer predict the givens more easily? Or work backward
+     from success. Distinguish necessary from sufficient conditions and verify forward.
    - **Analogy** — Transfer a mechanism from a solved problem. Test where the correspondence breaks.
 
-   If the options still share one assumption, consult [the methods](references/methods.md).
-   For a worked example of changing course, see [cases](references/cases.md).
+   If every option makes the same assumption, try [another method](references/methods.md).
+   If a passing test could hide a wrong answer, see [worked cases](references/cases.md).
 3. **Choose.** Reject options that miss hard requirements. Compare real contenders
    on the same relevant criteria, including correctness, feasibility, time,
    resources, risk, verifiability and upkeep. Prefer a small test whose possible
@@ -54,5 +55,6 @@ Stop once the goal is met. Give the result, useful evidence, material tradeoffs
 and unresolved limits in the requested format. Keep private reasoning private.
 Skip a recital of the six moves.
 
-The six moves come from Shannon's 1952 talk. Depth, workflow, tool use and
-verification rules are modern adaptations. See [source notes](references/methods.md#source).
+The six moves come from Shannon's 1952 talk. Depth, workflow, tools and
+checks are modern adaptations. For attribution only, see the
+[source notes](references/methods.md#source) or [original talk](references/Creative-thinking-1952-Claude-Shanon.pdf).

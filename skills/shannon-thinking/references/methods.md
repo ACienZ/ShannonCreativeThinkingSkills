@@ -1,67 +1,91 @@
 # Finding a different next move
 
-Use the section that fits the obstacle. The questions and checks below adapt
-Shannon's ideas for agents.
+Choose the obstacle you recognize. Each section starts with an idea from
+the talk and ends with a practical check for an agent.
 
 ## Simplification
 
-Keep a witness of the difficulty, such as an input that fails, a pair of
-conflicting constraints or the visual detail a design must preserve. Shrink
-the problem until removing one more feature loses that witness. If a toy case
-works only because the obstacle disappeared, put that feature back first.
+**Too much is happening at once.** Strip away detail until a smaller version
+can be solved. Shannon warns that removing too much can leave you solving
+another problem entirely.
 
-Pair each temporary omission with a concrete check. For example, a single
-worker can establish parsing correctness. Replay two overlapping workers to
-check the original ordering requirement. Never suspend safety or permissions.
+Keep one observation that shows the difficulty is still present. If a failure
+vanishes as you shrink the case, restore the last thing you removed and vary
+it alone. Record each omission alongside the check that will put it back.
+Keep permissions and safety limits in force throughout.
 
 ## Restatement
 
-Ask what the user would observe if the requested method worked. Try another
-representation, such as a timeline for a race, a table for a policy, or a
-listener's experience for a composition. A useful restatement suggests a
-different experiment. Check that the user's explicit requirements still hold
-in both descriptions.
+**Every proposal repeats the same assumption.** Describe the same outcome in
+several ways and put them side by side. A user sees a lost edit. The database
+sees ordered writes. The screen sees replies arriving. Which views can disagree?
+
+Find an observation that tells those views apart. Check that the new wording
+still honors explicit requirements, including any method the user mandated.
 
 ## Generalization
 
-Vary one fixed detail. Look for an invariant, a known family of problems or a
-counterexample. Check the assumptions of any general result on this instance.
-Apply only the part that helps. A general explanation can still lead to a
-one-off solution.
+**One detail keeps spawning special cases.** Let that detail vary. Ask which
+rule would hold for the whole family, including the original instance. A
+change of representation preserves one question. Generalizing asks it for
+many possible inputs.
+
+Try a case near the limit of the rule. Verify its assumptions on the actual
+input and specialize the result. Implement only what the user needs.
 
 ## Decomposition
 
-Find the missing result that would let two known pieces connect. Check that
-handoff in isolation, then put together a rough end-to-end version. Keep the
-working version as a comparison while removing costly or redundant steps.
-Working components alone leave their interactions untested.
+**The destination is clear but a step is missing.** Shannon calls this
+structural analysis. Find an intermediate result you can obtain from the
+givens and use in the next step. Repeat until the chain reaches the goal.
+
+Test the handoff between adjacent steps. If you cannot say what one step
+supplies to the next, change the split. Build a rough working path, then
+remove redundant steps while comparing with that working version.
 
 ## Inversion
 
-Start from a checkable end state and infer its prerequisites. Try exchanging
-inputs and outputs where the reverse operation is simpler. Multiple inputs
-may yield one output. Run candidates forward to establish which actually work.
-A known cause of failure can eliminate a candidate, but avoiding that cause
-alone does not establish success.
+**Checking a candidate looks easier than finding one.** Suppose the unknown
+answer were given. Could you recover the starting information? In the
+[Nim example](cases.md#can-i-recover-the-original-from-a-match), the easier
+direction and feedback replace an expensive direct calculation.
+
+For planning, work backward from success to prerequisites, then verify each
+step forward. A necessary condition may still leave several possibilities.
+If the task requires the original or the only solution, actively seek a
+second match. For a task that accepts any feasible answer, verify one and stop.
 
 ## Analogy
 
-Identify a solved problem. Map its objects, relationships and constraints
-onto the new one, then map the solution back. Name a difference that could
-invalidate the transfer. Probe it before borrowing an algorithm, tool or design.
-An analogy can suggest a hypothesis. Evidence from the target decides it.
+**Another field has already solved something close.** Shannon suggests two
+shorter jumps. Connect your problem to a familiar one with a known solution,
+then translate that solution back.
+
+Identify which relationships make the borrowed solution work. Pick a
+difference that could break one of them and test it in the target setting.
+A familiar name or shape alone gives little evidence.
 
 ## Source
 
-Claude Shannon, [*Creative Thinking*](https://oandre.gal/files/2025/05/Creative-thinking-1952-Claude-Shanon.pdf),
-Bell Labs, March 20, 1952. The talk connects curiosity and a desire to improve
-existing solutions with techniques for getting past a mental rut.
+Claude Shannon, [*Creative Thinking*](Creative-thinking-1952-Claude-Shanon.pdf),
+Bell Labs, March 20, 1952 ([online copy](https://oandre.gal/files/2025/05/Creative-thinking-1952-Claude-Shanon.pdf)).
+[Page 1](Creative-thinking-1952-Claude-Shanon.pdf#page=1) discusses motivation.
+[Page 2](Creative-thinking-1952-Claude-Shanon.pdf#page=2) covers simplification,
+related solved problems (analogy), restatement and generalization.
+[Page 3](Creative-thinking-1952-Claude-Shanon.pdf#page=3) continues generalization
+and gives structural analysis and inversion. Shannon offers no fixed sequence
+or measured success rate.
 
-In the linked transcript, page 2 covers simplification, seeking related solved
-problems (analogy), restatement and the start of generalization. Page 3 continues
-generalization and describes structural analysis (decomposition) and inversion,
-including a feedback design for a machine that plays Nim.
+The workflow, depth levels, triggers, checks and recovery rules are modern
+adaptations. Three later explanations inform the exercises.
 
-The talk offers techniques, with no prescribed sequence or measured success
-rate. The five phases, effort levels, trigger rules, evidence checks, recovery
-procedure and examples are contemporary guidance for agents.
+- [Robert Gallager, section 3](https://www.itsoc.org/sites/default/files/2021-01/NITS-Dec2019_web.pdf#page=11)
+  explains why finding a useful split is itself creative work. In the editor
+  case, separating writes from replies makes a hidden difference observable.
+- [EEPW's commentary](https://www.eepw.com.cn/article/201809/391455.htm)
+  contrasts the best and worst ways to solve a problem. Try asking which
+  bad result would pass your test. This probes the test's weakness. The Nim
+  machine instead exchanges what is given and what is sought.
+- [Why QQ's video](https://www.youtube.com/watch?v=zfb7xij_3-8)
+  illustrates shrinking a bug (2:30) and getting a rough version working
+  before optimizing (5:30). The editor example combines both ideas.

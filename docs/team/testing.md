@@ -4,7 +4,7 @@
 
 在仓库根目录运行 `uv run --locked pytest -q`。CI 使用相同的锁定依赖。Python 和 pytest 只用于开发检查，使用 Skill 无需安装它们。
 
-[独立复制检查](../../tests/test_shannon_thinking.py)把整个 Skill 复制到临时目录，从 `SKILL.md` 逐个检查文档的相对路径。链接必须留在副本内，指向存在的文件，且所有随附 Markdown 资料都应能从入口到达。
+[独立复制检查](../../tests/test_shannon_thinking.py)把整个 Skill 复制到临时目录，从 `SKILL.md` 逐个检查 Markdown 中的相对路径。链接必须留在副本内，指向存在的文件，且包括演讲 PDF 在内的全部资料都应能从入口到达。此检查只验证文件路径，页码、引文和案例推导需另行核对。
 
 ## 行为验收边界
 

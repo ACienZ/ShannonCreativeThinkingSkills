@@ -8,7 +8,9 @@ from urllib.parse import urlsplit
 
 def test_standalone_copy(tmp_path: Path):
     source = Path(__file__).resolve().parents[1] / "skills" / "shannon-thinking"
-    package = shutil.copytree(source, tmp_path / source.name)
+    package = shutil.copytree(
+        source, tmp_path / source.name, ignore=shutil.ignore_patterns(".DS_Store")
+    )
     entry = package / "SKILL.md"
     assert entry.is_file()
 
@@ -20,6 +22,9 @@ def test_standalone_copy(tmp_path: Path):
         if page in visited:
             continue
         visited.add(page)
+        # 演讲原稿是二进制附件，只有 Markdown 文档需要继续解析链接。
+        if page.suffix != ".md":
+            continue
         for href in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
             url = urlsplit(href)
             if url.scheme == "https":
@@ -27,4 +32,4 @@ def test_standalone_copy(tmp_path: Path):
             target = (page.parent / url.path).resolve()
             assert target.is_relative_to(package.resolve()) and target.is_file(), href
             pending.append(target)
-    assert visited == {path.resolve() for path in package.rglob("*.md")}
+    assert visited == {path.resolve() for path in package.rglob("*") if path.is_file()}
