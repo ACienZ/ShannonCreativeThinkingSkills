@@ -8,11 +8,13 @@
 
 需要 Node.js 22.20.0 或更高版本。在[私有发行页](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases)选安装器 `.tgz`。还没有发行包时，可以[从本仓库打包](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md#从本仓库打包)。项目尚未发布到公共 npm。
 
-在**要使用它的项目根目录**打开终端。以下以下载目录里的 0.1.0 为例，文件名换成你拿到的版本。
+在**要使用它的项目根目录**打开终端。以下以下载目录为例，文件名换成你拿到的版本。
 
+<!-- x-release-please-start-version -->
 ```sh
 npx --yes --package="$HOME/Downloads/shannon-thinking-0.1.0.tgz" shannon-thinking
 ```
+<!-- x-release-please-end -->
 
 选当前项目和客户端。希望 Agent 碰到陌生任务时主动想起它，就选“添加”短指令。最后看一遍路径，确认才写入。想只复制文件，也可以[手动安装](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md#手动安装)，无需 Node.js。
 
