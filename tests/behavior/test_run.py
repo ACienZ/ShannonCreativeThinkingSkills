@@ -53,7 +53,8 @@ def test_resume_and_retry_only_once(tmp_path, monkeypatch):
     slots = run.schedule(plan)
     calls = []
 
-    def fake(plan, slot):
+    def fake(plan, slot, previous):
+        assert previous == ""
         calls.append(slot)
         failed = slot == slots[0]
         return {"slot": slot, "seconds": 1, "excluded": ["timeout"] if failed else []}

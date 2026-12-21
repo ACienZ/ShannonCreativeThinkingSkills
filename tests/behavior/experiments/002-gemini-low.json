@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-low",
+  "effort": "low",
+  "cases": ["radio-cue-order", "gallery-light-kit"],
+  "groups": ["A", "E"],
+  "rounds": 3,
+  "seed": 1222004,
+  "timeout": 180
+}

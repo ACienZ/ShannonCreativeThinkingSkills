@@ -1,0 +1,10 @@
+{
+  "client": "claude",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "cases": ["radio-cue-order", "gallery-light-kit"],
+  "groups": ["A", "E"],
+  "rounds": 3,
+  "seed": 1222003,
+  "timeout": 180
+}

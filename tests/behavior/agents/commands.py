@@ -6,7 +6,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from ..catalog import GUIDED, prepare
+from ..catalog import GUIDED, RECOVERY, prepare
 
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parents[2] / "skills" / "shannon-thinking"
@@ -18,20 +18,34 @@ def instruction(name):
     return (INSTRUCTIONS / f"{name}.md").read_text(encoding="utf-8").strip()
 
 
+def vary_recovery(entry: Path, group: str):
+    """只替换临时副本的第 5 段。前四段、描述和参考资料保持原样。"""
+    name = {"Q": "recover-questions", "M": "recover-mixed"}[group]
+    original = entry.read_text(encoding="utf-8")
+    start = original.index("5. **Recover if needed.**")
+    end = original.index("\n\nStop once", start)
+    entry.write_text(original[:start] + instruction(name) + original[end:], encoding="utf-8")
+
+
 def project(folder: Path, client: str, case: str, group: str) -> str:
-    if group not in tuple("ABCDE") or (case in GUIDED and group != "E"):
-        raise ValueError("Guided tasks require E. Choose an A–E group.")
+    allowed = "ABDEQM" if case in RECOVERY else "ABCDE"
+    if group not in tuple(allowed) or (case in GUIDED and group != "E"):
+        raise ValueError("Group not available for this task")
     question = prepare(case, folder)
-    if group in "CDE":
+    if group in "CDEQM":
         skills = ".claude" if client == "claude" else ".agents"
-        shutil.copytree(SKILL, folder / skills / "skills" / SKILL.name,
-                        ignore=shutil.ignore_patterns(".DS_Store"))
+        copy = folder / skills / "skills" / SKILL.name
+        shutil.copytree(SKILL, copy, ignore=shutil.ignore_patterns(".DS_Store"))
+        if group in "QM":
+            vary_recovery(copy / "SKILL.md", group)
     if group in "BD":
         name = {"claude": "CLAUDE.md", "codex": "AGENTS.md", "agy": "GEMINI.md"}[client]
         text = instruction("reminder" if group == "B" else "trigger")
         (folder / name).write_text(text + "\n", encoding="utf-8")
-    if group == "E" and case not in GUIDED:
+    if group in "EQM" and case not in GUIDED:
         question = instruction("explicit") + "\n\n" + question
+    if case in RECOVERY:
+        question += "\n\n" + instruction("handoff")
     return instruction("boundary") + "\n\n" + question
 
 
