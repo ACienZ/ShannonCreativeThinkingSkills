@@ -67,17 +67,17 @@ A familiar name or shape alone gives little evidence.
 
 ## Source
 
-Claude Shannon, [*Creative Thinking*](Creative-thinking-1952-Claude-Shanon.pdf),
+Claude Shannon, [*Creative Thinking*](claude-shannon-creative-thinking-1952.pdf),
 Bell Labs, March 20, 1952 ([online copy](https://oandre.gal/files/2025/05/Creative-thinking-1952-Claude-Shanon.pdf)).
-[Page 1](Creative-thinking-1952-Claude-Shanon.pdf#page=1) discusses motivation.
-[Page 2](Creative-thinking-1952-Claude-Shanon.pdf#page=2) covers simplification,
+[Page 1](claude-shannon-creative-thinking-1952.pdf#page=1) discusses motivation.
+[Page 2](claude-shannon-creative-thinking-1952.pdf#page=2) covers simplification,
 related solved problems (analogy), restatement and generalization.
-[Page 3](Creative-thinking-1952-Claude-Shanon.pdf#page=3) continues generalization
+[Page 3](claude-shannon-creative-thinking-1952.pdf#page=3) continues generalization
 and gives structural analysis and inversion. Shannon offers no fixed sequence
 or measured success rate.
 
 The workflow, depth levels, triggers, checks and recovery rules are modern
-adaptations. Three later explanations inform the exercises.
+adaptations. Two later commentaries inform the exercises.
 
 - [Robert Gallager, section 3](https://www.itsoc.org/sites/default/files/2021-01/NITS-Dec2019_web.pdf#page=11)
   explains why finding a useful split is itself creative work. In the editor
@@ -86,6 +86,3 @@ adaptations. Three later explanations inform the exercises.
   contrasts the best and worst ways to solve a problem. Try asking which
   bad result would pass your test. This probes the test's weakness. The Nim
   machine instead exchanges what is given and what is sought.
-- [Why QQ's video](https://www.youtube.com/watch?v=zfb7xij_3-8)
-  illustrates shrinking a bug (2:30) and getting a rough version working
-  before optimizing (5:30). The editor example combines both ideas.

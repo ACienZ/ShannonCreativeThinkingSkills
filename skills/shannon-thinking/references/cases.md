@@ -5,7 +5,7 @@ data. Pick the one that matches the uncertainty.
 
 ## Can I recover the original from a match?
 
-**Shannon's example.** In the [Nim machine, p. 3](Creative-thinking-1952-Claude-Shanon.pdf#page=3),
+**Shannon's example.** In the [Nim machine, p. 3](claude-shannon-creative-thinking-1952.pdf#page=3),
 computing a required number S from the given P would take many relays.
 Shannon found the other direction easier. Try a value for S, compute the P
 it would imply, and compare it with the given P. Feedback lets the machine

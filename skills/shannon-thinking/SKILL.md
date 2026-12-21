@@ -57,4 +57,4 @@ Skip a recital of the six moves.
 
 The six moves come from Shannon's 1952 talk. Depth, workflow, tools and
 checks are modern adaptations. For attribution only, see the
-[source notes](references/methods.md#source) or [original talk](references/Creative-thinking-1952-Claude-Shanon.pdf).
+[source notes](references/methods.md#source) or [original talk](references/claude-shannon-creative-thinking-1952.pdf).
