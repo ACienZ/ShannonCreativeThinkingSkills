@@ -6,11 +6,11 @@
 
 - [独立 Skill](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/3) 可以整目录复制使用。入口、方法、案例和演讲 PDF 放在一起。
 - [安装预览](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/18) 支持 Codex 和 Claude Code、当前项目和个人全局、共享和复制。用户可以选择添加短指令。
-- [安装、更新和卸载 #12](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/12) 对照原安装记录检查文件和短句。具体路径与失败处理见[安装器内部流程](api.md#安装器怎样预览改动)，实测场景见[测试说明](testing.md#检查-npx-入口和安装预览)。
+- [安装、更新和卸载](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/19) 对照原安装记录检查文件和短句。具体路径与失败处理见[安装器内部流程](api.md#安装器怎样预览改动)，实测场景见[测试说明](testing.md#检查-npx-入口和安装预览)。
+- [用户教程 #13](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/13) 介绍[如何安装](../user/getting-started.md)、[日常使用](../user/overview.md)和[选项与冲突处理](../user/configuration.md)。
 
 ## 已确认，待实施
 
-- [用户教程 #13](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/13) 从首页带用户装好第一份 Skill，再说明点名使用、自动触发、选项、升级、冲突和卸载。用本地包在两个独立项目和临时个人目录按教程操作。
 - [自动发布 #14](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/14) 按以下约定配置 GitHub Actions，检查版本、解包清单、安装效果和下载路径。当前没有公开 npm 包。
 
 ## 发布前必须确认的两件事
