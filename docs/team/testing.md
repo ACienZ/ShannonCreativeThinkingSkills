@@ -66,3 +66,17 @@ uv run --locked python -m tests.behavior.evaluation.comparison \
 ```
 
 检查输出中是否意外含有个人信息，再把审核过的汇总放到该批次的报告目录。首轮的比较程序只接受八题、五组、五轮组成的完整位置表。缺失的会话要报告原因，不要用其他题补足。
+
+## 检查 npx 入口和安装预览
+
+在根目录用 Node.js 22.20.0 或更高版本运行。第一条命令按锁文件下载依赖，后两步不访问模型。
+
+```sh
+npm ci --ignore-scripts
+npm test
+node installer/cli.mjs --dry-run --client both --trigger
+```
+
+[预览测试](../../tests/installation/preview.test.mjs)使用临时个人目录和项目，检查双客户端共享、独立复制、已有指令、导入、同名目录、断链和退出码。[打包测试](../../tests/installation/package.test.mjs)核对 npm 包的可执行入口和完整文件清单，测试、团队文档和原始答卷都不应出现。安装器内的短指令与首轮对照使用的短句一致。
+
+只预览时目标项目和个人配置都不能发生变化。npx 自己可能使用 npm 缓存。本地真实压缩包在两个临时项目完成了预览和交互取消检查。此处没有验证写入能力。

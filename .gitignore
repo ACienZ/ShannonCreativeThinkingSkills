@@ -16,3 +16,7 @@ wheels/
 
 # macOS
 .DS_Store
+
+# Local Node tooling and packed installers
+node_modules/
+*.tgz
