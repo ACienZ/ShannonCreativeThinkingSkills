@@ -66,6 +66,9 @@ function importsFile(source, body, target) {
   });
 }
 
+const claudeProjectFiles = ['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md'];
+const extraRule = '.claude/rules/shannon-thinking.md';
+
 function projectRules(root, client, home, env) {
   const codex = client !== 'claude' ? codexRules(root) : null;
   if (client === 'codex') return [codex];
@@ -79,8 +82,7 @@ function projectRules(root, client, home, env) {
     if (error.code !== 'ENOENT') throw new Error('无法核对 Claude 项目指令设置，请检查 settings.json。');
   }
   if (policy === 'managed-only') throw new Error('Claude 只加载组织指令。可使用 --no-trigger 仅安装文件。');
-  const names = ['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md'];
-  const existing = names.filter(file => inspect(root, file) !== 'missing');
+  const existing = claudeProjectFiles.filter(file => inspect(root, file) !== 'missing');
   if (codex === 'AGENTS.md' && policy === 'claude-md-and-agents-md') return [codex];
   if (codex && existing.some(file => inspect(root, file) === 'link'
       && inspect(root, codex) === 'file'
@@ -89,23 +91,45 @@ function projectRules(root, client, home, env) {
     return [codex];
   }
   if (existing.length) return [codex, existing[0]].filter(Boolean);
-  const upstream = ancestorHas(root, names, home);
+  const upstream = ancestorHas(root, claudeProjectFiles, home);
   if (codex === 'AGENTS.md' && !upstream && policy !== 'claude-md') return [codex];
 
   // Claude 优先读 CLAUDE.md。新建它可能让用户原有 AGENTS.md 失效。
   const keepAgents = inspect(root, 'AGENTS.md') !== 'missing' || ancestorHas(root, ['AGENTS.md'], home);
-  const claude = keepAgents || upstream || codex ? '.claude/rules/shannon-thinking.md' : 'CLAUDE.md';
+  const claude = keepAgents || upstream || codex ? extraRule : 'CLAUDE.md';
   return [codex, claude].filter(Boolean);
 }
 
-export function layout(options, context = {}) {
+// 卸载时用户可能已新建覆盖文件。只找原来的标记，记录本身不能指定任意文件。
+function originalRules(paths, { client, scope, hint }, codexHome, claudeHome) {
+  const pending = [...paths];
+  const conflict = () => { throw new Error('安装记录与允许的指令路径不一致。'); };
+  if (hint && client !== 'claude') {
+    const codex = ['AGENTS.md', 'AGENTS.override.md'].map(file => join(codexHome, file));
+    if (!codex.includes(pending.shift())) conflict();
+  }
+  const shared = client === 'both' && scope === 'project' && !pending.length;
+  if (hint && client !== 'codex' && !shared) {
+    const claude = scope === 'project' ? [...claudeProjectFiles, extraRule] : [join(claudeHome, 'CLAUDE.md')];
+    if (!claude.includes(pending.shift())) conflict();
+  }
+  if (pending.length) conflict();
+  return paths;
+}
+
+export function rootFor(scope, context = {}) {
+  return realpathSync(scope === 'global' ? context.home ?? homedir() : context.cwd ?? process.cwd());
+}
+
+export function layout(options, context = {}, uninstallPaths) {
   const { client, scope, mode, hint } = options;
   const home = context.home ?? homedir();
   const env = context.env ?? process.env;
-  const root = realpathSync(scope === 'global' ? home : context.cwd ?? process.cwd());
+  const root = rootFor(scope, context);
   const config = (variable, fallback) => scope === 'global' && env[variable]
     ? relative(root, resolve(env[variable])) : fallback;
   const claudeHome = config('CLAUDE_CONFIG_DIR', '.claude');
+  const codexHome = config('CODEX_HOME', scope === 'global' ? '.codex' : '');
   const codexPath = join('.agents', 'skills', NAME);
   const claudePath = join(claudeHome, 'skills', NAME);
   const skills = [];
@@ -116,9 +140,12 @@ export function layout(options, context = {}) {
                      : { path: claudePath });
   }
   let instructions = [];
-  if (hint && scope === 'project') instructions = projectRules(root, client, realpathSync(home), env);
-  if (hint && scope === 'global') {
-    if (client !== 'claude') instructions.push(codexRules(root, config('CODEX_HOME', '.codex')));
+  if (uninstallPaths) {
+    instructions = originalRules(uninstallPaths, options, codexHome, claudeHome);
+  } else if (hint && scope === 'project') {
+    instructions = projectRules(root, client, realpathSync(home), env);
+  } else if (hint && scope === 'global') {
+    if (client !== 'claude') instructions.push(codexRules(root, codexHome));
     if (client !== 'codex') instructions.push(join(claudeHome, 'CLAUDE.md'));
   }
   const paths = [RECORD, ...skills.map(s => s.path), ...instructions];

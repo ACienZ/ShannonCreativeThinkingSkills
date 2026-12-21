@@ -22,6 +22,8 @@ test('npm exposes one executable and only the selected installer and Skill files
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     'README.md', 'package.json', 'installer/cli.mjs', 'installer/options.mjs',
     'installer/preview.mjs', 'installer/layout.mjs', 'installer/trigger.md',
+    'installer/payload.mjs', 'installer/lifecycle.mjs', 'installer/instructions.mjs',
+    'installer/transaction.mjs',
     'skills/shannon-thinking/SKILL.md',
     'skills/shannon-thinking/references/cases.md',
     'skills/shannon-thinking/references/methods.md',
