@@ -4,7 +4,9 @@
 
 **已实施**　[核心 #2](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/3) 可以整目录复制到目标项目中。用户在新会话点名就能试用。示例见[项目首页](../../README.md)。
 
-**已确认方向，待实现**　提供一条 `npx` 命令，选择 Codex、Claude Code 或两者，选择当前项目或个人全局。双客户端默认共用一份 Skill，也能选择复制。触发句与核心分开维护。以下内容是拟议实现，命令和发布产物还未上线。
+**已实施**　[安装预览 #11](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/11) 可以通过本地 npm 包选择 Codex、Claude Code 或两者，选择当前项目或个人全局，并预览共享或复制、短指令和路径冲突。实际选择规则见[安装器内部流程](api.md#安装器怎样预览改动)。
+
+**已确认方向，待实现**　[文件写入与卸载 #12](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/12)、[用户教程 #13](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/13) 和 [自动发布 #14](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/14)。以下安装示例描述目标行为。当前没有公开 npm 包。
 
 ## 用户在项目中第一次安装
 

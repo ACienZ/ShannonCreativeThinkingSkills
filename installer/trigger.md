@@ -1,0 +1,1 @@
+Read and apply `shannon-thinking` for unfamiliar tools or domains, open-ended research or design, tradeoffs across multiple constraints, or alternative approaches. Reconsider it when attempts repeat, stall or grow unwieldy. Skip routine tasks with a reliable path.
