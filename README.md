@@ -1,21 +1,23 @@
 # Shannon Thinking
 
-**Shannon Thinking** 是用于 Codex 和 Claude Code 的问题求解技能。面对陌生工具、相互冲突的约束或反复失败的方案时，它引导 Agent 找出需要验证的假设，尝试另一种解法，并按原始要求检查结果。
+English · [简体中文](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/README.zh-CN.md)
 
-它采用 Claude Shannon 在 1952 年演讲 [Creative Thinking](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) 中介绍的六种方法。探索深度、工具调用和失败恢复流程是针对 AI Agent 的扩展。
+Shannon Thinking is an Agent Skill for **Codex** and **Claude Code**. Use it when a problem is unfamiliar, constraints conflict, or the same fix keeps failing.
 
-## 安装
+The skill helps the agent isolate a small example, try a different approach, and check the result against the original requirements. It draws on six methods from Claude Shannon’s 1952 talk [Creative Thinking](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) — simplification, restatement, generalization, decomposition, inversion, and analogy.
 
-从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 下载发行附件。访问私有仓库需要相应权限。
+## Installation
 
-| 方式 | 下载文件 | 适用场景 |
-| --- | --- | --- |
-| **交互式安装** | `.tgz` | 选择客户端、项目级或用户级安装，按需添加触发指令，支持更新和卸载 |
-| [手动安装](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md#手动安装) | `.zip` | 直接复制独立 Skill，无需 Node.js |
+Sign in with a GitHub account that has access to this private repository. Download one of the following files from [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest).
 
-### 使用 npx 安装
+| Asset | Use it for |
+| --- | --- |
+| `.tgz` | Interactive installation with `npx`, updates, and removal. Requires Node.js 22.20.0 or later and npm. |
+| `.zip` | Manual installation. Extract `shannon-thinking/` into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code in your project. |
 
-需要 Node.js 22.20.0 或更高版本及 npm。将 `.tgz` 保存到下载目录，在**目标项目根目录**执行以下命令。示例适用于 macOS 和 Linux。
+### Install with npx
+
+Save the `.tgz` file in your Downloads folder. On macOS or Linux, run this command **from the root of the project** where you want to use the skill.
 
 <!-- x-release-please-start-version -->
 ```sh
@@ -23,31 +25,43 @@ npx --yes --package="$HOME/Downloads/shannon-thinking-0.1.0.tgz" shannon-thinkin
 ```
 <!-- x-release-please-end -->
 
-默认安装到当前项目。选择客户端后，核对文件路径并输入 `y` 确认。要在多个项目中使用，安装范围选择“个人全局”。本项目尚未发布到公共 npm。
+The installer prompts are in Chinese. Press Enter to accept a default, or enter the number of your choice.
 
-## 使用示例
+1. **Scope** — `1` installs in the current project, `2` installs for your user account.
+2. **Client** — `1` selects both clients, `2` selects Codex, `3` selects Claude Code.
+3. **Storage** — For both clients, `1` shares a single copy through a symlink, `2` keeps separate copies.
+4. **Trigger** — `1` skips this step. Choose `2` to add a short instruction that reminds the agent to use the skill for unfamiliar tasks or when progress stalls.
 
-安装后新建会话。下面两条消息描述同一个调试任务，按客户端选择一条。
+Review the file paths and enter `y` to install.
+
+## Usage
+
+Start a new session in your project. Here is a debugging task you can try in either client.
 
 **Codex**
 
 ```text
-$shannon-thinking 日报按“客户号:订单号”去重，两列都可能含冒号。请复现漏行，修复后验证去重和顺序。
+$shannon-thinking Our daily report drops orders. The deduplication key
+joins customer ID and order ID with a colon. Both IDs can contain colons.
+Reproduce and fix the bug. Verify that we keep the first copy of each
+order and preserve the input order.
 ```
 
 **Claude Code**
 
 ```text
-/shannon-thinking 日报按“客户号:订单号”去重，两列都可能含冒号。请复现漏行，修复后验证去重和顺序。
+/shannon-thinking Our daily report drops orders. The deduplication key
+joins customer ID and order ID with a colon. Both IDs can contain colons.
+Reproduce and fix the bug. Verify that we keep the first copy of each
+order and preserve the input order.
 ```
 
-`("c:a", "b")` 和 `("c", "a:b")` 拼接后都是 `c:a:b`。可用这两条记录和一条完全重复的记录验证修复。正确结果保留两笔不同订单，并维持首次出现的顺序。
+For a minimal test, use `("c:a", "b")`, `("c", "a:b")`, and a repeat of the first record. Both distinct orders produce the key `c:a:b`. A correct fix keeps the first two records in order and drops the repeat.
 
-也可以在安装时添加短触发指令，让 Agent 在任务复杂或进展受阻时考虑调用 Skill。是否自动调用取决于具体任务和客户端。
+## User guides
 
-## 文档
+The detailed guides are available in Simplified Chinese.
 
-- [安装、验证、更新与卸载](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md)
-- [六种思维方法与应用示例](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md)
-- [安装选项、文件路径与故障排查](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/configuration.md)
-- [项目文档与测试报告](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/README.md)
+- [Installation, updates, and removal](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md)
+- [The six methods and example tasks](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md)
+- [Configuration and troubleshooting](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/configuration.md)

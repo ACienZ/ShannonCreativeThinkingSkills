@@ -24,10 +24,10 @@ npx --yes --package="$pkg" shannon-thinking --scope project --client codex --no-
 | --- | --- | --- |
 | `--scope project\|global` | `project` | 当前工作目录或当前用户的个人目录 |
 | `--client both\|codex\|claude` | `both` | 同时安装两个客户端，或指定其中之一 |
-| `--mode symlink\|copy` | 双客户端 `symlink`，单客户端 `copy` | 双客户端可共享或独立复制。单客户端只能复制 |
+| `--mode symlink\|copy` | 双客户端 `symlink`，单客户端 `copy` | 双客户端可共享或独立复制。单客户端使用独立副本 |
 | `--trigger`、`--no-trigger` | `--no-trigger` | 是否在客户端指令文件中添加短触发指令 |
 | `--dry-run` | 关闭 | 仅预览，不进入交互确认 |
-| `--yes` | 关闭 | 跳过安装器确认，不能与 `--dry-run` 同用 |
+| `--yes` | 关闭 | 跳过安装器确认，与 `--dry-run` 互斥 |
 | `--help`、`--version` | — | 显示帮助或版本并退出 |
 
 [更新与卸载](getting-started.md#更新与卸载)只接受范围、预览和确认选项。命令开头的 `npx --yes` 与安装器参数 `shannon-thinking --yes` 分别控制两个程序。
@@ -60,4 +60,4 @@ npx --yes --package="$pkg" shannon-thinking --scope project --client codex --no-
 | 未找到安装记录，或记录与路径不符 | 检查工作目录、`--scope` 和自定义目录变量。变更指令位置前，先在原范围预览卸载。 |
 | 软链接创建失败 | 确认回退结果，核对原有文件后改用 `copy`。 |
 | 存在 `install.lock` 或要求手动核对 | 确认没有正在运行的安装器。备份现场，对照安装记录检查中断的写入。 |
-| 找不到 Skill 或未自动调用 | 检查目录并新建会话，尝试显式调用。如果可以调用，检查短指令和客户端规则。详见[自动触发的限制](overview.md#自动触发的限制)。 |
+| 找不到 Skill 或未自动调用 | 检查目录并新建会话，尝试显式调用。如果可以调用，检查短指令和客户端规则。详见[自动触发](overview.md#自动触发)。 |

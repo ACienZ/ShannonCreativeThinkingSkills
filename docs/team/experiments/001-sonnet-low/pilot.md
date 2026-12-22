@@ -23,4 +23,4 @@ Sonnet 的 16 次作答均有效。Gemini 的工具权限与 Sonnet 不同，预
 
 预试中的有效答卷全部通过。正式比较仍按原计划保留八题，重点观察是否误触发、是否引入退步和额外开销。新任务另外验证。预试不计入五组成绩。
 
-这两批预试使用 [Claude Code 2.1.351](../../../../tests/behavior/experiments/pilot-sonnet-low.json) 和 [Antigravity CLI 1.6.1](../../../../tests/behavior/experiments/pilot-gemini-low.json)。不同客户端的执行权限有差异，不做跨模型名次比较。
+这两批预试使用 [Claude Code 2.1.351](../../../../tests/behavior/experiments/pilot-sonnet-low.json) 和 [Antigravity CLI 1.6.1](../../../../tests/behavior/experiments/pilot-gemini-low.json)。

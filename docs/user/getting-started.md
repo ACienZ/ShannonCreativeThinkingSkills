@@ -39,7 +39,7 @@ npx --yes --package="$pkg" shannon-thinking
 | --- | --- |
 | 安装范围 | 选择“当前目录”或“个人全局”。项目级安装使用终端当前目录。 |
 | 客户端 | 选择“两者”、Codex 或 Claude Code。 |
-| 保存方式 | 仅在双客户端时询问。默认共享同一份文件，不能使用软链接时选“各存一份”。 |
+| 保存方式 | 仅在双客户端时询问。默认共享同一份文件，环境不支持软链接时选“各存一份”。 |
 | 短触发指令 | 默认跳过。选择“添加”后，安装器会在预览中列出需要修改的指令文件。 |
 | 写入确认 | 核对路径和文件列表，输入 `y` 确认。直接回车取消，也可以在任一步输入 `q` 退出。 |
 
@@ -60,7 +60,7 @@ npx --yes --package="$pkg" shannon-thinking
 | Codex | `$shannon-thinking 请读取 SKILL.md，列出四档探索深度。` |
 | Claude Code | `/shannon-thinking 请读取 SKILL.md，列出四档探索深度。` |
 
-核对工具记录中的调用或入口读取事件，并检查回复是否列出 Direct、Quick scan、Structured exploration 和 Deep exploration。仅凭回复无法确认文件来源。若无法调用，参见[故障排查](configuration.md#故障排查)。
+核对工具记录中的调用或入口读取事件，并检查回复是否列出 Direct、Quick scan、Structured exploration 和 Deep exploration。调用失败时，参见[故障排查](configuration.md#故障排查)。
 
 ## 更新与卸载
 

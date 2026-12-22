@@ -17,7 +17,7 @@ def test_tag_requires_the_recorded_release(monkeypatch):
     def use_manifest(manifest):
         monkeypatch.setattr(
             release, "read_json",
-            lambda path: manifest if path == ".release-please-manifest.json" else read(path),
+            lambda path: manifest if path == release.MANIFEST else read(path),
         )
 
     use_manifest({})
@@ -27,6 +27,32 @@ def test_tag_requires_the_recorded_release(monkeypatch):
     assert release.check_version(f"v{version}") == version
     with pytest.raises(ValueError, match="标签"):
         release.check_version("v99.999.999")
+
+
+def test_release_paths_and_installation_guides():
+    workflow = (release.ROOT / ".github/workflows/release.yml").read_text()
+    assert f"config-file: {release.CONFIG}" in workflow
+    assert f"manifest-file: {release.MANIFEST}" in workflow
+    config = release.read_json(release.CONFIG)["packages"]["."]
+    assert config["changelog-path"] == ".github/CHANGELOG.md"
+    assert (release.ROOT / config["changelog-path"]).is_file()
+    assert set(config["extra-files"]) == {
+        "README.md", "docs/README.zh-CN.md", "docs/user/getting-started.md",
+    }
+
+
+def test_outdated_chinese_example_fails_release_check(tmp_path, monkeypatch):
+    version = release.check_version(None)
+    guide = "docs/README.zh-CN.md"
+    for name in ("package.json", "package-lock.json", release.CONFIG, release.MANIFEST,
+                 "README.md", guide, "docs/user/getting-started.md"):
+        target = tmp_path / name
+        target.parent.mkdir(exist_ok=True, parents=True)
+        text = (release.ROOT / name).read_text()
+        target.write_text(text.replace(f"-{version}.tgz", "-0.0.0.tgz") if name == guide else text)
+    monkeypatch.setattr(release, "ROOT", tmp_path)
+    with pytest.raises(ValueError, match="README.zh-CN.md"):
+        release.check_version(f"v{version}")
 
 
 def mock_tarball(target: Path, extra=False):

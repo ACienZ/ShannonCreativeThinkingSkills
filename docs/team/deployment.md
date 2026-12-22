@@ -1,20 +1,33 @@
 # 版本发布与安装包验证
 
-用户通过[私有 GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 获取安装器 `.tgz`、独立 Skill `.zip` 和 `SHA256SUMS`。三份附件必须来自同一标签。GitHub 自动生成的源代码归档不计入用户安装包。用户侧的[文件选择和校验方法](../user/getting-started.md#安装方式与环境要求)单独维护。
+用户通过[私有 GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 获取安装器 `.tgz`、独立 Skill `.zip` 和 `SHA256SUMS`。三份附件必须来自同一标签。下载和校验步骤见[安装指南](../user/getting-started.md#安装方式与环境要求)。
 
 ## 发布流程
 
-[Release 工作流](../../.github/workflows/release.yml)由推送至 `main` 触发。主分支检查成功、生成版本 PR、发布附件是不同的状态。
+推送至 `main` 后，GitHub Actions 启动 [Release 工作流](../../.github/workflows/release.yml)。
 
 | 作业 | 触发条件 | 核验内容 |
 | --- | --- | --- |
 | `checks` | 每次推送至主分支 | 复用[常规检查](../../.github/workflows/ci.yml)，运行 Python 和 Node 测试，构建并试装。无需模型账号。 |
-| `please` | 常规检查成功 | [Release Please](https://github.com/googleapis/release-please-action) 根据[配置](../../release-please-config.json)和提交历史判断是否需要发布，维护版本 PR。仅测试或文档改动通常不触发版本更新。 |
+| `please` | 常规检查成功 | [Release Please](https://github.com/googleapis/release-please-action) 根据[配置](../../.github/release-please-config.json)和提交历史判断是否需要发布，维护版本 PR。仅测试或文档改动通常不触发版本更新。 |
 | `candidate` | 生成或更新版本 PR | 直接检查版本分支，避免依赖机器人创建 PR 后的二次触发。由维护者审阅并合并版本 PR。 |
 | `assets` | 版本 PR 合并后，Release Please 创建标签与 Release | 核对标签的目标提交，按该提交构建并上传三个附件。 |
 | `download` | 附件上传成功 | 使用只读权限重新下载三个附件，核对版本、校验值和逐文件内容，在临时项目安装并卸载。 |
 
-私有发行验收需要核实远端标签、目标提交、正式 Release、三个附件和 `download` 的结果。版本依据 [package.json](../../package.json) 核对。版本 PR 同步锁文件、[版本清单](../../.release-please-manifest.json)、首页及安装指南中的命令。`pyproject.toml` 仅管理开发测试环境。
+发布后，核实远端标签、目标提交、正式 Release、三个附件和 `download` 作业的结果。
+
+## 版本文件
+
+[Release Please 配置](../../.github/release-please-config.json)以仓库根目录为包路径。版本 PR 同步更新以下文件。
+
+| 文件 | 更新内容 |
+| --- | --- |
+| [package.json](../../package.json) 和 [package-lock.json](../../package-lock.json) | 安装器版本号 |
+| [版本清单](../../.github/.release-please-manifest.json) | 根包 `.` 的版本号 |
+| [变更日志](../../.github/CHANGELOG.md) | 在历史记录之前加入新版本条目 |
+| [英文首页](../../README.md)、[中文首页](../README.zh-CN.md)和[安装指南](../user/getting-started.md) | 将安装命令中的 `.tgz` 文件名更新到新版本 |
+
+编辑安装示例时，保留代码块前后的 `x-release-please-start-version` 和 `x-release-please-end` 标记。[打包脚本](../../scripts/release.py)会核对配置中 `extra-files` 列出的每份文档。
 
 ## 本地验证
 
@@ -39,4 +52,4 @@ uv run --locked python scripts/release.py check dist/candidate
 
 当前 `package.json` 使用 `private: true`，仓库未启用 `SHANNON_PUBLISH_NPM`。私有发布无需 npm 发布凭据。
 
-公开前需确认分发范围、演讲 PDF 授权、包名和发布身份。启用时需单独审查包的公开标志，按 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 绑定本仓库的 `release.yml`，并设置仓库变量。可选的 `npm` 作业使用短期身份凭据，发布通过下载验证的同一份安装器。该路径尚未实际发布验证。
+公开前需确认分发范围、演讲 PDF 授权、包名和发布身份。启用时需单独审查包的公开标志，按 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 绑定本仓库的 `release.yml`，并设置仓库变量。可选的 `npm` 作业使用短期身份凭据，发布通过下载验证的同一份安装器。

@@ -13,6 +13,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "shannon-thinking"
 SKILL = ROOT / "skills" / NAME
+CONFIG = ".github/release-please-config.json"
+MANIFEST = ".github/.release-please-manifest.json"
 
 
 def read_json(path):
@@ -24,8 +26,9 @@ def check_version(tag):
     package = read_json("package.json")
     version = package["version"]
     lock = read_json("package-lock.json")
-    manifest = read_json(".release-please-manifest.json")
-    initial = read_json("release-please-config.json")["packages"]["."]["initial-version"]
+    manifest = read_json(MANIFEST)
+    config = read_json(CONFIG)["packages"]["."]
+    initial = config["initial-version"]
     if (package["name"] != NAME or lock["version"] != version
             or lock["packages"][""]["version"] != version):
         raise ValueError("package.json 与锁文件不一致")
@@ -33,8 +36,11 @@ def check_version(tag):
         raise ValueError("版本清单与安装包不一致")
     if tag and tag != f"v{version}":
         raise ValueError(f"标签 {tag} 与安装包 {version} 不一致")
-    for file in ("README.md", "docs/user/getting-started.md"):
-        if f"{NAME}-{version}.tgz" not in (ROOT / file).read_text(encoding="utf-8"):
+    for file in config["extra-files"]:
+        text = (ROOT / file).read_text(encoding="utf-8")
+        example = text.partition("<!-- x-release-please-start-version -->")[2]
+        command, end, _ = example.partition("<!-- x-release-please-end -->")
+        if not end or f"{NAME}-{version}.tgz" not in command:
             raise ValueError(f"{file} 的安装命令没有使用当前版本")
     return version
 
