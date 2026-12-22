@@ -12,13 +12,13 @@
 
 #### 从 GitHub 直接安装
 
-确保本机已安装 Git，并且当前账号有权克隆仓库。在项目根目录运行以下命令。
+仓库已公开，无需登录 GitHub。安装 Git 后，在项目根目录的交互式终端中运行以下命令。
 
 ```sh
 npx skills add ACienZ/ShannonCreativeThinkingSkills
 ```
 
-[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 从仓库默认分支读取 `skills/shannon-thinking/`。可以在命令末尾添加参数，指定安装范围和客户端。
+[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 从 `main` 分支读取 `skills/shannon-thinking/`。按提示选择客户端、安装范围和保存方式，确认预览中列出的目标目录后再安装。也可以在命令末尾添加参数。
 
 | 目标 | 追加参数 |
 | --- | --- |
@@ -27,7 +27,13 @@ npx skills add ACienZ/ShannonCreativeThinkingSkills
 | 当前项目的两个客户端 | `-a codex claude-code` |
 | 所有项目的两个客户端 | `-g -a codex claude-code` |
 
-项目安装会在 `skills-lock.json` 中记录来源和版本。`AGENTS.md` 和 `CLAUDE.md` 保持原样。
+在脚本或没有交互终端的环境中，请指定客户端并加上 `-y`。例如，以下命令会在当前项目中为 Codex 和 Claude Code 安装 Skill，跳过 npx 和 Skills CLI 的确认提示。
+
+```sh
+npx --yes skills add ACienZ/ShannonCreativeThinkingSkills -a codex claude-code -y
+```
+
+项目安装会在 `skills-lock.json` 中记录来源和提交版本。`AGENTS.md` 和 `CLAUDE.md` 保持原样。
 
 #### 使用项目安装器
 
@@ -156,7 +162,7 @@ npx --yes --package="$pkg" shannon-thinking uninstall --scope project
 
 ### 发布附件与校验
 
-登录有权访问此仓库的 GitHub 账号，打开[最新版本](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest)的 **Assets**。按用途下载对应文件。
+打开[最新版本](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest)的 **Assets**，按用途下载对应文件。发布附件可直接下载，无需登录 GitHub。
 
 | 文件 | 用途 |
 | --- | --- |

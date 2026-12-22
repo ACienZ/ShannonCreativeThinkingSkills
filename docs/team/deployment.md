@@ -56,6 +56,6 @@ uv run --locked python scripts/release.py check dist/candidate
 
 ## 公共 npm 发布
 
-当前 [package.json](../../package.json) 设置了 `private: true`。通过 GitHub Releases 分发的安装器可直接从本地文件运行。
+公开仓库中的 Skill 和 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 附件均可匿名下载。[package.json](../../package.json) 中的 `private: true` 用于阻止将项目安装器发布到 npm。用户仍可用 npx 运行下载的 `.tgz`。
 
 启用公共 npm 发布前，维护者需确认公开文件范围、演讲 PDF 的分发授权和发布身份，并核对 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 与 `release.yml` 的绑定。可选的 `npm` 作业要求仓库变量 `SHANNON_PUBLISH_NPM` 为 `true`，并检查下载包的名称、版本和公开标志。

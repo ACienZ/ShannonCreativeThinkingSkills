@@ -14,13 +14,13 @@ Both methods work with Codex and Claude Code. Once installed, you can [invoke th
 
 ### 1. Install with npx
 
-Run this command from your project root. You’ll need Node.js 22.20.0 or later, npm, Git, and read access to the repository.
+With Node.js 22.20.0 or later, npm, and Git installed, run this command from your project root. No GitHub sign-in is required.
 
 ```sh
 npx skills add ACienZ/ShannonCreativeThinkingSkills
 ```
 
-The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) installs the skill directly from GitHub and leaves `AGENTS.md` and `CLAUDE.md` unchanged. Append `-a codex` or `-a claude-code` to target one client. Add `-g` to install for all your projects.
+Select your clients and installation scope, then confirm the preview. The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) installs the skill from the public repository and leaves `AGENTS.md` and `CLAUDE.md` unchanged. Append `-a codex` or `-a claude-code` to target one client. Add `-g` to install for all your projects.
 
 <details>
 <summary>Let the installer add a prompt to AGENTS.md or CLAUDE.md</summary>
