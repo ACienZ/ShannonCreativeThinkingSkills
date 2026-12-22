@@ -1,8 +1,10 @@
 # 安装与打包测试
 
-## 本地检查
+修改 Skill 时，先确认复制后的目录可以独立使用。修改安装器时，检查预览和实际写入是否一致。发布前，用新构建的安装包走完安装和卸载流程。
 
-在仓库根目录执行。Python 版本见 [.python-version](../../.python-version)，依赖由 uv 管理。安装器测试要求 Node.js 22.20.0 或更高版本及 npm。首次准备依赖可能需要联网。
+## 本地运行
+
+在仓库根目录执行。使用 [项目指定的 Python 版本](../../.python-version)、uv、Node.js 22.20.0 或更高版本和 npm。首次安装依赖可能需要联网。
 
 ```sh
 uv run --locked pytest -q
@@ -10,17 +12,28 @@ npm ci --ignore-scripts
 npm test
 ```
 
-## 文件与安装测试
+[Tests 工作流](../../.github/workflows/ci.yml)在分支推送和 PR 上分别运行 `pytest` 与 `installer`。后者还执行[打包与试装](deployment.md#本地验证)。两个客户端的文件操作使用临时目录。
 
-| 范围 | 自动检查 |
-| --- | --- |
-| [独立 Skill](../../tests/package/test_standalone_copy.py) | 复制目录后，从入口逐级访问方法、案例和演讲原文，核对四个文件。 |
-| [发行附件](../../tests/package/test_release.py)和[npm 包](../../tests/installation/package.test.mjs) | 核对版本、可执行入口、短指令中的技能名称、文件清单和校验值。 |
-| [预览](../../tests/installation/preview.test.mjs) | 检查项目与用户目录、共享和复制模式、指令导入、路径冲突与取消。 |
-| [安装生命周期](../../tests/installation/lifecycle.test.mjs) | 使用临时目录执行安装、更新、卸载，检查用户改动保护、写入失败回退和项目隔离。 |
+## 按改动定位测试
 
-## 手动核对
+| 改了什么 | 首先查看 | 重点检查 |
+| --- | --- | --- |
+| Skill 入口、随附资料 | [test_standalone_copy.py](../../tests/package/test_standalone_copy.py) | 独立复制后，从入口能访问全部四个文件，路径留在 Skill 目录中。 |
+| 版本、安装示例、发行附件 | [test_release.py](../../tests/package/test_release.py) | 版本清单、标签、示例命令和包内容一致，缺失、多余或损坏的附件会被发现。 |
+| npm 包内容 | [package.test.mjs](../../tests/installation/package.test.mjs) | 可执行入口、依赖版本、提示词引用的名称和文件清单正确。 |
+| 参数、路径、指令文件 | [preview.test.mjs](../../tests/installation/preview.test.mjs) | 项目与全局路径、软链接、已有指令和导入关系处理正确。预览和取消不改动目标文件。 |
+| 安装、更新、卸载 | [lifecycle.test.mjs](../../tests/installation/lifecycle.test.mjs) | 保护用户修改，隔离不同项目，发生写入错误时按计划回退。 |
 
-1. 运行 `node installer/cli.mjs --dry-run --client both --trigger`，核对预览中的目标目录和短指令位置。
-2. 按[本地构建与校验](deployment.md#本地验证)制作安装包并在临时目录试装。
-3. 修改案例或使用说明时，核对两份首页的安装命令、相对链接和示例中的数据。修改 Skill 引用时，从一份独立副本检查资料是否可访问。
+## 文档复核
+
+- 对照 [英文首页](../../README.md)、[中文首页](../README.zh-CN.md)和[安装指南](../user/getting-started.md)，核对版本标记、文件名、命令及默认选项。
+- 预览 Markdown，检查目录跳转、表格和代码块。案例应说明用户遇到的困难、Agent 提出的不同思路，以及读者可以继续问什么。
+- 修改随附资料时，从解压后的 ZIP 打开 `SKILL.md`，按相对链接依次查看方法、案例和演讲原文。
+
+要确认两个客户端共享一份 Skill 时会写入哪些文件，可在仓库根目录只查看计划。
+
+```sh
+node installer/cli.mjs --dry-run --client both --trigger
+```
+
+核对预览中的根目录、软链接目标、提示词位置和安装记录。不同项目已有的指令文件会影响选择，详见[路径解析](api.md#安装计划与预览)。

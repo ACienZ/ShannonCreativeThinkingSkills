@@ -1,71 +1,81 @@
-# Choosing a useful perspective
+# Using the six methods
 
-Use the user's sticking point to choose a method. Give them the observation,
-example or question that makes the next step clearer.
+Start with the obstacle the user described. Each method changes something
+different about the problem. Use the most promising changes together.
 
 ## Simplification
 
-**Too much is happening at once.** Strip away detail until a smaller version
-can be solved. Shannon warns that removing too much can leave you solving
-another problem entirely.
+**What can we temporarily hold fixed?** Find the smallest version that
+preserves the difficulty. State the assumption and remember when it must
+be lifted. A simpler case is useful if it still requires you to solve the
+part that made the original hard.
 
-Keep one observation that shows the difficulty is still present. If a failure
-vanishes as you shrink the case, restore the last thing you removed and vary
-it alone. Record each omission alongside the check that will put it back.
-Keep permissions and safety limits in force throughout.
+For example, a saving bug may need only two edits. With one edit the bug
+disappears because the two replies can no longer arrive out of order.
+Keep both edits and remove unrelated activity first.
 
 ## Restatement
 
-**Every proposal repeats the same assumption.** Describe the same outcome in
-several ways and put them side by side. A user sees a lost edit. The database
-sees ordered writes. The screen sees replies arriving. Which views can disagree?
+**Which question would the answer actually settle?** Express the same goal
+in terms of a comparison, a sequence of events, a diagram or a different
+person's point of view. Explain what the new form makes easier.
 
-Find an observation that tells those views apart. Check that the new wording
-still honors explicit requirements, including any method the user mandated.
+When a user asks for an exact probability to compare several opportunities,
+a ranking can help them choose which ones to study first. If they also need
+an amount to commit, identify the information still missing after ranking.
 
 ## Generalization
 
-**One detail keeps spawning special cases.** Let that detail vary. Ask which
-rule would hold for the whole family, including the original instance. A
-change of representation preserves one question. Generalizing asks it for
-many possible inputs.
+**What would work across a family of cases?** Let one assumption vary.
+Ask whether a known method covers the wider problem, and show how it applies
+to the user's particular case.
 
-Try a case near the limit of the rule. Verify its assumptions on the actual
-input and specialize the result. Implement only what the user needs.
+For an uncertain forecast, consider several plausible sets of outcomes.
+One possible goal is to choose the option with the strongest worst-case
+performance. Check whether that tradeoff suits the user before adopting it.
+Other goals may favor a different option.
 
 ## Decomposition
 
-**The destination is clear but a step is missing.** Shannon calls this
-structural analysis. Find an intermediate result you can obtain from the
-givens and use in the next step. Repeat until the chain reaches the goal.
+**What must happen between the known facts and the desired outcome?**
+Shannon called this structural analysis. Find a chain of intermediate
+results. Each link should tell you something the next link needs.
 
-Test the handoff between adjacent steps. If you cannot say what one step
-supplies to the next, change the split. Build a rough working path, then
-remove redundant steps while comparing with that working version.
+An editor can show an old value even after the latest text has reached
+storage. Separate the order of writes from the order of replies. A fresh
+read tells you which part to investigate first.
 
 ## Inversion
 
-**Checking a candidate looks easier than finding one.** Suppose the unknown
-answer were given. Could you recover the starting information? In the
-[Nim example](cases.md#can-i-recover-the-original-from-a-match), the easier
-direction and feedback replace an expensive direct calculation.
+**What would we observe if the proposed answer were right?** Work backward
+from the goal to prerequisites, or use a trial answer to reproduce the
+givens. Then check the candidate in the original direction.
 
-For planning, work backward from success to prerequisites, then verify each
-step forward. A necessary condition may still leave several possibilities.
-If the task requires the original or the only solution, actively seek a
-second match. For a task that accepts any feasible answer, verify one and stop.
+A match establishes feasibility. If the user needs the original or the
+only answer, look for another candidate that fits the same observations.
+The [Nim machine and contact sheet](cases.md#can-a-match-identify-the-original)
+illustrate the difference.
 
 ## Analogy
 
-**Another field has already solved something close.** Shannon suggests two
-shorter jumps. Connect your problem to a familiar one with a known solution,
-then translate that solution back.
+**Who faces the same problem in another setting?** Identify a solved
+problem. Map the objects, relationships and constraints back to the
+user's situation. Borrow the part of the solution that depends on those
+relationships.
 
-Identify which relationships make the borrowed solution work. Pick a
-difference that could break one of them and test it in the target setting.
-In the [workshop schedule](cases.md#would-renting-another-room-fix-the-schedule),
-coloring a graph resolves shared speakers. Counting workshops per slot
-checks the separate limit on rooms.
+In [the forecasting example](cases.md#what-if-the-win-rate-is-hard-to-estimate),
+a rain forecast and a predicted chance of profit are both probabilities for
+events we can later observe. Both can be grouped and compared with outcomes.
+A trading signal can also influence how people trade, so the relationship
+may change as more people act on it.
+
+## Combining methods
+
+Choice of sequence depends on the user's aim. For a new idea, a restatement
+may suggest a technique from another field. For a stalled implementation,
+work backward to the missing condition, then isolate it in a smaller example.
+For a research question, follow promising ideas to primary sources and
+documented applications. Explain what remains uncertain in the user's setting.
 
 ## Source
 
@@ -77,14 +87,13 @@ related solved problems (analogy), restatement and generalization.
 [Page 3](claude-shannon-creative-thinking-1952.pdf#page=3) continues generalization
 and gives structural analysis and inversion.
 
-The guidance for working with users, depth levels, triggers, checks and
-recovery rules are modern adaptations. Two later commentaries inform
-the exercises.
+Shannon supplied the six methods and the Nim example. The depth levels,
+collaboration steps and other examples adapt those ideas to work with agents.
 
-- [Robert Gallager, section 3](https://www.itsoc.org/sites/default/files/2021-01/NITS-Dec2019_web.pdf#page=11)
-  explains why finding a useful split is itself creative work. In the editor
-  case, separating writes from replies makes a hidden difference observable.
-- [EEPW's commentary](https://www.eepw.com.cn/article/201809/391455.htm)
-  contrasts the best and worst ways to solve a problem. Try asking which
-  bad result would pass your test. This probes the test's weakness. The Nim
-  machine instead exchanges what is given and what is sought.
+Two commentaries offer further perspectives.
+[Robert Gallager, section 3](https://www.itsoc.org/sites/default/files/2021-01/NITS-Dec2019_web.pdf#page=11)
+discusses the creative work involved in finding a useful decomposition.
+[EEPW's commentary](https://www.eepw.com.cn/article/201809/391455.htm)
+compares good and bad ways to approach a problem. A useful follow-up for
+the editor example is to ask which faulty implementation could still pass
+a screen-only check.

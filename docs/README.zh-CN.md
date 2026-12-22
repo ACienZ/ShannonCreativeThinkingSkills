@@ -2,24 +2,30 @@
 
 [English](../README.md) · 简体中文
 
-Shannon Thinking 帮你和 **Codex**、**Claude Code** 一起解决复杂问题。告诉 Agent 你卡在哪里，它可以从其他领域找到结构相似的问题，解释哪些方法值得借用，再和你一起比较可行方案。
+Shannon Thinking 是一款面向 AI Agent 的 Skill，核心是克劳德·香农在 1952 年演讲[《Creative Thinking》](../skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf)中介绍的六种思维方法。
 
-例如，五场工作坊的时间总是冲突，多租一间教室有用吗？[把排期问题转化成地图着色问题](#五场工作坊怎么排)，就能看出该调时间还是换讲者。
+其旨在借助 Agent 的跨领域知识，帮助用户抓住复杂问题的关键，发现不同问题背后的共同规律，找到原先未曾考虑的解决思路。
 
-Skill 采用 Claude Shannon 在 1952 年的演讲 [Creative Thinking](../skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) 中介绍的六种方法，包括简化、重述、泛化、分解、反演和类比。
+[安装与配置](#安装与配置) · [使用方法](#使用方法) · [文档](#文档)
 
-## 安装
+## 安装与配置
 
-使用有权访问此私有仓库的 GitHub 账号登录，在 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 中选择以下一种安装包。
+Codex 和 Claude Code 都支持以下两种安装方式，任选一种即可。安装后可以直接[调用 Skill](#调用-skill)，也可以[添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选)，提醒 Agent 何时主动使用它。
 
-| 附件 | 用途 |
-| --- | --- |
-| `.tgz` | 使用 `npx` 交互式安装、更新和卸载。需要 Node.js 22.20.0 或更高版本及 npm。 |
-| `.zip` | 手动安装。将 `shannon-thinking/` 解压到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。 |
+### 1. npx 安装
 
-### 使用 npx 安装
+在项目根目录运行以下命令。需要 Node.js 22.20.0 或更高版本、npm、Git 和仓库读取权限。
 
-将 `.tgz` 文件保存到下载目录。在 macOS 或 Linux 上，进入**目标项目的根目录**后执行以下命令。
+```sh
+npx skills add ACienZ/ShannonCreativeThinkingSkills
+```
+
+[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 直接从 GitHub 安装 Skill，保留原有的 `AGENTS.md` 和 `CLAUDE.md`。可以在命令末尾加上 `-a codex` 或 `-a claude-code` 指定客户端，加上 `-g` 安装到个人全局目录。
+
+<details>
+<summary>让安装器将提示词写入 AGENTS.md 或 CLAUDE.md</summary>
+
+如需在首次安装时自动写入提示词，请改用项目安装器。从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `.tgz` 文件，保存到下载目录。在 macOS 或 Linux 上，从项目根目录运行以下命令。
 
 <!-- x-release-please-start-version -->
 ```sh
@@ -27,40 +33,79 @@ npx --yes --package="$HOME/Downloads/shannon-thinking-0.2.0.tgz" shannon-thinkin
 ```
 <!-- x-release-please-end -->
 
-按提示输入选项编号，直接回车接受默认值。
+按提示选择安装范围和客户端。最后一项选 `2` 添加提示词，按回车则跳过。确认预览中的文件路径和提示词内容后，输入 `y` 安装。
 
-1. **安装范围**　`1` 当前目录，`2` 个人全局。
-2. **客户端**　`1` 两者，`2` Codex，`3` Claude Code。
-3. **保存方式**　安装到两个客户端时，`1` 通过软链接共享一份文件，`2` 各存一份。
-4. **短触发指令**　`1` 跳过，`2` 添加。添加后，Agent 遇到陌生任务或进展受阻时会收到使用该技能的提示。
+</details>
 
-核对预览中的文件路径，输入 `y` 确认安装。
+### 2. 手动安装
+
+从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.zip` 并解压。将整个 `shannon-thinking/` 文件夹复制到下表中的目标目录。项目路径相对于项目根目录。
+
+| 客户端 | 当前项目 | 个人全局 |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+
+### 在 AGENTS.md 或 CLAUDE.md 中添加提示词（可选）
+
+这段提示词会提醒 Agent 在遇到陌生问题、需要权衡多个条件或反复尝试无果时使用 Shannon Thinking。
+
+按安装范围找到下表中的文件，将提示词追加到文件末尾。文件不存在时可以新建。若项目已有其他指令文件，请先[核对客户端读取的文件](user/configuration.md#提示词写入哪个文件)。安装器已写入提示词时，跳过这一步。
+
+| 客户端 | 当前项目 | 个人全局 |
+| --- | --- | --- |
+| Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
+| Claude Code | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+
+```text
+Read and apply `shannon-thinking` for unfamiliar tools or domains,
+open-ended research or design, tradeoffs across multiple constraints,
+or alternative approaches. Reconsider it when attempts repeat, stall
+or grow unwieldy. Skip routine tasks with a reliable path.
+```
+
+保存后新建会话。要取消提示，删除手动添加的这段文字即可。
 
 ## 使用方法
 
-在项目中新建会话。在消息开头输入 `$shannon-thinking`（Codex）或 `/shannon-thinking`（Claude Code）即可指定使用。安装时添加了短触发指令，也可以直接描述问题，让 Agent 自行选择。
+### 调用 Skill
 
-### 五场工作坊怎么排
+在项目中新建会话，输入对应的命令和你想讨论的问题。如果已经交代过背景，可以直接引用前文。
 
-```text
-$shannon-thinking 我有 3 间教室、2 个时段，要安排 5 场工作坊。
-每场占用一间教室和一整个时段。AB、BC、CD、DE、EA 各有一位共同讲者。
-多租一间教室有用吗？请帮我找出冲突，比较几种调整办法。
-```
+| 客户端 | 输入示例 |
+| --- | --- |
+| Codex | `$shannon-thinking 用凯利公式管理股票仓位时，很难估准胜率。有哪些解决思路？` |
+| Claude Code | `/shannon-thinking 用凯利公式管理股票仓位时，很难估准胜率。有哪些解决思路？` |
 
-**可以先省下租教室的钱。** 同一位讲者无法同时出席两场活动。借用地图着色的方法，把每场工作坊看成一块区域，共用讲者就算相邻，颜色代表时段。相邻区域需要不同的颜色。
+### 凯利公式案例
 
-假设 A 在第一时段，那么 B 得排到第二时段，接着 C 在第一、D 在第二、E 在第一。这样 E 和 A 就撞期了。把两个时段对调，冲突依旧存在。
+[凯利公式](https://www.kiv.zcu.cz/~vavra/zti/KELLY.PDF)是一种资金管理方法，常用于确定[下注金额和股票仓位](https://www.edwardothorp.com/wp-content/uploads/2016/11/TheKellyCriterionAndTheStockMarket.pdf)。这里的仓位指一笔交易投入的资金占总资金的比例。给定各种结果的概率和盈亏幅度，凯利公式可以算出使资金长期复利增长最快的仓位。
 
-| 可以调整的条件 | 时段一 | 时段二 | 时段三 |
-| --- | --- | --- | --- |
-| 保留全部讲者，增加一个时段 | A、C | B、D | E |
-| 保留两个时段，找人代讲，解除 A 与 E 的冲突 | A、C、E | B、D | — |
+在股市里，这些数值恰恰最难估计。一笔交易有多大概率盈利？赚时能赚多少，亏时会亏多少？市场环境变了，过去的记录还能作为参考吗？
 
-日程有变化时，逐对检查共用讲者的场次是否错开，再数一数每个时段是否最多安排了三场。
+假设每笔交易的盈利和亏损幅度都已确定，剩下的难题就是如何估计一笔股票交易的胜率。
 
-## 用户指南
+Agent 借助 Shannon Thinking 的六种方法，提出了几种估计胜率的思路。其中，泛化和反演还引出了一个新问题。
+
+**如果胜率很难估准，能否让仓位的选择少依赖这个数值？**
+
+| 思维方法 | 值得探索的方向 |
+| --- | --- |
+| 简化 | 只研究财报公布后买入的交易，事先定好止盈和止损价格。假设一定能按其中一个价格成交，预测整段股价走势就简化为判断哪个价格先到。 |
+| 重述 | 先问哪些交易机会更有优势。按买入前的排名把历史交易分组，比较各组实际盈利的比例，看看排名能否帮助估计胜率。 |
+| 泛化 | 用一组合理的胜率代替单一估计。比较不同仓位在最不利情形下的长期增长率，看看哪个方案更能承受估计误差。 |
+| 分解 | 公司利润增长，股价为什么还会跌？分别研究实际利润、市场原先的预期，以及股价在财报公布前已经反映了多少好消息。 |
+| 反演 | 先选定一个仓位，再根据盈亏幅度反推资金长期增长所需的最低胜率。再看现有证据是否足以判断胜率高于这条分界线。 |
+| 类比 | 天气预报员会把预报降雨概率相近的日子放在一起，统计实际下雨的比例。用同样的办法回看交易记录，可以发现模型在哪些情况下高估了胜率。 |
+
+如果你对“先排序，再估计胜率”感兴趣，可以请 Agent 继续调查。
+
+> 学术界怎样给交易机会排序？投资机构如何使用排名？哪些方法还能把排名换算成盈利概率？如果我只有历史价格和财报，哪些方法可行，还缺哪些数据？请附上论文、技术文档或公开实现。
+
+[完整案例](user/overview.md#从六种方法到四条研究路线)展示了如何组合这六种方法，形成四条研究路线。
+
+## 文档
 
 - [安装、更新与卸载](user/getting-started.md)
-- [六种思维方法与应用示例](user/overview.md)
-- [安装选项、文件路径与故障排查](user/configuration.md)
+- [使用指南与完整案例](user/overview.md)
+- [安装器配置与故障排查](user/configuration.md)
