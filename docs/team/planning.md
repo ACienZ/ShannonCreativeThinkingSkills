@@ -11,6 +11,7 @@
 | 用户文档 | 分开说明安装维护、日常使用和配置排障。 | [使用说明 #20](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/20) · [用户入口](../user/getting-started.md) |
 | 发布 | Release Please 管理版本 PR。用户附件发布至私有 GitHub Releases，工作流重新下载附件并试装。 | [发布流程 #21](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/21) · [发行与校验](deployment.md) |
 | 测试 | 分别检查安装、触发和解题能力。CI 验证程序，真实模型实验单独运行。 | [题库 #15](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/15) · [运行环境 #16](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/16) · [首轮 #17](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/17) · [证据变更实验 #23](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/23) |
+| 单题评测 | 新问题先测无 Skill 基线，达到缺陷门槛后重新采集两组答卷，交换顺序评分。 | [评测工具 #27](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/27) · [运行指南](../../tests/skill_eval/README.md) |
 
 ## 未启用
 

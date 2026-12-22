@@ -26,6 +26,7 @@
 | [skills/shannon-thinking/](../skills/shannon-thinking/) | [核心 Skill 的文件边界](team/api.md#独立-skill) |
 | [installer/](../installer/) | [内部接口与配置处理](team/api.md#安装计划与预览) |
 | [tests/package/](../tests/package/) 与 [tests/installation/](../tests/installation/) | [测试总览](../tests/README.md) · [发行附件验证](team/deployment.md#本地验证) |
+| [tests/skill_eval/](../tests/skill_eval/README.md) | [评测一个新问题](../tests/skill_eval/README.md#运行一题) · [筛选与对照实例](team/experiments/004-single-question/report.md) |
 | [tests/behavior/](../tests/behavior/README.md) | [实验设计与判定规则](team/experiments/methodology.md) · [实验报告索引](team/experiments/README.md) |
 | [.github/workflows/](../.github/workflows/) 与 [scripts/](../scripts/) | [发布流程、校验与回退](team/deployment.md) |
 

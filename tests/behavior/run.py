@@ -125,6 +125,18 @@ def history(target, slot):
 
 def trial(plan, slot, previous=""):
     _, case, _, group = parts(slot)
+
+    def prepare(folder):
+        prompt = project(folder, plan["client"], case, group)
+        if previous:
+            prompt += "\n\n" + previous
+        return command(folder, plan["client"], prompt, plan["model"], plan["effort"], plan["timeout"])
+
+    return session(plan, slot, case, group, prepare)
+
+
+def session(plan, slot, case, group, prepare):
+    """为每次调用创建独立项目，统一检查实际模型、档位和工具事件。"""
     client = plan["client"]
     started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="trial-") as temp:
@@ -138,10 +150,7 @@ def trial(plan, slot, previous=""):
                for name in (".agents", ".codex", ".claude", ".gemini")):
             raise RuntimeError("A pre-existing Shannon skill would affect the comparison")
         folder = root / "project"
-        prompt = project(folder, client, case, group)
-        if previous:
-            prompt += "\n\n" + previous
-        args = command(folder, client, prompt, plan["model"], plan["effort"], plan["timeout"])
+        args = prepare(folder)
         try:
             process = subprocess.run(
                 args, cwd=folder, text=True, capture_output=True, stdin=subprocess.DEVNULL,

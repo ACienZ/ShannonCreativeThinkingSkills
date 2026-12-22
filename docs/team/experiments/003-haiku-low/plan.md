@@ -1,11 +1,13 @@
-# 补充计划 · 换成 Haiku Low，再做同样的两题
+# 补充计划 · Haiku Low 复验
 
-**这是看到 002 的 Sonnet Low 成绩以后追加的复验。** 新题六组的 180 次交付都满足了客观要求。没用 Skill 时也全对，就没有余地观察正确率还能不能提高。用户提出过可以换轻量模型再试。这一批只换到 Haiku Low，观察它在相同条件下的表现。
+[运行前登记版本](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/e20c63ca720710b64b90fce4320b1646d2d45e0a/docs/team/experiments/003-haiku-low/plan.md)
+
+实验 002 中，Sonnet Low 的六组共 180 次交付全部达标。本次追加复验只更换受测型号，观察 Haiku Low 在相同条件下的表现。
 
 ## 哪些条件不变
 
 - 逐字复用[录音](../../../../tests/behavior/cases/radio-cue-order/README.md)和[选灯](../../../../tests/behavior/cases/gallery-light-kit/README.md)两题、三次交付、六组提示、限制和判分。沿用 [002 的方案](../002-recovery/plan.md)和当时的代码。题目已经做过，这里只检验换模型后的差异。
-- 复用相同顺序种子 1222002，每题每组五轮，每轮三次交付，共 180 个位置。严格沿用[原配置](../../../../tests/behavior/experiments/002-transfer.json)，[本批配置](../../../../tests/behavior/experiments/003-haiku-low.json)只改模型 ID。每个会话仍然使用新的项目，不能读到已有答卷。
+- 复用相同顺序种子 1222002，每题每组五轮，每轮三次交付，共 180 个位置。严格沿用[原配置](../../../../tests/behavior/experiments/002-transfer.json)，[本批配置](../../../../tests/behavior/experiments/003-haiku-low.json)只改模型 ID。每个会话使用新的项目，各组答卷相互隔离。
 - 使用 Claude Code 的 [Low 档](https://code.claude.com/docs/en/model-config#effort-levels)，核实实际模型为 `claude-haiku-5-5` 和档位为 `low`。如果不可用就记录限制，不自动替换型号。连续三次实验异常先停下核查。
 
 ## 怎样读结果
