@@ -23,7 +23,7 @@ Save the `.tgz` file in your Downloads folder. On macOS or Linux, run this comma
 
 <!-- x-release-please-start-version -->
 ```sh
-npx --yes --package="$HOME/Downloads/shannon-thinking-0.1.0.tgz" shannon-thinking
+npx --yes --package="$HOME/Downloads/shannon-thinking-0.2.0.tgz" shannon-thinking
 ```
 <!-- x-release-please-end -->
 

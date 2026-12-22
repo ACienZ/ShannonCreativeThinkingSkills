@@ -28,7 +28,7 @@ shasum -a 256 -c SHA256SUMS
 
 <!-- x-release-please-start-version -->
 ```sh
-pkg="$HOME/Downloads/shannon-thinking-0.1.0.tgz"
+pkg="$HOME/Downloads/shannon-thinking-0.2.0.tgz"
 npx --yes --package="$pkg" shannon-thinking
 ```
 <!-- x-release-please-end -->

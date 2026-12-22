@@ -23,7 +23,7 @@ Skill 采用 Claude Shannon 在 1952 年的演讲 [Creative Thinking](../skills/
 
 <!-- x-release-please-start-version -->
 ```sh
-npx --yes --package="$HOME/Downloads/shannon-thinking-0.1.0.tgz" shannon-thinking
+npx --yes --package="$HOME/Downloads/shannon-thinking-0.2.0.tgz" shannon-thinking
 ```
 <!-- x-release-please-end -->
 
