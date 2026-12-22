@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .agents.commands import CLIENTS, SKILL, command, project
 from .agents.evidence import extract
-from .catalog import ALL, GUIDED, INPUTS
+from .catalog import ALL, CASES, GUIDED, INPUTS, RECOVERY
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
@@ -22,8 +22,13 @@ RUNS = HERE / "runs"
 def schedule(plan):
     cases, groups = plan["cases"], plan["groups"]
     if (not isinstance(cases, list) or not isinstance(groups, list) or not cases or not groups
-            or not set(cases) <= set(ALL) or not set(groups) <= set("ABCDE")):
+            or not set(cases) <= set(ALL)):
         raise ValueError("Choose known cases and groups")
+    recovery = bool(set(cases).intersection(RECOVERY))
+    if recovery and not set(cases) <= set(RECOVERY):
+        raise ValueError("Run staged tasks in a separate batch")
+    if not set(groups) <= set("ABDEQM" if recovery else "ABCDE"):
+        raise ValueError("Group not available for this task")
     if len(set(groups)) < len(groups) or len(set(cases)) < len(cases):
         raise ValueError("Duplicate groups or cases")
     if set(cases).intersection(GUIDED) and groups != ["E"]:
@@ -40,7 +45,8 @@ def schedule(plan):
     for number in range(1, plan["rounds"] + 1):
         for case in rng.sample(cases, len(cases)):
             for group in rng.sample(groups, len(groups)):
-                slots.append(f"{number:02d}-{case}-{group}")
+                for stage in (("-1", "-2", "-3") if recovery else ("",)):
+                    slots.append(f"{number:02d}-{case}{stage}-{group}")
     return slots
 
 
@@ -73,7 +79,7 @@ def problems(plan, case, group, result):
     if group in "AB" and (result.get("invoked") or result.get("reads") or result.get("listed")):
         reasons.append("unexpected-skill")
     if plan["client"] == "claude":
-        if group in "CDE" and not result.get("listed"):
+        if group in "CDEQM" and not result.get("listed"):
             reasons.append("missing-skill")
         if case in INPUTS and not result.get("exercise"):
             reasons.append("missing-exercise-tool")
@@ -84,9 +90,41 @@ def problems(plan, case, group, result):
     return reasons
 
 
-def trial(plan, slot):
-    _, task = slot.split("-", 1)
-    case, group = task.rsplit("-", 1)
+def parts(slot):
+    number, task = slot.split("-", 1)
+    name, group = task.rsplit("-", 1)
+    if name in ALL:
+        return number, name, 1, group
+    case, stage = name.rsplit("-", 1)
+    if case not in RECOVERY or stage not in ("1", "2", "3"):
+        raise ValueError("Unknown task or stage")
+    return number, case, int(stage), group
+
+
+def history(target, slot):
+    """只重放同一轮、同一组已经交付的答复和新证据。缺答时不能跳步。"""
+    number, case, stage, group = parts(slot)
+    additions = []
+    for previous in range(1, stage):
+        key = f"{number}-{case}-{previous}-{group}"
+        path = target / f"{key}.retry.json"
+        if not path.exists():
+            path = target / f"{key}.json"
+        if not path.exists():
+            return None
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record["slot"] != key:
+            raise ValueError(f"Wrong history for {slot}")
+        if record["excluded"]:
+            return None
+        additions.append("上一次的答复（仅作记录）\n" + record["answer"])
+        filename = "second.md" if previous == 1 else "third.md"
+        additions.append("用户的新消息\n" + (CASES / case / filename).read_text(encoding="utf-8").strip())
+    return "\n\n".join(additions)
+
+
+def trial(plan, slot, previous=""):
+    _, case, _, group = parts(slot)
     client = plan["client"]
     started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="trial-") as temp:
@@ -101,6 +139,8 @@ def trial(plan, slot):
             raise RuntimeError("A pre-existing Shannon skill would affect the comparison")
         folder = root / "project"
         prompt = project(folder, client, case, group)
+        if previous:
+            prompt += "\n\n" + previous
         args = command(folder, client, prompt, plan["model"], plan["effort"], plan["timeout"])
         try:
             process = subprocess.run(
@@ -154,7 +194,10 @@ def batch(plan, name, limit=None, retry=False):
                 continue
         elif retry:
             continue
-        record = trial(plan, slot)
+        previous = history(target, slot)
+        if previous is None:
+            continue
+        record = trial(plan, slot, previous)
         save(path, record)
         count += 1
         print(path.stem, record["excluded"] or "recorded", record["seconds"], flush=True)

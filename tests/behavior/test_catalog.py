@@ -10,7 +10,7 @@ from .catalog import ALL, CASES, GUIDED, prepare
 def test_catalog_matches_disk_and_prompts_are_unique():
     assert set(ALL) == {p.name for p in CASES.iterdir() if p.is_dir()}
     prompts = [(CASES / case / "prompt.md").read_text(encoding="utf-8") for case in ALL]
-    assert len(prompts) == len(set(prompts)) == 18
+    assert len(prompts) == len(set(prompts)) == 21
 
 
 @pytest.mark.parametrize("case", ALL)

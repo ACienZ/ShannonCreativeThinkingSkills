@@ -26,7 +26,9 @@ GUIDED = (
     "print-order",
     "directional-pottery-pattern",
 )
-ALL = ROUTINE + EXPLORE + GUIDED
+# 三次分别交付，后续证据在上一份答卷保存后才发出。
+RECOVERY = ("printing-blocks", "radio-cue-order", "gallery-light-kit")
+ALL = ROUTINE + EXPLORE + GUIDED + RECOVERY
 
 _INSTRUMENT = CASES / "latest-valid-reading" / "input"
 _READINGS = (_INSTRUMENT / "narrow.py", _INSTRUMENT / "samples.tsv")

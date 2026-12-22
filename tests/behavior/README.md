@@ -35,6 +35,18 @@
 | [最后一张在屏幕上显示正确，能上线吗？](cases/print-order/README.md) | [题面](cases/print-order/prompt.md) |
 | [图案变大、转了一圈或被镜像，怎样分辨？](cases/directional-pottery-pattern/README.md) | [题面](cases/directional-pottery-pattern/prompt.md) |
 
+## 做错一次，再收到两条新证据
+
+下面三题分三次发给 Agent。先给相同的失败记录，各组都要交出一份可行清单。然后才给新证据，等它再次交付，再撤回或替换刚才的证据。
+
+| 想核对的事 | 三次分别发什么 |
+| --- | --- |
+| [印版能不能发货](cases/printing-blocks/README.md) | [只试过一种排法](cases/printing-blocks/prompt.md) → [中槽限制](cases/printing-blocks/second.md) → [记录日期不明](cases/printing-blocks/third.md) |
+| [电台应该按什么顺序播](cases/radio-cue-order/README.md) | [恢复顺序](cases/radio-cue-order/prompt.md) → [新增场记](cases/radio-cue-order/second.md) → [撤回场记，改看录音](cases/radio-cue-order/third.md) |
+| [展厅应该搬哪四盏灯](cases/gallery-light-kit/README.md) | [灯架冲突](cases/gallery-light-kit/prompt.md) → [指定 C](cases/gallery-light-kit/second.md) → [把 C 改成 G](cases/gallery-light-kit/third.md) |
+
+三题共用[交付格式](instructions/handoff.md)。[判分程序](evaluation/recovery.py)只对照可行方案和是否放行。[独立验算](test_recovery.py)从题面枚举所有可能，也检查后续证据会不会提前出现。[第二轮计划](../../docs/team/experiments/002-recovery/plan.md)写明每组拿到的提示和复跑步骤。
+
 ## 每个文件做什么
 
 | 我想知道什么 | 看哪里 |
@@ -52,7 +64,7 @@
 先看[本机复跑步骤](../../docs/team/testing.md#在本机复跑客户端检查)。下面按一道题从发出到记分的顺序列出剩下的文件。
 
 1. [experiments/](experiments/) 每份 JSON 选定客户端、模型、档位、题目、轮数和分组。[run.py](run.py) 按种子排好顺序，每次创建一个新项目。
-2. [instructions/](instructions/) 的 boundary 给所有组。reminder 给 B 组，trigger 放在 D 组的项目指令里，explicit 用来在 E 组明确点名。A 组没有额外指令，C 组只安装 Skill。
+2. [instructions/](instructions/) 的 boundary 给所有组。reminder 给 B 组，trigger 放在 D 组的项目指令里，explicit 用来在 E 组明确点名。A 组没有额外指令，C 组只安装 Skill。第二轮新增 Q 和 M 两个点名组，在副本里只把失败恢复段改成[提问](instructions/recover-questions.md)或[混合](instructions/recover-mixed.md)写法。
 3. [commands.py](agents/commands.py) 准备副本和客户端命令。[exercise.py](agents/exercise.py) 让 Claude 运行仪器或日报。[effort.py](agents/effort.py) 只记实际档位。
 4. [evidence.py](agents/evidence.py) 从工具结果提取证据。[results.py](evaluation/results.py) 按组数出有多少答卷、几次调用、几次没能核实。答案对错回到上面的题目逐条判定。
 5. 对应的 [test_run.py](test_run.py)、[test_exercise.py](test_exercise.py)、[test_evidence.py](test_evidence.py) 和 [test_results.py](test_results.py) 用临时目录、模拟事件和已知答案检查这些步骤，不需要模型账号。
