@@ -1,5 +1,7 @@
 # 安装器配置与故障排查
 
+[English](../en/configuration.md) · 简体中文 · [文档目录](../../README.zh-CN.md)
+
 [预览安装](#安装预览) · [参数](#命令行参数) · [安装目录](#安装目录) · [提示词写入位置](#提示词写入哪个文件) · [故障排查](#故障排查)
 
 ## 安装预览
@@ -14,7 +16,7 @@ npx --yes --package="$pkg" shannon-thinking --scope project --client both --mode
 
 `--dry-run` 只显示计划。npx 可能更新自己的缓存。移除末尾的 `--dry-run` 后，安装器会在写入前请你确认。
 
-如果只希望在当前项目给 Codex 安装 Skill，并保留原有指令文件，运行
+如果只想为当前项目的 Codex 安装 Skill，并保留原有指令文件，请运行以下命令。
 
 ```sh
 npx --yes --package="$pkg" shannon-thinking --scope project --client codex --no-trigger
@@ -53,7 +55,7 @@ npx --yes --package="$pkg" shannon-thinking --scope project --client codex --no-
 
 ## 提示词写入哪个文件
 
-默认情况下，安装器保留原有指令文件。选择 `--trigger` 后，安装器会把[提示词原文](../../installer/trigger.md)追加到预览列出的文件中。使用 `npx skills add` 或手动复制 Skill 后，也可以[自行粘贴提示词](getting-started.md#在-agentsmd-或-claudemd-中添加提示词可选)。
+默认情况下，安装器保留原有指令文件。选择 `--trigger` 后，安装器会把[提示词原文](../../../installer/trigger.md)追加到预览列出的文件中。使用 `npx skills add` 或手动复制 Skill 后，也可以[自行粘贴提示词](getting-started.md#在-agentsmd-或-claudemd-中添加提示词可选)。
 
 | 范围 | 安装器怎样选择文件 |
 | --- | --- |
@@ -71,8 +73,8 @@ npx --yes --package="$pkg" shannon-thinking --scope project --client codex --no-
 | --- | --- |
 | 新会话找不到 Skill | 核对当前项目、客户端和安装目录。检查 `SKILL.md` 是否直接位于 `shannon-thinking/` 下，软链接是否能打开。 |
 | 能手动调用，Agent 没有主动使用 | 检查客户端实际加载的文件里是否有这段提示词，保存后新建会话。 |
-| 同名目录、链接或触发标记已经存在 | 先备份并确认副本来源。有 `.shannon-thinking/install.json` 时用安装器更新。通过 `npx skills add` 安装的副本由 [Skills CLI 维护](getting-started.md#更新与卸载)。手动副本请按[手动安装](getting-started.md#2-手动安装)维护。 |
+| 同名目录、链接或触发标记已经存在 | 先备份并确认副本来源。有 `.shannon-thinking/install.json` 时用安装器更新。其他情况按原安装方式更新，参见 [Skills CLI](getting-started.md#通过-skills-cli-安装的-skill) 或[手动复制](getting-started.md#手动复制的-skill)。 |
 | 文件、链接或指令段被改动 | 先另存手动修改，与原版安装包和记录对照。恢复安装器管理的部分后重新预览，个人规则保留在标记外。 |
 | 找不到记录或路径与记录不符 | 核对当前目录、`--scope` 和两个客户端的配置目录。若改过设置，恢复安装时的路径后再预览。 |
 | 系统无法创建软链接 | 核对失败后保留的文件，再用 `--mode copy` 重试。 |
-| 提示 `install.lock` 已存在 | 检查是否还有安装进程。若上次操作中断，备份现有文件，按[中断处理说明](../team/api.md#写入与回退)核对安装记录与实际文件。 |
+| 提示 `install.lock` 已存在 | 先确认安装进程已经退出。若上次操作中断，备份现有文件和安装记录，参照原安装包与记录核对文件、软链接和提示词。处理完中断的写入后，再清理残留的 `.shannon-thinking/install.lock` 目录并重新预览。 |

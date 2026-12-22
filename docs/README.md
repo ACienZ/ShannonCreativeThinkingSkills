@@ -1,27 +1,29 @@
-# Shannon Thinking 文档
+# Shannon Thinking documentation
 
-[中文首页](README.zh-CN.md) · [English](../README.md)
+English · [简体中文](README.zh-CN.md) · [Project home](../README.md)
 
-## 使用 Shannon Thinking
+## Using Shannon Thinking
 
-| 你想做什么 | 从哪里开始 |
+| What you want to do | Where to start |
 | --- | --- |
-| 安装到当前项目，或让所有项目共用 | [安装、更新与卸载](user/getting-started.md)介绍 npx 安装、手动安装和添加提示词的步骤。 |
-| 请 Agent 帮你打开思路 | [使用指南](user/overview.md)用凯利公式说明六种方法怎样引出不同的研究方向。 |
-| 查看安装位置、修改选项或处理冲突 | [配置与排障](user/configuration.md)列出命令行参数、文件路径和提示词的写入位置。 |
+| Install for one project or for all your projects | [Installation, updates, and removal](user/en/getting-started.md) covers npx, manual installation, and the optional prompt for your agent. |
+| Explore a problem with your agent | [User guide](user/en/overview.md) uses the Kelly criterion to show how six methods lead to different research questions. |
+| Find installed files, change options, or fix a conflict | [Installer settings and troubleshooting](user/en/configuration.md) lists command-line options, installation paths, and the files that receive the prompt. |
 
-## 维护项目
+## Maintaining the project
 
-| 目录或模块 | 相关文档 |
+The maintenance guides are in Simplified Chinese.
+
+| Area | Guide |
 | --- | --- |
-| 项目范围 | [需求与验收标准](team/spec.md)说明用户应得到什么。[技术方案](team/planning.md)记录采用这些方案的原因。 |
-| [skills/shannon-thinking/](../skills/shannon-thinking/) | [独立 Skill](team/api.md#独立-skill)说明入口和随附资料怎样一起分发。 |
-| [installer/](../installer/) | [安装器内部接口](team/api.md#安装计划与预览)说明如何生成计划、写入文件和处理失败。 |
-| [tests/](../tests/) | [测试指南](team/testing.md)列出本地命令、检查范围和故障定位方法。 |
-| [.github/](../.github/) 与 [scripts/](../scripts/) | [发布指南](team/deployment.md)说明如何检查版本 PR、构建附件和处理发布异常。 |
+| Project scope | [Requirements](team/spec.md) describes what the skill and installer should do. [Design decisions](team/planning.md) explains the choices behind them. |
+| [skills/shannon-thinking/](../skills/shannon-thinking/) | [Standalone skill](team/api.md#独立-skill) describes the entry point and the files shipped with it. |
+| [installer/](../installer/) | [Installer internals](team/api.md#安装计划与预览) covers previews, file changes, and recovery. |
+| [tests/](../tests/) | [Testing](team/testing.md) lists commands, coverage, and troubleshooting steps. |
+| [.github/](../.github/) and [scripts/](../scripts/) | [Release guide](team/deployment.md) covers release PRs, downloadable files, and failed releases. |
 
-项目通过命令行提供安装和维护功能，暂无独立的开发者 API。
+The project provides a command-line installer. There is no separate public API.
 
-## 文档检查
+## Checking the documentation
 
-文档手工维护。仓库根目录下的 `uv run --locked pytest -q` 会检查独立 Skill 的资料引用和安装示例中的版本号。`npm ci --ignore-scripts` 后运行 `npm test` 检查安装器和文件清单。页面跳转、表格和示例语义按[文档复核清单](team/testing.md#文档复核)检查。
+From the repository root, run `uv run --locked pytest -q` to check language pairs, internal links, heading anchors, and installation examples. Run `npm ci --ignore-scripts` followed by `npm test` to check the installer and package contents. Use the [review checklist](team/testing.md#文档复核) to check wording and layout.

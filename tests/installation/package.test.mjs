@@ -20,7 +20,8 @@ test('npm exposes one executable and only the selected installer and Skill files
   ));
   assert.equal(packed.version, version);
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
-    'README.md', 'package.json', 'installer/cli.mjs', 'installer/options.mjs',
+    'README.md', 'README.zh-CN.md', 'package.json',
+    'installer/cli.mjs', 'installer/options.mjs',
     'installer/preview.mjs', 'installer/layout.mjs', 'installer/trigger.md',
     'installer/payload.mjs', 'installer/lifecycle.mjs', 'installer/instructions.mjs',
     'installer/transaction.mjs',

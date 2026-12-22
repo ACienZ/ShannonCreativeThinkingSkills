@@ -1,5 +1,7 @@
 # 安装、更新与卸载
 
+[English](../en/getting-started.md) · 简体中文 · [文档目录](../../README.zh-CN.md)
+
 [安装与配置](#安装与配置) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载) · [安装包](#安装包)
 
 ## 安装与配置
@@ -65,7 +67,7 @@ npx --yes --package="$pkg" shannon-thinking
 
 ### 2. 手动安装
 
-1. 从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.zip` 并解压，或直接打开仓库的 [Skill 目录](../../skills/shannon-thinking/)。
+1. 从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.zip` 并解压，或直接打开仓库的 [Skill 目录](../../../skills/shannon-thinking/)。
 2. 按客户端和安装范围选择下表中的目录。目录不存在时可以新建。
 3. 把整个 `shannon-thinking/` 文件夹复制进去。已有同名目录时，先备份个人改动。
 

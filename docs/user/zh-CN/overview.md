@@ -1,5 +1,7 @@
 # Shannon Thinking 使用指南
 
+[English](../en/overview.md) · 简体中文 · [文档目录](../../README.zh-CN.md)
+
 如果你一直沿着同一种思路尝试，可以请 Agent 帮你找新的切入点。说明你想解决什么、必须满足哪些条件，以及最拿不准的地方。已有的对话可以直接作为背景。
 
 [调用方式](#调用方式) · [凯利公式案例](#凯利公式案例) · [参考资料](#参考资料)
@@ -80,4 +82,4 @@ Agent 从六个角度分析了这个问题。其中一些思路有助于改进�
 
 ## 参考资料
 
-[香农的演讲原文](../../skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) · [六种方法的英文说明](../../skills/shannon-thinking/references/methods.md)
+[香农的演讲原文](../../../skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) · [六种方法的英文说明](../../../skills/shannon-thinking/references/methods.md)

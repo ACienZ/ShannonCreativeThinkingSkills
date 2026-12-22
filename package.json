@@ -12,6 +12,7 @@
     "shannon-thinking": "installer/cli.mjs"
   },
   "files": [
+    "README.zh-CN.md",
     "installer/*.mjs",
     "installer/trigger.md",
     "skills/shannon-thinking/SKILL.md",
