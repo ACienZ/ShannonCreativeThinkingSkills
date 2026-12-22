@@ -1,12 +1,18 @@
 # 安装、更新与卸载
 
-[npx 安装](#1-npx-安装) · [手动安装](#2-手动安装) · [添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载)
+[安装与配置](#安装与配置) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载) · [安装包](#安装包)
 
-## 1. npx 安装
+## 安装与配置
 
-### 从 GitHub 直接安装
+使用 Codex 或 Claude Code 时，可以通过 npx 安装，也可以手动复制 Skill。项目安装只对当前项目生效，个人全局安装可跨项目使用。两种方式都支持[手动添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选)。
 
-安装 Node.js 22.20.0 或更高版本、npm 和 Git 后，在项目根目录运行以下命令。仓库为私有时，请先确认当前账号可以通过 Git 克隆仓库。
+### 1. npx 安装
+
+需要 Node.js 22.20.0 或更高版本、npm 和 npx。选择下面的一种方式即可。
+
+#### 从 GitHub 直接安装
+
+确保本机已安装 Git，并且当前账号有权克隆仓库。在项目根目录运行以下命令。
 
 ```sh
 npx skills add ACienZ/ShannonCreativeThinkingSkills
@@ -21,19 +27,15 @@ npx skills add ACienZ/ShannonCreativeThinkingSkills
 | 当前项目的两个客户端 | `-a codex claude-code` |
 | 所有项目的两个客户端 | `-g -a codex claude-code` |
 
-项目安装会在 `skills-lock.json` 中记录来源和版本。`AGENTS.md` 和 `CLAUDE.md` 保持原样。安装后可以[手动添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选)，也可以直接[新建会话使用](#首次使用)。
+项目安装会在 `skills-lock.json` 中记录来源和版本。`AGENTS.md` 和 `CLAUDE.md` 保持原样。
 
-### 使用项目安装器
+#### 使用项目安装器
 
-首次安装时，也可以用项目安装器安装指定版本，并选择是否向 `AGENTS.md` 或 `CLAUDE.md` 追加[提示词](#在-agentsmd-或-claudemd-中添加提示词可选)。如果已经通过 `npx skills add` 安装，直接手动添加提示词即可。
+如果要安装指定版本，或希望安装器代为添加提示词，请使用发布包。已通过 `npx skills add` 安装的用户可以直接[手动添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选)。
 
-从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.tgz`。以下命令适用于 macOS 和 Linux。
-
-需要 Node.js 22.20.0 或更高版本，以及 npm 和 npx。首次运行时，npx 可能需要联网下载依赖。
-
-1. 将 `.tgz` 文件保存到下载目录，保持压缩格式。
-2. 在你要使用 Skill 的项目根目录打开终端。
-3. 执行下面两行命令。文件放在别处时，把第一行改成实际路径。
+1. 从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.tgz`，保存到下载目录，保留压缩格式。
+2. 在项目根目录打开终端。下面以 macOS 和 Linux 为例。
+3. 运行以下命令。如果下载位置不同，将第一行改为实际路径。
 
 <!-- x-release-please-start-version -->
 ```sh
@@ -55,11 +57,18 @@ npx --yes --package="$pkg" shannon-thinking
 
 安装器在选定范围内保存 `.shannon-thinking/install.json`。更新和卸载都要用到这份记录，请一并保留。[配置参考](configuration.md)列出了所有参数和文件位置。
 
-## 2. 手动安装
+### 2. 手动安装
 
-从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.zip`。解压后，把整个 `shannon-thinking/` 文件夹复制到[对应的安装目录](configuration.md#安装目录)。也可以直接复制仓库中的 [Skill 目录](../../skills/shannon-thinking/)。遇到已有同名目录时，先备份并比较内容。
+1. 从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.zip` 并解压，或直接打开仓库的 [Skill 目录](../../skills/shannon-thinking/)。
+2. 按客户端和安装范围选择下表中的目录。目录不存在时可以新建。
+3. 把整个 `shannon-thinking/` 文件夹复制进去。已有同名目录时，先备份个人改动。
 
-例如，手动安装到当前项目的 Codex 后，目录应为
+| 客户端 | 当前项目 | 个人全局 |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+
+以当前项目的 Codex 为例，复制后应能看到以下文件。
 
 ```text
 .agents/skills/shannon-thinking/
@@ -70,52 +79,51 @@ npx --yes --package="$pkg" shannon-thinking
     └── claude-shannon-creative-thinking-1952.pdf
 ```
 
-复制后可以[手动添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选)，也可以直接[新建会话使用](#首次使用)。更新时备份个人改动后替换该文件夹，卸载时移除手动复制的文件。
+### 在 AGENTS.md 或 CLAUDE.md 中添加提示词（可选）
 
-## 在 AGENTS.md 或 CLAUDE.md 中添加提示词（可选）
+这段提示词会提醒 Agent 在任务陌生、约束冲突或反复受阻时使用 Shannon Thinking。若安装器已添加提示词，直接进入[首次使用](#首次使用)。
 
-用 npx 安装或手动复制 Skill 后，都可以添加同一段提示词，提醒 Agent 在遇到陌生问题、需要权衡多个条件或反复尝试无果时使用 `shannon-thinking`。
-
-按安装范围选择文件。项目文件位于项目根目录，全局文件的默认路径见下表。
+按安装范围找到对应文件。项目路径相对于项目根目录。如果使用 `AGENTS.override.md`、`.claude/CLAUDE.md` 或自定义配置目录，请先[核对客户端读取的文件](configuration.md#提示词写入哪个文件)。
 
 | 客户端 | 当前项目 | 个人全局 |
 | --- | --- | --- |
 | Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
 | Claude Code | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
 
-将下面的提示词追加到文件末尾。文件不存在时可以新建。安装器已写入这段提示词时，跳过这一步。
+将下面的提示词追加到文件末尾，保存后新建会话。文件不存在时可以新建。
 
 ```text
-Read and apply `shannon-thinking` for unfamiliar tools or domains, open-ended research or design, tradeoffs across multiple constraints, or alternative approaches.
-Reconsider it when attempts repeat, stall or grow unwieldy.
-Skip routine tasks with a reliable path.
+Read and apply `shannon-thinking` for unfamiliar tools or domains,
+open-ended research or design, tradeoffs across multiple constraints,
+or alternative approaches. Reconsider it when attempts repeat, stall
+or grow unwieldy. Skip routine tasks with a reliable path.
 ```
-
-保存后新建会话。要取消提示，删除自己添加的这段文字即可。
-
-如果项目已有 `AGENTS.override.md`、`.claude/CLAUDE.md` 或自定义配置目录，请先[核对客户端读取的文件](configuration.md#提示词写入哪个文件)，把提示词加到已有规则所在的文件中。
 
 ## 首次使用
 
-从目标项目打开新会话，在消息中输入对应的调用命令。
+在项目的新会话中输入对应的命令，试着让 Agent 分析一个你关心的问题。
 
-- **Codex**　`$shannon-thinking 团队对同一个功能有三种方案。帮我找出各自依赖的假设。`
-- **Claude Code**　`/shannon-thinking 团队对同一个功能有三种方案。帮我找出各自依赖的假设。`
+| 客户端 | 输入示例 |
+| --- | --- |
+| Codex | `$shannon-thinking 用凯利公式管理股票仓位时，很难估准胜率。有哪些解决思路？` |
+| Claude Code | `/shannon-thinking 用凯利公式管理股票仓位时，很难估准胜率。有哪些解决思路？` |
 
-可以在客户端的 Skill 列表或调用记录里确认 `shannon-thinking` 已加载。找不到时，先看[故障排查](configuration.md#故障排查)。需要更完整的提问示例，见[使用指南](overview.md)。
+可以在客户端的 Skill 列表或调用记录里确认 `shannon-thinking` 已加载。找不到时请参考[故障排查](configuration.md#故障排查)。[使用指南](overview.md)展示了如何根据回答继续提问。
 
 ## 更新与卸载
 
-### 使用 Skills CLI 安装的副本
+按最初的安装方式选择操作。若手动追加过提示词，卸载时请一并删除自己添加的段落，保留文件里的其他内容。
 
-在原项目根目录按需执行下表中的命令。全局安装使用右侧一列。
+### 通过 Skills CLI 安装的 Skill
+
+如果最初运行的是 `npx skills add`，请在原项目根目录使用下表中的命令。全局安装使用右侧一列。
 
 | 操作 | 当前项目 | 个人全局 |
 | --- | --- | --- |
 | 更新 | `npx skills update shannon-thinking -p` | `npx skills update shannon-thinking -g` |
 | 卸载 | `npx skills remove shannon-thinking` | `npx skills remove shannon-thinking -g` |
 
-### 项目安装器管理的副本
+### 通过项目安装器安装的 Skill
 
 回到当初安装的项目目录。个人全局安装请将 `project` 改为 `global`。新开终端后，先按[安装步骤](#使用项目安装器)重新设置 `pkg`。
 
@@ -139,7 +147,14 @@ npx --yes --package="$pkg" shannon-thinking uninstall --scope project
 
 检查预览后确认。安装器会移除安装记录中列出的 Skill 文件、软链接和它添加的指令段，保留你在指令段以外写的内容。若提示文件被修改，按[冲突处理说明](configuration.md#故障排查)保留个人改动。
 
-## 发布附件与校验
+### 手动复制的 Skill
+
+- **更新**　备份个人改动，解压新版 ZIP，用其中的 `shannon-thinking/` 替换原目录。
+- **卸载**　从[安装目录](#2-手动安装)移除手动复制的 `shannon-thinking/`，保留同级的其他 Skill。
+
+## 安装包
+
+### 发布附件与校验
 
 登录有权访问此仓库的 GitHub 账号，打开[最新版本](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest)的 **Assets**。按用途下载对应文件。
 
@@ -162,7 +177,7 @@ shasum -a 256 -c SHA256SUMS
 
 </details>
 
-## 从源码制作安装包
+### 从源码制作安装包
 
 已检出仓库时，可在仓库根目录用 [npm pack](https://docs.npmjs.com/cli/v11/commands/npm-pack/) 生成 `.tgz`。先确认下载目录已存在。
 
