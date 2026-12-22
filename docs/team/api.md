@@ -34,4 +34,6 @@
 
 ## 实验工具
 
-[行为实验目录](../../tests/behavior/README.md)给出各模块的输入和输出。实验程序只读取仓库中的正式 Skill。提问版与混合版只改临时副本。运行记录与用户发行附件分开保存。
+[固定题库](../../tests/behavior/README.md)与[单题评测](../../tests/skill_eval/README.md)共用临时项目和客户端事件检查。提问版与混合版只改临时副本。
+
+单题评测输入 Markdown 题面和 TOML 配置，可单独提供仅供评审查阅的材料。每个批次在 `tests/skill_eval/runs/` 下保存快照、逐次记录、`report.md` 和 `answers.md`。完成筛选或对照返回 0，会话中断返回 1，配置或环境检查失败返回 2。

@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 验证发行包、安装器和实验程序 | [本地检查](#本地检查) | 否 |
 | 检查现有触发率、通过率与清单 | [离线复算](#离线复算) | 否 |
+| 评估一个新问题 | [单题能力评测](#单题能力评测) | 是，先运行无 Skill 筛选 |
 | 验证实际调用或重新采集答卷 | [真实客户端实验](#真实客户端实验) | 是，需要客户端账号和额度 |
 
 [实验分组](../../tests/behavior/README.md) · [题库与验收依据](../../tests/behavior/cases/README.md) · [报告及结论](experiments/README.md)
@@ -35,7 +36,13 @@ npm test
 
 `uv run --locked pytest -q tests/behavior` 检查题目隔离、受限工具、客户端模拟事件、历史答复与异常补跑、匿名评阅和汇总。用正确样例与接近正确的反例验证评分器，例如仅更换分隔符的去重修复。分阶段任务的[独立验算](../../tests/behavior/test_recovery.py)按原始条件枚举答案。
 
-这些测试验证实验程序能否按规则工作。要判断模型能否完成任务，必须检查真实答卷和执行证据。日常 CI 不启动模型。
+CI 使用模拟事件和已知样本验证实验程序。单题评测的离线测试命令为 `uv run --locked pytest -q tests/skill_eval`。
+
+## 单题能力评测
+
+将一份新题粘贴到 `tests/skill_eval/question.md`，执行 `uv run --locked python -m tests.skill_eval --run`。默认用 Sonnet Low 独立作答，Opus Low 评审。累计两份高质量答卷即结束，出现两次实质缺陷才开始五轮对照。
+
+[配置与操作](../../tests/skill_eval/README.md) · [两道示例的结果](experiments/004-single-question/report.md) · [单题复算与恢复](../../tests/skill_eval/README.md#复算与恢复)
 
 ## 离线复算
 
@@ -47,7 +54,7 @@ npm test
 uv run --locked python -m tests.behavior.evaluation.comparison docs/team/experiments/001-sonnet-low/results.csv
 ```
 
-检查 8 题、5 组、5 轮是否完整，输出分组通过数、调用次数和开销。`D-A(pp)` 表示加短指令组与无 Skill 组的通过率相差多少个百分点。CSV 保留的是评阅结果，无法从中重新评价原诗或科研方案。
+检查 8 题、5 组、5 轮是否完整，输出分组通过数、调用次数和开销。`D-A(pp)` 表示加短指令组与无 Skill 组的通过率相差多少个百分点。CSV 保存逐次评级，原始答卷保存在本机。
 
 ### 002 与 003 分阶段任务
 
@@ -89,14 +96,14 @@ uv run --locked python -m tests.behavior.evaluation.results tests/behavior/runs/
 | Antigravity CLI | 使用沙箱与计划模式。根据初始化型号核对档位，通过文件路径、行数、字节数核对入口读取。 |
 | Codex CLI | 临时会话、只读沙箱。预检版本没有回报实际型号和档位，只用于兼容性观察。 |
 
-不能核对命令执行证据的客户端不参与需要实跑的工具题。权限差异与账号默认设置可能影响结果，不按客户端排名。
+需要核对实际运行结果的工具题使用 Claude Code。
 
 <a name="会写哪些文件"></a>
 ### 运行记录与异常恢复
 
-- `tests/behavior/runs/<批次>/manifest.json` 保存计划、顺序、客户端版本和输入校验值。程序也校验 `tests/behavior/` 下的说明文档。版本、配置或文件变化后应新建批次，不能直接续跑旧批次。
+- `tests/behavior/runs/<批次>/manifest.json` 保存计划、顺序、客户端版本和输入校验值。程序也校验 `tests/behavior/` 下的说明文档。版本、配置或文件变化后请新建批次。
 - 每次作答单独记录可见最终答复、型号、档位、工具证据、耗时、用量及排除原因。程序不保存原始事件流或内部推理。客户端可能另有自己的运行日志。
-- `valid` 表示会话可纳入统计。有效答错也保留。确认超时、空答或客户端中断后，加 `--retry` 仅补跑符合条件的记录，每条至多一次，结果另存为 `.retry.json`。连续三次异常会停止。没有前一步答复时，后续步骤无法执行。
+- `valid` 表示会话可纳入统计。有效答错也保留。确认超时、空答或客户端中断后，加 `--retry` 仅补跑符合条件的记录，每条至多一次，结果另存为 `.retry.json`。连续三次异常会停止。缺少上一步答复时，后续步骤暂停。
 - 原始答卷及 `dist/` 临时产物不入 Git。导出后核对脱敏内容，只提交报告和经审核的汇总数据。处理隐私和异常的规则见[评价方法](experiments/methodology.md#异常补跑与数据边界)。
 
 ### 001 匿名评阅与导出

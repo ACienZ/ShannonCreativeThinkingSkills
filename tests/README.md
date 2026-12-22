@@ -1,14 +1,22 @@
 # Shannon Thinking 测试总览
 
-项目从安装可靠性、调用行为和任务完成质量三个方面验证 `shannon-thinking`。安装成功只能说明文件部署正确。要评估使用效果，还需要真实客户端的调用记录和可独立核对的任务结果。
+项目从安装可靠性、调用行为和任务完成质量三个方面验证 `shannon-thinking`。
 
 | 测试类别 | 验证目标 | 证据 | 目录 |
 | --- | --- | --- | --- |
 | 1. 文件与安装 | 两种发行包内容完整，安装、更新、卸载不会损坏已有配置 | 文件清单、内容比对、路径、退出码、回退结果 | [package/](package/) · [installation/](installation/) |
 | 2. 触发 | 模型在探索任务中能主动调用，常规任务避免误调用 | 客户端的成功调用或入口读取事件 | [behavior/](behavior/README.md#触发测试) |
-| 3. 能力 | 使用 Skill 后，任务正确率、实际验证和错误恢复是否改善 | 对照组的程序输出、交付物与逐题验收结果 | [behavior/](behavior/README.md#能力测试) |
+| 3. 能力 | 使用 Skill 后，任务正确率、实际验证和错误恢复是否改善 | 对照组的程序输出、交付物与逐题验收结果 | [新题评测](skill_eval/README.md) · [固定题库](behavior/README.md#能力测试) |
 
-后两类测试共用实验程序。例如同一份调试答卷，调用日志决定是否触发，修复后的输出决定任务是否通过。两项结果独立记录。
+## 评估一个新问题
+
+将问题粘贴到 `tests/skill_eval/question.md`，在仓库根目录运行下列命令。默认先测无 Skill 的 Sonnet Low。累计两次高质量即结束，累计两次实质缺陷则进入五轮正式对照。
+
+```sh
+uv run --locked python -m tests.skill_eval --run
+```
+
+[操作指南](skill_eval/README.md) · [模型与次数](skill_eval/config.toml) · [实际示例](../docs/team/experiments/004-single-question/report.md)
 
 ## 本地检查
 
@@ -20,10 +28,10 @@ npm ci --ignore-scripts
 npm test
 ```
 
-- **Python 测试**检查 Skill 副本、发行附件、题目输入、客户端事件解析及评分程序。使用已知答案和错误样例验证程序，不能据此评价模型表现。
+- **Python 测试**检查 Skill 副本、发行附件、题目输入、客户端事件解析及评分程序。
 - **Node.js 测试**在临时目录验证安装选项、文件写入、升级卸载、失败回退及 npm 包内容。
 
-## 行为实验
+## 固定题库实验
 
 - [实验设计与目录结构](behavior/README.md)介绍两项行为指标、实验分组和执行流程。
 - [题库索引](behavior/cases/README.md)列出 21 道题及其判定依据。

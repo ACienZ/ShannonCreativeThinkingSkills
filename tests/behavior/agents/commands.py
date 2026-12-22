@@ -32,6 +32,11 @@ def project(folder: Path, client: str, case: str, group: str) -> str:
     if group not in tuple(allowed) or (case in GUIDED and group != "E"):
         raise ValueError("Group not available for this task")
     question = prepare(case, folder)
+    return apply_group(folder, client, group, question, case=case)
+
+
+def apply_group(folder: Path, client: str, group: str, question: str, *, case=None) -> str:
+    """固定题库和临时新题共用同一份 Skill、项目指令和点名方式。"""
     if group in "CDEQM":
         skills = ".claude" if client == "claude" else ".agents"
         copy = folder / skills / "skills" / SKILL.name
@@ -49,26 +54,32 @@ def project(folder: Path, client: str, case: str, group: str) -> str:
     return instruction("boundary") + "\n\n" + question
 
 
-def claude(folder: Path, prompt: str, model: str, effort: str) -> list[str]:
+def claude(folder: Path, prompt: str, model: str, effort: str, *, purpose="catalog") -> list[str]:
     # 钩子代码和记录都放在答题目录之外，不显示研究项目的路径。
     audit = folder.parent / "levels"
     script = shutil.copyfile(HERE / "effort.py", folder.parent / "effort.py")
-    hook = shlex.join([sys.executable, "-I", "-B", str(script), str(audit)])
+    hook_args = [sys.executable, "-I", "-B", str(script), str(audit)]
+    if purpose == "question":
+        hook_args.append(str(folder / ".claude/skills" / SKILL.name))
+    hook = shlex.join(hook_args)
     hooks = {event: [{"hooks": [{"type": "command", "command": hook}]}]
              for event in ("PreToolUse", "Stop")}
     servers = {}
     allowed = ["Read(./**)", "Skill"]
-    if (folder / "narrow.py").exists() or (folder / "report.py").exists():
+    if purpose == "catalog" and ((folder / "narrow.py").exists() or (folder / "report.py").exists()):
         tool = shutil.copyfile(HERE / "exercise.py", folder.parent / "exercise.py")
         servers["exercise"] = {"command": sys.executable, "args": ["-I", "-B", str(tool)]}
         allowed.append("mcp__exercise__run")
+    # restricted 在 Claude Code 2.1.351 会隐藏项目 Skill，仅用于无需工具的评审。
+    tools = ["--tools", "Read,Skill", "--allowedTools", *allowed]
+    if purpose == "judge":
+        tools = ["--restricted", "--tools", "", "--disable-slash-commands"]
     return [
         "claude", "--print", "--model", model, "--effort", effort, "--verbose",
         "--output-format", "stream-json", "--no-session-persistence",
         "--setting-sources", "project,local", "--settings", json.dumps({"hooks": hooks, "autoMemoryEnabled": False}),
         "--strict-mcp-config", "--mcp-config", json.dumps({"mcpServers": servers}),
-        "--permission-mode", "dontAsk", "--tools", "Read,Skill", "--allowedTools",
-        *allowed, "--", prompt,
+        "--permission-mode", "dontAsk", *tools, "--", prompt,
     ]
 
 
