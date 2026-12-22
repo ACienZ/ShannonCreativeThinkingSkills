@@ -13,7 +13,7 @@
 | Codex | `$shannon-thinking 我想用凯利公式管理股票仓位，但很难估准胜率。帮我分析这个难点。` |
 | Claude Code | `/shannon-thinking 我想用凯利公式管理股票仓位，但很难估准胜率。帮我分析这个难点。` |
 
-如果前文已经讨论过凯利公式，可以直接说“用 Shannon Thinking 分析刚才提到的难点”。安装时选择了[短触发指令](configuration.md#短触发指令)，也可以只描述问题，由 Agent 自行选择是否调用。
+如果前文已经讨论过凯利公式，可以直接说“用 Shannon Thinking 分析刚才提到的难点”。你也可以[在 `AGENTS.md` 或 `CLAUDE.md` 中添加提示词](getting-started.md#在-agentsmd-或-claudemd-中添加提示词可选)，提醒 Agent 在遇到陌生问题或反复受阻时主动使用 Skill。
 
 ## 凯利公式在股市中的难点
 

@@ -20,7 +20,7 @@ npm test
 | --- | --- | --- |
 | Skill 入口、随附资料 | [test_standalone_copy.py](../../tests/package/test_standalone_copy.py) | 独立复制后，从入口能访问全部四个文件，路径留在 Skill 目录中。 |
 | 版本、安装示例、发行附件 | [test_release.py](../../tests/package/test_release.py) | 版本清单、标签、示例命令和包内容一致，缺失、多余或损坏的附件会被发现。 |
-| npm 包内容 | [package.test.mjs](../../tests/installation/package.test.mjs) | 可执行入口、依赖版本、短指令引用的名称和文件清单正确。 |
+| npm 包内容 | [package.test.mjs](../../tests/installation/package.test.mjs) | 可执行入口、依赖版本、提示词引用的名称和文件清单正确。 |
 | 参数、路径、指令文件 | [preview.test.mjs](../../tests/installation/preview.test.mjs) | 项目与全局路径、软链接、已有指令和导入关系处理正确。预览和取消不改动目标文件。 |
 | 安装、更新、卸载 | [lifecycle.test.mjs](../../tests/installation/lifecycle.test.mjs) | 保护用户修改，隔离不同项目，发生写入错误时按计划回退。 |
 
@@ -36,4 +36,4 @@ npm test
 node installer/cli.mjs --dry-run --client both --trigger
 ```
 
-核对预览中的根目录、软链接目标、短指令位置和安装记录。不同项目已有的指令文件会影响选择，详见[路径解析](api.md#安装计划与预览)。
+核对预览中的根目录、软链接目标、提示词位置和安装记录。不同项目已有的指令文件会影响选择，详见[路径解析](api.md#安装计划与预览)。

@@ -1,6 +1,6 @@
 # 安装、更新与卸载
 
-[npx 安装](#1-npx-安装) · [手动安装](#2-手动安装) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载)
+[npx 安装](#1-npx-安装) · [手动安装](#2-手动安装) · [添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载)
 
 ## 1. npx 安装
 
@@ -21,11 +21,11 @@ npx skills add ACienZ/ShannonCreativeThinkingSkills
 | 当前项目的两个客户端 | `-a codex claude-code` |
 | 所有项目的两个客户端 | `-g -a codex claude-code` |
 
-项目安装会在 `skills-lock.json` 中记录来源和版本。`AGENTS.md` 和 `CLAUDE.md` 保持原样。安装后即可[新建会话使用](#首次使用)。
+项目安装会在 `skills-lock.json` 中记录来源和版本。`AGENTS.md` 和 `CLAUDE.md` 保持原样。安装后可以[手动添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选)，也可以直接[新建会话使用](#首次使用)。
 
-### 可选的短触发指令
+### 使用项目安装器
 
-如果你希望 Agent 在陌生任务或反复受阻时收到使用提示，可以改用项目安装器。两种命令会写入相同的 Skill 目录，在同一位置选择其中一种即可。项目安装器使用发布包里的固定版本，支持预览、管理短指令和检查本地修改。
+首次安装时，也可以用项目安装器安装指定版本，并选择是否向 `AGENTS.md` 或 `CLAUDE.md` 追加[提示词](#在-agentsmd-或-claudemd-中添加提示词可选)。如果已经通过 `npx skills add` 安装，直接手动添加提示词即可。
 
 从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.tgz`。以下命令适用于 macOS 和 Linux。
 
@@ -49,7 +49,7 @@ npx --yes --package="$pkg" shannon-thinking
 | 安装范围 | `1` 当前目录 | 想在多个项目使用时选 `2` 个人全局。 |
 | 客户端 | `1` 两者 | 只用 Codex 选 `2`，只用 Claude Code 选 `3`。 |
 | 保存方式 | `1` 共享一份 | 两个客户端需要独立副本，或系统无法创建软链接时选 `2`。单客户端自动复制。 |
-| 添加短触发指令 | `1` 跳过 | 希望 Agent 遇到陌生任务或反复受阻时收到使用提示，选 `2`。 |
+| 是否写入提示词 | `1` 跳过 | 选 `2` 将提示词追加到预览列出的文件，保留原有内容。 |
 
 确认预览中的安装范围、Skill 目录和指令文件。输入 `y` 写入，直接回车取消。也可以在任一提示处输入 `q` 退出。
 
@@ -70,7 +70,30 @@ npx --yes --package="$pkg" shannon-thinking
     └── claude-shannon-creative-thinking-1952.pdf
 ```
 
-手动安装只涉及这四个文件。更新时备份个人改动后替换该文件夹，卸载时移除手动复制的文件。手动副本由你自行维护。
+复制后可以[手动添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选)，也可以直接[新建会话使用](#首次使用)。更新时备份个人改动后替换该文件夹，卸载时移除手动复制的文件。
+
+## 在 AGENTS.md 或 CLAUDE.md 中添加提示词（可选）
+
+用 npx 安装或手动复制 Skill 后，都可以添加同一段提示词，提醒 Agent 在遇到陌生问题、需要权衡多个条件或反复尝试无果时使用 `shannon-thinking`。
+
+按安装范围选择文件。项目文件位于项目根目录，全局文件的默认路径见下表。
+
+| 客户端 | 当前项目 | 个人全局 |
+| --- | --- | --- |
+| Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
+| Claude Code | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+
+将下面的提示词追加到文件末尾。文件不存在时可以新建。安装器已写入这段提示词时，跳过这一步。
+
+```text
+Read and apply `shannon-thinking` for unfamiliar tools or domains, open-ended research or design, tradeoffs across multiple constraints, or alternative approaches.
+Reconsider it when attempts repeat, stall or grow unwieldy.
+Skip routine tasks with a reliable path.
+```
+
+保存后新建会话。要取消提示，删除自己添加的这段文字即可。
+
+如果项目已有 `AGENTS.override.md`、`.claude/CLAUDE.md` 或自定义配置目录，请先[核对客户端读取的文件](configuration.md#提示词写入哪个文件)，把提示词加到已有规则所在的文件中。
 
 ## 首次使用
 
@@ -92,9 +115,9 @@ npx --yes --package="$pkg" shannon-thinking
 | 更新 | `npx skills update shannon-thinking -p` | `npx skills update shannon-thinking -g` |
 | 卸载 | `npx skills remove shannon-thinking` | `npx skills remove shannon-thinking -g` |
 
-### 使用项目安装器安装的副本
+### 项目安装器管理的副本
 
-回到当初安装的项目目录。个人全局安装请将 `project` 改为 `global`。新开终端后，先按[安装步骤](#可选的短触发指令)重新设置 `pkg`。
+回到当初安装的项目目录。个人全局安装请将 `project` 改为 `global`。新开终端后，先按[安装步骤](#使用项目安装器)重新设置 `pkg`。
 
 #### 更新到新版本
 
@@ -105,7 +128,7 @@ npx --yes --package="$pkg" shannon-thinking update --scope project --dry-run
 npx --yes --package="$pkg" shannon-thinking update --scope project
 ```
 
-更新沿用原来的客户端、保存方式和触发指令设置。若要更换这些选项，先卸载原副本，再按新选项安装。
+更新沿用原来的客户端、保存方式和是否写入提示词的选择。若要更换这些选项，先卸载原副本，再按新选项安装。
 
 #### 卸载
 
@@ -122,7 +145,7 @@ npx --yes --package="$pkg" shannon-thinking uninstall --scope project
 
 | 文件 | 用途 |
 | --- | --- |
-| `shannon-thinking-版本号.tgz` | 通过 npx 运行项目安装器。可以预览文件变更、添加短触发指令，之后还能用安装器更新和卸载。 |
+| `shannon-thinking-版本号.tgz` | 通过 npx 运行项目安装器。可以预览文件变更、追加提示词，之后还能用安装器更新和卸载。 |
 | `shannon-thinking-版本号.zip` | 手动复制独立 Skill。无需 Node.js。 |
 | `SHA256SUMS` | 可选。用于核对同一版本的两个安装包。 |
 
@@ -147,4 +170,4 @@ shasum -a 256 -c SHA256SUMS
 npm pack --ignore-scripts --pack-destination "$HOME/Downloads"
 ```
 
-记下生成的文件名，切换到目标项目的根目录，再按[项目安装器的说明](#可选的短触发指令)操作。
+记下生成的文件名，切换到目标项目的根目录，再按[项目安装器的说明](#使用项目安装器)操作。

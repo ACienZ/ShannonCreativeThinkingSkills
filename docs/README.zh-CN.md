@@ -6,7 +6,7 @@ Shannon Thinking 是一款面向 AI Agent 的 Skill，核心是克劳德·香农
 
 其旨在借助 Agent 的跨领域知识，帮助用户抓住复杂问题的关键，发现不同问题背后的共同规律，找到原先未曾考虑的解决思路。
 
-[安装](#安装) · [使用方法](#使用方法) · [使用示例](#使用示例--用凯利公式管理股票仓位) · [文档](#文档)
+[安装](#安装) · [添加提示词](#在-agentsmd-或-claudemd-中添加提示词可选) · [使用方法](#使用方法) · [使用示例](#使用示例--用凯利公式管理股票仓位) · [文档](#文档)
 
 ## 安装
 
@@ -20,10 +20,14 @@ npx skills add ACienZ/ShannonCreativeThinkingSkills
 
 [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 会直接从仓库安装 `shannon-thinking`，保留现有的 `AGENTS.md` 和 `CLAUDE.md`。要指定客户端，在命令末尾加上 `-a codex` 或 `-a claude-code`。要在所有项目中使用，再加上 `-g`。
 
-<details>
-<summary>可选步骤 · 使用项目安装器添加短触发指令</summary>
+安装后可[手动将提示词添加到 `AGENTS.md` 或 `CLAUDE.md`](#在-agentsmd-或-claudemd-中添加提示词可选)。
 
-如果希望 Agent 在遇到陌生问题或反复受阻时收到提示，请在首次安装时改用项目安装器。从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `.tgz` 到下载目录，在项目根目录运行以下命令（macOS 或 Linux）。
+<details>
+<summary>让安装器把提示词写入 AGENTS.md 或 CLAUDE.md（可选）</summary>
+
+首次安装时，可以改用项目安装器，将[下方的提示词](#在-agentsmd-或-claudemd-中添加提示词可选)追加到 Agent 的指令文件。默认跳过这一步。
+
+从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `.tgz` 到下载目录，在项目根目录运行以下命令（macOS 或 Linux）。
 
 <!-- x-release-please-start-version -->
 ```sh
@@ -31,7 +35,7 @@ npx --yes --package="$HOME/Downloads/shannon-thinking-0.2.0.tgz" shannon-thinkin
 ```
 <!-- x-release-please-end -->
 
-按提示选择安装范围和客户端，在“要添加短触发指令吗？”这一步选 `2`。检查预览列出的文件，输入 `y` 确认安装。默认选项会跳过短指令。
+选好安装范围和客户端后，最后一项选 `2` 添加提示词，或按回车跳过。预览会列出将要修改的文件和提示词全文。输入 `y` 确认后，安装器才会写入。
 
 </details>
 
@@ -43,6 +47,29 @@ npx --yes --package="$HOME/Downloads/shannon-thinking-0.2.0.tgz" shannon-thinkin
 | --- | --- | --- |
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+
+安装后可[手动将提示词添加到 `AGENTS.md` 或 `CLAUDE.md`](#在-agentsmd-或-claudemd-中添加提示词可选)。
+
+## 在 AGENTS.md 或 CLAUDE.md 中添加提示词（可选）
+
+用 npx 安装或手动复制 Skill 后，都可以添加同一段提示词，提醒 Agent 在遇到陌生问题、需要权衡多个条件或反复尝试无果时使用 `shannon-thinking`。
+
+按安装范围选择文件。项目文件位于项目根目录，全局文件的默认路径见下表。
+
+| 客户端 | 当前项目 | 个人全局 |
+| --- | --- | --- |
+| Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
+| Claude Code | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+
+将下面的提示词追加到文件末尾。文件不存在时可以新建。安装器已写入这段提示词时，跳过这一步。
+
+```text
+Read and apply `shannon-thinking` for unfamiliar tools or domains, open-ended research or design, tradeoffs across multiple constraints, or alternative approaches.
+Reconsider it when attempts repeat, stall or grow unwieldy.
+Skip routine tasks with a reliable path.
+```
+
+保存后新建会话。要取消提示，删除自己添加的这段文字即可。
 
 ## 使用方法
 

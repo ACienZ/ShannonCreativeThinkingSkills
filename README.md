@@ -6,7 +6,7 @@ Shannon Thinking is a skill for AI agents built around the six problem-solving m
 
 It aims to draw on an agent’s knowledge across disciplines to help you identify what matters most in a complex problem, spot patterns shared by seemingly unrelated problems, and uncover approaches you might otherwise overlook.
 
-[Installation](#installation) · [Usage](#usage) · [Example](#example--sizing-stock-positions-with-the-kelly-criterion) · [Documentation](#documentation)
+[Installation](#installation) · [Optional prompt](#add-a-prompt-to-agentsmd-or-claudemd-optional) · [Usage](#usage) · [Example](#example--sizing-stock-positions-with-the-kelly-criterion) · [Documentation](#documentation)
 
 ## Installation
 
@@ -20,10 +20,14 @@ npx skills add ACienZ/ShannonCreativeThinkingSkills
 
 The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) installs `shannon-thinking` directly from GitHub and leaves `AGENTS.md` and `CLAUDE.md` unchanged. Append `-a codex` or `-a claude-code` to target a specific client. Add `-g` to use the skill across projects.
 
-<details>
-<summary>Optional reminder in your agent’s instructions</summary>
+After installation, you can [append a prompt to `AGENTS.md` or `CLAUDE.md`](#add-a-prompt-to-agentsmd-or-claudemd-optional).
 
-To add a reminder for unfamiliar or stalled tasks, use the project installer in place of the command above. Download the `.tgz` file from **Assets** on [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) to your Downloads folder. On macOS or Linux, run this command from your project root.
+<details>
+<summary>Let the installer add a prompt to AGENTS.md or CLAUDE.md (optional)</summary>
+
+To have the installer append [the prompt below](#add-a-prompt-to-agentsmd-or-claudemd-optional) to your agent’s instructions, use the project installer in place of the command above.
+
+Download the `.tgz` file from **Assets** on [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) to your Downloads folder. On macOS or Linux, run this command from your project root.
 
 <!-- x-release-please-start-version -->
 ```sh
@@ -38,9 +42,9 @@ The installer prompts are in Chinese. Press Enter to accept the default for each
 | 安装范围 · Scope | `1` Current project (default) · `2` All projects for this user |
 | 客户端 · Client | `1` Both (default) · `2` Codex · `3` Claude Code |
 | 保存方式 · Storage for both clients | `1` Share one copy through a symlink (default) · `2` Keep separate copies |
-| 短触发指令 · Reminder | `1` Skip (default) · `2` Add the reminder |
+| Final question · Add a prompt to the agent’s instructions | `1` Skip (default) · `2` Append the prompt |
 
-Choose `2` at the reminder prompt. Review the file paths and type `y` to install.
+Choose `2` for the last question to add the prompt. Review the file paths and prompt text, then type `y` to confirm.
 
 </details>
 
@@ -52,6 +56,27 @@ Download `shannon-thinking-<version>.zip` from **Assets** on [GitHub Releases](h
 | --- | --- | --- |
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+
+After installation, you can [append a prompt to `AGENTS.md` or `CLAUDE.md`](#add-a-prompt-to-agentsmd-or-claudemd-optional).
+
+## Add a prompt to AGENTS.md or CLAUDE.md (optional)
+
+After either installation method, you can add the same prompt to tell your agent when to use `shannon-thinking`. Choose the file that matches your client and installation scope. Project paths are relative to the project root.
+
+| Client | Current project | All projects for this user |
+| --- | --- | --- |
+| Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
+| Claude Code | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+
+Append the following prompt to the end of the file. Create the file if needed. Skip this step if the installer already added the prompt.
+
+```text
+Read and apply `shannon-thinking` for unfamiliar tools or domains, open-ended research or design, tradeoffs across multiple constraints, or alternative approaches.
+Reconsider it when attempts repeat, stall or grow unwieldy.
+Skip routine tasks with a reliable path.
+```
+
+Save the file and start a new session. To remove a prompt you added manually, delete just that text.
 
 ## Usage
 

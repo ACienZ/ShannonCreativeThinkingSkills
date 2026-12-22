@@ -1,12 +1,12 @@
 # 安装器配置与故障排查
 
-[预览安装](#安装预览) · [参数](#命令行参数) · [安装目录](#安装目录) · [短触发指令](#短触发指令) · [故障排查](#故障排查)
+[预览安装](#安装预览) · [参数](#命令行参数) · [安装目录](#安装目录) · [提示词写入位置](#提示词写入哪个文件) · [故障排查](#故障排查)
 
 ## 安装预览
 
 本页参数适用于 `.tgz` 中的项目安装器。使用 `npx skills add` 的用户请参阅[直接安装](getting-started.md#从-github-直接安装)和[更新与卸载](getting-started.md#更新与卸载)。
 
-先按[安装指南](getting-started.md#可选的短触发指令)把 `pkg` 设为本地 `.tgz` 文件的路径。在目标项目里运行以下命令，可以查看两个客户端共享一份 Skill 并添加短触发指令时，哪些文件会改变。
+先按[安装指南](getting-started.md#使用项目安装器)把 `pkg` 设为本地 `.tgz` 文件的路径。在目标项目里运行以下命令，可以查看两个客户端共享一份 Skill 并写入提示词时，哪些文件会改变。
 
 ```sh
 npx --yes --package="$pkg" shannon-thinking --scope project --client both --mode symlink --trigger --dry-run
@@ -51,9 +51,9 @@ npx --yes --package="$pkg" shannon-thinking --scope project --client codex --no-
 
 **复制模式**给每个客户端单独保存一份文件。安装器在更新时检查两个副本，任何一份含有手动改动时都会暂停。
 
-## 短触发指令
+## 提示词写入哪个文件
 
-选择 `--trigger` 后，安装器会把[一段简短提示](../../installer/trigger.md)写入客户端的指令文件，提醒 Agent 在任务陌生、存在多种约束或反复遇阻时考虑使用 Skill。是否调用由 Agent 决定。想明确指定时，使用[客户端调用命令](overview.md#调用方式)。
+默认情况下，安装器保留原有指令文件。选择 `--trigger` 后，安装器会把[提示词原文](../../installer/trigger.md)追加到预览列出的文件中。使用 `npx skills add` 或手动复制 Skill 后，也可以[自行粘贴提示词](getting-started.md#在-agentsmd-或-claudemd-中添加提示词可选)。
 
 | 范围 | 安装器怎样选择文件 |
 | --- | --- |
@@ -70,7 +70,7 @@ npx --yes --package="$pkg" shannon-thinking --scope project --client codex --no-
 | 现象 | 处理办法 |
 | --- | --- |
 | 新会话找不到 Skill | 核对当前项目、客户端和安装目录。检查 `SKILL.md` 是否直接位于 `shannon-thinking/` 下，软链接是否能打开。 |
-| 能手动调用，Agent 没有主动使用 | 查看预览或安装记录，确认是否选了短触发指令，再检查客户端实际加载了哪个指令文件。 |
+| 能手动调用，Agent 没有主动使用 | 检查客户端实际加载的文件里是否有这段提示词，保存后新建会话。 |
 | 同名目录、链接或触发标记已经存在 | 先备份并确认副本来源。有 `.shannon-thinking/install.json` 时用安装器更新。通过 `npx skills add` 安装的副本由 [Skills CLI 维护](getting-started.md#更新与卸载)。手动副本请按[手动安装](getting-started.md#2-手动安装)维护。 |
 | 文件、链接或指令段被改动 | 先另存手动修改，与原版安装包和记录对照。恢复安装器管理的部分后重新预览，个人规则保留在标记外。 |
 | 找不到记录或路径与记录不符 | 核对当前目录、`--scope` 和两个客户端的配置目录。若改过设置，恢复安装时的路径后再预览。 |
