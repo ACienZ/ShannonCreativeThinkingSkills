@@ -6,7 +6,7 @@
 
 ### 将思维方法与安装器分开
 
-用户可以手动复制 Skill，也可以用安装器维护它。两种方式使用同一份英文入口、方法、案例和香农演讲原文，避免不同客户端各自维护一套内容。客户端按需读取资料，运行 Skill 时无需启动 Node.js。
+[Skills CLI](../user/getting-started.md#从-github-直接安装) 可从仓库直接安装独立 Skill。需要短触发指令时，可以使用随版本发布的项目安装器。手动复制的目录也包含相同的英文入口、方法、案例和香农演讲原文。客户端按需读取资料，运行 Skill 时无需启动 Node.js。
 
 [初始规划 #1](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/1) · [独立 Skill #3](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/3) · [面向用户的协作方式 #31](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/31)
 
@@ -30,4 +30,4 @@ Release Please 管理版本和变更日志。GitHub Actions 从发布标签构�
 
 ## 尚未启用的分发方式
 
-目前通过私有 GitHub Releases 分发。公开发布到 npm 前，需要确认拟公开的文件范围、演讲 PDF 的分发授权和发布身份，详见[公共 npm 发布](deployment.md#公共-npm-发布)。
+项目安装器目前通过私有 GitHub Releases 分发。公开发布到 npm 前，需要确认拟公开的文件范围、演讲 PDF 的分发授权和发布身份，详见[公共 npm 发布](deployment.md#公共-npm-发布)。

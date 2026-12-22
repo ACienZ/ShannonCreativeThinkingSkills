@@ -1,33 +1,33 @@
 # 安装、更新与卸载
 
-在一个项目里使用 Shannon Thinking，选择“当前目录”。希望在多个项目里共用，选择“个人全局”。这两种范围都支持 Codex 和 Claude Code。
+[npx 安装](#1-npx-安装) · [手动安装](#2-手动安装) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载)
 
-[使用 npx 安装](#使用-npx-安装) · [手动安装](#手动安装) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载)
+## 1. npx 安装
 
-## 选择安装包
+### 从 GitHub 直接安装
 
-登录有权访问此仓库的 GitHub 账号，打开[最新版本](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest)的 **Assets**。按用途下载对应文件。
-
-| 文件 | 用途 |
-| --- | --- |
-| `shannon-thinking-版本号.tgz` | 运行交互式安装器。可以预览文件变更、添加短触发指令，之后还能用安装器更新和卸载。 |
-| `shannon-thinking-版本号.zip` | 手动复制独立 Skill。适合只需要 Skill 文件的用户，无需 Node.js。 |
-| `SHA256SUMS` | 可选。用于核对同一版本的两个安装包。 |
-
-GitHub 另列的 **Source code** 包含整个源码仓库。以下命令适用于 macOS 和 Linux。
-
-<details>
-<summary>如何校验下载的文件</summary>
-
-将同一版本的两个安装包与 `SHA256SUMS` 放在同一个目录，在该目录运行以下命令。两行结果都应为 `OK`。
+安装 Node.js 22.20.0 或更高版本、npm 和 Git 后，在项目根目录运行以下命令。仓库为私有时，请先确认当前账号可以通过 Git 克隆仓库。
 
 ```sh
-shasum -a 256 -c SHA256SUMS
+npx skills add ACienZ/ShannonCreativeThinkingSkills
 ```
 
-</details>
+[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 从仓库默认分支读取 `skills/shannon-thinking/`。可以在命令末尾添加参数，指定安装范围和客户端。
 
-## 使用 npx 安装
+| 目标 | 追加参数 |
+| --- | --- |
+| 当前项目的 Codex | `-a codex` |
+| 当前项目的 Claude Code | `-a claude-code` |
+| 当前项目的两个客户端 | `-a codex claude-code` |
+| 所有项目的两个客户端 | `-g -a codex claude-code` |
+
+项目安装会在 `skills-lock.json` 中记录来源和版本。`AGENTS.md` 和 `CLAUDE.md` 保持原样。安装后即可[新建会话使用](#首次使用)。
+
+### 可选的短触发指令
+
+如果你希望 Agent 在陌生任务或反复受阻时收到使用提示，可以改用项目安装器。两种命令会写入相同的 Skill 目录，在同一位置选择其中一种即可。项目安装器使用发布包里的固定版本，支持预览、管理短指令和检查本地修改。
+
+从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.tgz`。以下命令适用于 macOS 和 Linux。
 
 需要 Node.js 22.20.0 或更高版本，以及 npm 和 npx。首次运行时，npx 可能需要联网下载依赖。
 
@@ -55,9 +55,9 @@ npx --yes --package="$pkg" shannon-thinking
 
 安装器在选定范围内保存 `.shannon-thinking/install.json`。更新和卸载都要用到这份记录，请一并保留。[配置参考](configuration.md)列出了所有参数和文件位置。
 
-## 手动安装
+## 2. 手动安装
 
-解压独立 ZIP，把整个 `shannon-thinking/` 文件夹复制到[对应的安装目录](configuration.md#安装目录)。也可以直接复制仓库中的 [Skill 目录](../../skills/shannon-thinking/)。遇到已有同名目录时，先备份并比较内容。
+从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载 `shannon-thinking-版本号.zip`。解压后，把整个 `shannon-thinking/` 文件夹复制到[对应的安装目录](configuration.md#安装目录)。也可以直接复制仓库中的 [Skill 目录](../../skills/shannon-thinking/)。遇到已有同名目录时，先备份并比较内容。
 
 例如，手动安装到当前项目的 Codex 后，目录应为
 
@@ -83,9 +83,20 @@ npx --yes --package="$pkg" shannon-thinking
 
 ## 更新与卸载
 
-以下命令适用于用 `.tgz` 安装的副本。回到当初安装的项目目录。个人全局安装请将 `project` 改为 `global`。新开终端后，先按[安装步骤](#使用-npx-安装)重新设置 `pkg`。
+### 使用 Skills CLI 安装的副本
 
-### 更新到新版本
+在原项目根目录按需执行下表中的命令。全局安装使用右侧一列。
+
+| 操作 | 当前项目 | 个人全局 |
+| --- | --- | --- |
+| 更新 | `npx skills update shannon-thinking -p` | `npx skills update shannon-thinking -g` |
+| 卸载 | `npx skills remove shannon-thinking` | `npx skills remove shannon-thinking -g` |
+
+### 使用项目安装器安装的副本
+
+回到当初安装的项目目录。个人全局安装请将 `project` 改为 `global`。新开终端后，先按[安装步骤](#可选的短触发指令)重新设置 `pkg`。
+
+#### 更新到新版本
 
 下载新版 `.tgz`，将 `pkg` 指向新文件。先预览，再执行更新。
 
@@ -96,7 +107,7 @@ npx --yes --package="$pkg" shannon-thinking update --scope project
 
 更新沿用原来的客户端、保存方式和触发指令设置。若要更换这些选项，先卸载原副本，再按新选项安装。
 
-### 卸载
+#### 卸载
 
 ```sh
 npx --yes --package="$pkg" shannon-thinking uninstall --scope project --dry-run
@@ -104,6 +115,29 @@ npx --yes --package="$pkg" shannon-thinking uninstall --scope project
 ```
 
 检查预览后确认。安装器会移除安装记录中列出的 Skill 文件、软链接和它添加的指令段，保留你在指令段以外写的内容。若提示文件被修改，按[冲突处理说明](configuration.md#故障排查)保留个人改动。
+
+## 发布附件与校验
+
+登录有权访问此仓库的 GitHub 账号，打开[最新版本](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest)的 **Assets**。按用途下载对应文件。
+
+| 文件 | 用途 |
+| --- | --- |
+| `shannon-thinking-版本号.tgz` | 通过 npx 运行项目安装器。可以预览文件变更、添加短触发指令，之后还能用安装器更新和卸载。 |
+| `shannon-thinking-版本号.zip` | 手动复制独立 Skill。无需 Node.js。 |
+| `SHA256SUMS` | 可选。用于核对同一版本的两个安装包。 |
+
+GitHub 另列的 **Source code** 包含整个源码仓库。
+
+<details>
+<summary>如何校验下载的文件</summary>
+
+将同一版本的两个安装包与 `SHA256SUMS` 放在同一个目录，在该目录运行以下命令。两行结果都应为 `OK`。
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+</details>
 
 ## 从源码制作安装包
 
@@ -113,4 +147,4 @@ npx --yes --package="$pkg" shannon-thinking uninstall --scope project
 npm pack --ignore-scripts --pack-destination "$HOME/Downloads"
 ```
 
-记下生成的文件名，切换到目标项目的根目录，再按[使用 npx 安装](#使用-npx-安装)操作。
+记下生成的文件名，切换到目标项目的根目录，再按[项目安装器的说明](#可选的短触发指令)操作。

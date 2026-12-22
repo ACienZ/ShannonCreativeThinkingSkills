@@ -1,6 +1,6 @@
 # 版本发布与安装包验证
 
-用户从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 下载三个附件。`.tgz` 包含安装器和对应版本的 Skill，`.zip` 只包含独立 Skill，`SHA256SUMS` 列出两个压缩包的校验值。[安装指南](../user/getting-started.md#选择安装包)说明用户该下载哪个文件。
+`npx skills add` 直接从仓库的默认分支安装 Skill。[GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 为指定版本提供三个附件。`.tgz` 包含安装器和对应版本的 Skill，`.zip` 只包含独立 Skill，`SHA256SUMS` 列出两个压缩包的校验值。[安装指南](../user/getting-started.md#发布附件与校验)说明用户该下载哪个文件。
 
 ## 如何确认发布状态
 

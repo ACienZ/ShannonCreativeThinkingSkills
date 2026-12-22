@@ -6,9 +6,63 @@ Shannon Thinking is a skill for AI agents built around the six problem-solving m
 
 It aims to draw on an agent’s knowledge across disciplines to help you identify what matters most in a complex problem, spot patterns shared by seemingly unrelated problems, and uncover approaches you might otherwise overlook.
 
-[Installation](#installation) · [Usage](#usage) · [User guides](#user-guides)
+[Installation](#installation) · [Usage](#usage) · [Example](#example--sizing-stock-positions-with-the-kelly-criterion) · [Documentation](#documentation)
 
-## Applying the Kelly criterion to stocks
+## Installation
+
+### 1. Install with npx
+
+Run the following command from your project root. You’ll need Node.js 22.20.0 or later, npm, Git, and read access to this repository.
+
+```sh
+npx skills add ACienZ/ShannonCreativeThinkingSkills
+```
+
+The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) installs `shannon-thinking` directly from GitHub and leaves `AGENTS.md` and `CLAUDE.md` unchanged. Append `-a codex` or `-a claude-code` to target a specific client. Add `-g` to use the skill across projects.
+
+<details>
+<summary>Optional reminder in your agent’s instructions</summary>
+
+To add a reminder for unfamiliar or stalled tasks, use the project installer in place of the command above. Download the `.tgz` file from **Assets** on [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) to your Downloads folder. On macOS or Linux, run this command from your project root.
+
+<!-- x-release-please-start-version -->
+```sh
+npx --yes --package="$HOME/Downloads/shannon-thinking-0.2.0.tgz" shannon-thinking
+```
+<!-- x-release-please-end -->
+
+The installer prompts are in Chinese. Press Enter to accept the default for each option, or enter the number of your choice.
+
+| Prompt | Options |
+| --- | --- |
+| 安装范围 · Scope | `1` Current project (default) · `2` All projects for this user |
+| 客户端 · Client | `1` Both (default) · `2` Codex · `3` Claude Code |
+| 保存方式 · Storage for both clients | `1` Share one copy through a symlink (default) · `2` Keep separate copies |
+| 短触发指令 · Reminder | `1` Skip (default) · `2` Add the reminder |
+
+Choose `2` at the reminder prompt. Review the file paths and type `y` to install.
+
+</details>
+
+### 2. Install manually
+
+Download `shannon-thinking-<version>.zip` from **Assets** on [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest). Extract it and copy the entire `shannon-thinking/` folder into the directory for your client and scope.
+
+| Client | Current project | All projects for this user |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+
+## Usage
+
+Start a new session in your project. You can describe the problem in the prompt or refer to an earlier part of the conversation.
+
+| Client | Example |
+| --- | --- |
+| Codex | `$shannon-thinking I want to use Kelly to size stock positions, but the win rate is hard to estimate. How could I approach this?` |
+| Claude Code | `/shannon-thinking I want to use Kelly to size stock positions, but the win rate is hard to estimate. How could I approach this?` |
+
+## Example · Sizing stock positions with the Kelly criterion
 
 The [Kelly criterion](https://www.kiv.zcu.cz/~vavra/zti/KELLY.PDF) is a way to decide how much of your capital to commit at a time. Given the possible gains and losses and their probabilities, it finds the fraction that maximizes long-run compound growth. Common applications include [sizing bets and stock positions](https://www.edwardothorp.com/wp-content/uploads/2016/11/TheKellyCriterionAndTheStockMarket.pdf). A position size here means the share of your capital invested in one trade.
 
@@ -18,7 +72,7 @@ Suppose we fix the size of a gain and the size of a loss in advance. One questio
 
 **How can we estimate the probability that a stock trade will be profitable?**
 
-### Six directions the agent proposed
+### Six ways to approach an uncertain win rate
 
 Using Shannon Thinking, the agent explored ways to improve probability estimates and ways to make decisions less sensitive to errors in those estimates.
 
@@ -31,7 +85,7 @@ Using Shannon Thinking, the agent explored ways to improve probability estimates
 | Inversion | Start with a proposed position. Given the gains and losses, what win rate would it take for the account to grow over time? Focus on evidence that could put the win rate on either side of that threshold. |
 | Analogy | Weather forecasters can group days with similar rain forecasts and count how often it actually rained. Group trades by predicted win probability in the same way to see where a model tends to be overconfident. |
 
-### Following up on an idea
+### Investigating how rankings work in practice
 
 If ranking opportunities sounds promising, ask the agent to investigate.
 
@@ -39,46 +93,7 @@ If ranking opportunities sounds promising, ask the agent to investigate.
 
 The [full example in Chinese](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md) shows how the six methods led to four lines of research.
 
-## Installation
-
-The installer supports **Codex** and **Claude Code**. Sign in with a GitHub account that has access to this repository. Choose a file under **Assets** on [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest).
-
-| Method | File | What you get |
-| --- | --- | --- |
-| Interactive | `.tgz` | Choose clients and scope, then use the same tool to update or uninstall. Requires Node.js 22.20.0 or later, npm and npx. |
-| Manual | `.zip` | Extract `shannon-thinking/` into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code in your project. |
-
-### Install with npx
-
-On macOS or Linux, save the `.tgz` file in your Downloads folder. Run this command **from the root of the project** where you want to use the skill.
-
-<!-- x-release-please-start-version -->
-```sh
-npx --yes --package="$HOME/Downloads/shannon-thinking-0.2.0.tgz" shannon-thinking
-```
-<!-- x-release-please-end -->
-
-The prompts are in Chinese. Enter a number or press Enter to accept the default in each row.
-
-| Prompt | Options |
-| --- | --- |
-| 安装范围 · Scope | `1` Current project (default) · `2` All projects for this user |
-| 客户端 · Client | `1` Both (default) · `2` Codex · `3` Claude Code |
-| 保存方式 · Storage for both clients | `1` Share one copy through a symlink (default) · `2` Keep separate copies |
-| 短触发指令 · Reminder | `1` Leave instruction files alone (default) · `2` Add a reminder to use the skill on unfamiliar or stalled tasks |
-
-Check the paths in the preview. Type `y` to install or `q` to cancel.
-
-## Usage
-
-Start a new session in your project. You can describe the problem in the prompt or refer to an earlier part of the conversation.
-
-| Client | Example |
-| --- | --- |
-| Codex | `$shannon-thinking I want to use Kelly to size stock positions, but the win rate is hard to estimate. How could I approach this?` |
-| Claude Code | `/shannon-thinking I want to use Kelly to size stock positions, but the win rate is hard to estimate. How could I approach this?` |
-
-## User guides
+## Documentation
 
 The detailed guides are available in Simplified Chinese.
 
