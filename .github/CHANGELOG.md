@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/ACienZ/ShannonCreativeThinkingSkills/compare/v0.1.0...v0.2.0) (2026-12-22)
+
+
+### Features
+
+* help users reframe complex problems with Shannon Thinking ([#31](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/31)) ([a6c356e](https://github.com/ACienZ/ShannonCreativeThinkingSkills/commit/a6c356e7c30330c7801e58d1046ecbff736aaac6))
+
 ## 0.1.0 (2026-12-21)
 
 
