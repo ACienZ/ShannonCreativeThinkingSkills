@@ -18,7 +18,7 @@ npm test
 
 | 改了什么 | 首先查看 | 重点检查 |
 | --- | --- | --- |
-| 双语文档 | [test_docs.py](../../tests/test_docs.py) | 检查页面配对、语言切换、标题层级、命令示例和内部链接。 |
+| 双语文档 | [test_docs.py](../../tests/test_docs.py) | 检查页面配对、语言切换、标题层级、命令示例、内部链接和旧版安装包的指南入口。 |
 | Skill 入口、随附资料 | [test_standalone_copy.py](../../tests/package/test_standalone_copy.py) | 独立复制后，从入口能访问全部四个文件，路径留在 Skill 目录中。 |
 | 版本、安装示例、发行附件 | [test_release.py](../../tests/package/test_release.py) | 版本清单、标签、示例命令和包内容一致，缺失、多余或损坏的附件会被发现。 |
 | npm 包内容 | [package.test.mjs](../../tests/installation/package.test.mjs) | 可执行入口、依赖版本、提示词引用的名称和文件清单正确。 |
