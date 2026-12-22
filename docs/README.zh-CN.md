@@ -14,13 +14,13 @@ Codex 和 Claude Code 都支持以下两种安装方式，任选一种即可。�
 
 ### 1. npx 安装
 
-在项目根目录运行以下命令。需要 Node.js 22.20.0 或更高版本、npm、Git 和仓库读取权限。
+安装 Node.js 22.20.0 或更高版本、npm 和 Git 后，在项目根目录运行以下命令。无需登录 GitHub。
 
 ```sh
 npx skills add ACienZ/ShannonCreativeThinkingSkills
 ```
 
-[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 直接从 GitHub 安装 Skill，保留原有的 `AGENTS.md` 和 `CLAUDE.md`。可以在命令末尾加上 `-a codex` 或 `-a claude-code` 指定客户端，加上 `-g` 安装到个人全局目录。
+按提示选择客户端和安装范围，核对预览后确认安装。[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 会从公开仓库获取 Skill，保留原有的 `AGENTS.md` 和 `CLAUDE.md`。可以在命令末尾加上 `-a codex` 或 `-a claude-code` 指定客户端，加上 `-g` 安装到个人全局目录。
 
 <details>
 <summary>让安装器将提示词写入 AGENTS.md 或 CLAUDE.md</summary>

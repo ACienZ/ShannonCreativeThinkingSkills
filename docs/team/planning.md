@@ -30,4 +30,4 @@ Release Please 管理版本和变更日志。GitHub Actions 从发布标签构�
 
 ## 尚未启用的分发方式
 
-项目安装器目前通过私有 GitHub Releases 分发。公开发布到 npm 前，需要确认拟公开的文件范围、演讲 PDF 的分发授权和发布身份，详见[公共 npm 发布](deployment.md#公共-npm-发布)。
+仓库与 GitHub Releases 均已公开。用户运行 `npx skills add` 时，npx 启动的是 Skills CLI，随后由它从 GitHub 获取 Skill。项目安装器随 Release 的 `.tgz` 文件分发。将安装器发布到 npm 前仍需确认发布范围、演讲 PDF 的分发授权和发布身份，详见[公共 npm 发布](deployment.md#公共-npm-发布)。
