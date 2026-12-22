@@ -7,7 +7,8 @@
       "include-component-in-tag": false,
       "include-v-in-tag": true,
       "bump-minor-pre-major": true,
-      "extra-files": ["README.md", "docs/user/getting-started.md"],
+      "changelog-path": ".github/CHANGELOG.md",
+      "extra-files": ["README.md", "docs/README.zh-CN.md", "docs/user/getting-started.md"],
       "pull-request-header": "请核对版本和变更记录。合并此 PR 后，GitHub Actions 将构建安装器、独立 Skill ZIP 和校验文件。",
       "pull-request-footer": "下载与验证方法见 [发布说明](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/team/deployment.md)。"
     }
