@@ -4,9 +4,9 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [中文首页](README.zh-CN.md) | 项目简介、安装命令和两个客户端的使用示例 |
+| [中文首页](README.zh-CN.md) | 项目简介、安装命令和凯利公式示例 |
 | [安装与维护](user/getting-started.md) | 选择发行附件，安装到当前项目或个人目录，验证、更新和卸载 |
-| [使用指南](user/overview.md) | Codex 与 Claude Code 的调用方式、六种思维方法及应用示例 |
+| [使用指南](user/overview.md) | 调用 Skill，用六种方法分析仓位问题，复算案例并继续提问 |
 | [配置参考](user/configuration.md) | 安装参数、文件路径、触发指令和故障排查 |
 
 ## 维护文档与源码

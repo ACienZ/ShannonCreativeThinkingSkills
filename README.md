@@ -2,11 +2,9 @@
 
 English · [简体中文](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/README.zh-CN.md)
 
-Shannon Thinking helps you work through a difficult problem with **Codex** or **Claude Code**. Describe where you're stuck. The agent can draw on a related problem from another field, explain why its solution fits, and help you decide what to try.
+Shannon Thinking is a skill for **Codex** and **Claude Code**. It draws on six methods from Claude Shannon’s 1952 talk [*Creative Thinking*](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) to help you reframe a difficult question and test the ideas you come up with.
 
-For example, five workshops keep clashing. Would renting another room help? [Treat the schedule like a map-coloring problem](#scheduling-five-workshops) and you can see which change would actually resolve the conflict.
-
-The skill draws on six methods from Claude Shannon’s 1952 talk [Creative Thinking](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) — simplification, restatement, generalization, decomposition, inversion, and analogy.
+**Two accounts make the same 100 trades and win 51. Why does one gain 2.02% while the other loses 5.84%?** The [Kelly criterion example](#the-kelly-criterion-with-an-uncertain-win-rate) shows how an agent can turn a forecasting problem into a calculation you can check.
 
 ## Installation
 
@@ -40,30 +38,51 @@ Review the file paths and enter `y` to install.
 
 Start a new session in your project. To request the skill directly, begin your message with `$shannon-thinking` in Codex or `/shannon-thinking` in Claude Code. If you added the optional instruction, you can describe the problem in your own words and let the agent choose.
 
-### Scheduling five workshops
+### The Kelly criterion with an uncertain win rate
+
+In [a 1956 paper on information theory](https://www.kiv.zcu.cz/~vavra/zti/KELLY.PDF), John Kelly studied a question about repeated bets. Given the probabilities and payoffs, what fraction of your current wealth should you stake each time to maximize long-run compound growth?
+
+For stocks, you have to estimate both the chance of winning and the size of each gain or loss. Even if every trade gains or loses exactly 10%, changing the estimated win rate from 51% to 53% moves the Kelly position from **20% to 60%** of the account.
 
 ```text
-$shannon-thinking We have three rooms and two time slots for five workshops.
-Each workshop takes one room for a full slot. The pairs AB, BC, CD, DE and EA
-each share a speaker. Would renting another room help?
-Show me how to check the schedule and what we could change.
+$shannon-thinking I’m studying how to size stock positions with the Kelly criterion.
+Suppose I buy at 100 and sell as soon as the price hits 110 or 90.
+In 1,000 past trades, 530 hit 110 first. I don’t know the future win rate.
+Explore this with all six methods and give me an example I can check.
 ```
 
-**Keep the room budget.** The constraint is speaker availability. Think of coloring a map. Workshops are regions, shared speakers make two regions neighbors, and colors stand for time slots.
+One way the agent reframed the problem was to ask what a small error would cost.
 
-Start A in slot 1. Then B needs slot 2, C needs 1, D needs 2, and E needs 1. That puts A and E in the same slot with the same speaker. Swapping the names of the two slots leaves the conflict in place.
+> If I size each position at 60% based on a 53% win rate, what happens if I win only 51 of the next 100 trades?
 
-| What you can change | Slot 1 | Slot 2 | Slot 3 |
-| --- | --- | --- | --- |
-| Keep every speaker and add a time slot | A, C | B, D | E |
-| Keep two slots and find a substitute who removes the A–E conflict | A, C, E | B, D | — |
+Replay the same 51 wins and 49 losses in two simulated accounts. Each trade closes at the target price before the next one starts. The position is a fixed fraction of the current balance. Cash earns no interest and trading costs are zero.
 
-To check a revised schedule, verify that every pair sharing a speaker is split across slots and that each slot fits the three rooms.
+| Position | Stock up 10% | Stock down 10% | Account change after 100 trades |
+| ---: | ---: | ---: | ---: |
+| 20% | +2% | −2% | **+2.02%** |
+| 60% | +6% | −6% | **−5.84%** |
+
+With a 60% position, a 6% gain followed by a 6% loss turns 100 into 99.64. Pair each of the 49 losses with a win. The two remaining wins can’t make up the difference.
+
+We can now work backward. **A 60% position overtakes a 20% position at a win rate of about 52%** in this model. To choose between them, we can ask how much evidence the 1,000 trades give us that the win rate exceeds that threshold.
+
+Here’s how each method opens up a different question.
+
+| Method | Question |
+| --- | --- |
+| Simplification | With the payoffs fixed, which price does the stock hit first, 110 or 90? |
+| Restatement | At what win rate does a 60% position start to outperform a 20% position? |
+| Generalization | If the win rate could be anywhere from 51% to 55%, which position gives the best worst-case growth? |
+| Decomposition | How often do earnings beat expectations? When they do, how often does the stock hit 110 first? |
+| Inversion | What win rate makes a 60% position break even in the long run? What rate makes it optimal? |
+| Analogy | Borrow a check from weather forecasting. Of the trades given a 53% chance of winning, how many actually won? |
+
+The [worked example in Chinese](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md) explains each method, works backward from position size to win rate, and checks the effects of sampling uncertainty and costs.
 
 ## User guides
 
 The detailed guides are available in Simplified Chinese.
 
 - [Installation, updates, and removal](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md)
-- [The six methods and example tasks](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md)
+- [The six methods and the Kelly criterion](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md)
 - [Configuration and troubleshooting](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/configuration.md)
