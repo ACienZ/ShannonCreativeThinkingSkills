@@ -1,21 +1,32 @@
-# 项目文档
+# Shannon Thinking 文档
 
-第一次用，从[安装和验证](user/getting-started.md)开始。已经装好，可以试[日报、科研和创作三个例子](user/overview.md)。要查安装选项、文件位置或遇到冲突，看[配置与排障](user/configuration.md)。
+## 用户指南
 
-## 想了解实现或核对实验
-
-| 想知道什么 | 去哪里看 |
+| 文档 | 内容 |
 | --- | --- |
-| Agent 遇到什么问题应该换思路，怎样算交付成功 | [需求与验收](team/spec.md) |
-| 为什么 `npx` 需要安装器，如何保护已有指令，发布哪些包 | [安装规划](team/planning.md) |
-| 现在的 `skills/shannon-thinking/` 能做什么，什么时候读参考资料 | [调用与文件边界](team/api.md) |
-| `installer/` 如何决定写到哪里，更新或卸载时保护哪些内容 | [安装器内部流程](team/api.md#安装器怎样预览改动) |
-| `tests/installation/` 怎么检验安装包和写入失败后的恢复 | [安装测试](team/testing.md#检查-npx-入口和安装预览) |
-| `.github/workflows/` 与 `scripts/release.py` 怎样发版和核对用户附件 | [发布与下载验收](team/deployment.md) |
-| `tests/` 检查了哪些文件，哪些结果还要另行观察 | [测试说明](team/testing.md) |
-| `tests/behavior/` 的题目、旧成绩和多组对照怎样读 | [21 道题](../tests/behavior/README.md) · [实验记录](team/experiments/README.md) |
-| `tests/behavior/agents/` 怎样启动本机客户端并核对证据 | [复跑客户端检查](team/testing.md#在本机复跑客户端检查) |
-| `tests/behavior/evaluation/` 如何核对 200 次 Sonnet Low 的成果与开销 | [首轮实测与复算命令](team/experiments/001-sonnet-low/report.md) |
-| `tests/behavior/experiments/` 收到退件后怎样纠错，换成提问或轻量模型有什么差别 | [第二轮结果](team/experiments/002-recovery/report.md) · [Haiku Low 复验](team/experiments/003-haiku-low/report.md) |
+| [安装与维护](user/getting-started.md) | 选择发行附件，安装到当前项目或个人目录，验证、更新和卸载 |
+| [使用指南](user/overview.md) | Codex 与 Claude Code 的调用方式、六种思维方法及应用示例 |
+| [配置参考](user/configuration.md) | 安装参数、文件路径、触发指令和故障排查 |
 
-在仓库根目录运行 `uv run --locked pytest -q`，安装器另跑 `npm ci --ignore-scripts` 和 `npm test`。[本地打包检查](team/deployment.md#本地怎样复查)会核对教程里的安装包版本。项目没有对外开发 API 或文档生成工具。文档链接、页码和描述与实现的一致性另行核对。
+## 测试与实验
+
+[测试指南](team/testing.md)提供运行命令和环境要求。三类测试回答不同问题，同一份模型答卷可以分别用于触发和能力评估。
+
+| 测试类别 | 评估内容 | 入口 |
+| --- | --- | --- |
+| 文件与安装 | 发行包是否完整，安装、更新和卸载能否保留用户配置 | [安装验证](team/testing.md#文件与安装测试) |
+| 触发 | 在常规任务和探索任务中，模型何时会主动调用 Skill | [首轮触发数据](team/experiments/001-sonnet-low/report.md) |
+| 能力 | 有无 Skill 时的任务结果是否不同，条件变化后能否修正答案 | [首轮任务](team/experiments/001-sonnet-low/report.md) · [分阶段实验](team/experiments/002-recovery/report.md) · [Haiku 复验](team/experiments/003-haiku-low/report.md) |
+
+## 维护文档与源码
+
+| 模块 | 参考文档 |
+| --- | --- |
+| 项目范围与设计 | [需求与验收](team/spec.md) · [技术方案](team/planning.md) |
+| [skills/shannon-thinking/](../skills/shannon-thinking/) | [核心 Skill 的文件边界](team/api.md#独立-skill) |
+| [installer/](../installer/) | [内部接口与配置处理](team/api.md#安装计划与预览) |
+| [tests/package/](../tests/package/) 与 [tests/installation/](../tests/installation/) | [测试总览](../tests/README.md) · [发行附件验证](team/deployment.md#本地验证) |
+| [tests/behavior/](../tests/behavior/README.md) | [实验设计与判定规则](team/experiments/methodology.md) · [实验报告索引](team/experiments/README.md) |
+| [.github/workflows/](../.github/workflows/) 与 [scripts/](../scripts/) | [发布流程、校验与回退](team/deployment.md) |
+
+项目未提供外部开发 API。仓库根目录运行 `uv run --locked pytest -q` 和 `npm ci --ignore-scripts && npm test` 可检查代码、题库和安装包。没有专用文档生成或链接检查命令，文档修改需另行核对链接、示例和实际输出。

@@ -1,44 +1,42 @@
-# 版本 PR 合并后，用户到哪里下载
+# 版本发布与安装包验证
 
-打开[私有发行页](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases)，查看对应标签下的 Assets。仓库成员可以取到下面三个附件。GitHub 另外生成的两个 Source code 压缩包供查看源码。
+用户通过[私有 GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 获取安装器 `.tgz`、独立 Skill `.zip` 和 `SHA256SUMS`。三份附件必须来自同一标签。GitHub 自动生成的源代码归档不计入用户安装包。用户侧的[文件选择和校验方法](../user/getting-started.md#安装方式与环境要求)单独维护。
 
-| 文件 | 谁会用到 |
-| --- | --- |
-| `shannon-thinking-版本号.tgz` | 想用 npx 选择客户端、位置、短指令，或更新和卸载的用户 |
-| `shannon-thinking-版本号.zip` | 想直接复制 Skill 的用户。解压后只有 `shannon-thinking/` 和里面的四个文件 |
-| `SHA256SUMS` | 想[检查下载是否完整](../user/getting-started.md#检查下载是否完整)的用户 |
+## 发布流程
 
-## 哪一步才算发完
+[Release 工作流](../../.github/workflows/release.yml)由推送至 `main` 触发。主分支检查成功、生成版本 PR、发布附件是不同的状态。
 
-1. 合并到 `main` 后，[Release](../../.github/workflows/release.yml) 先调用[常规检查](../../.github/workflows/ci.yml)。检查安装器、题库、独立 Skill 和试装包，不运行付费模型。
-2. [Release Please](https://github.com/googleapis/release-please-action) 依照[版本配置](../../release-please-config.json)处理约定式提交。需要发版时维护版本 PR，列出变更。通常 `feat` 升次版本，`fix` 升补丁版本。只有测试或文档更新时通常无需新版本。版本 PR 仍由维护者合并。
-3. 维护者检查版本 PR、变更日志、附件范围和检查结果。机器人创建的 PR 可能没有自动触发下一次 CI，所以本次 Release 运行的 `candidate` 也会直接检查它的分支。
-4. 版本 PR 合并后，Release Please 创建 `v版本号` 标签和 GitHub Release。`assets` 核对标签指向的提交，再从该提交打包、上传三个文件。
-5. `download` 用只读权限重新下载附件，核对清单、版本、校验值和文件内容。在临时项目中直接用下载的安装包执行 npx 安装和卸载。**只有这一步通过，才算完成了私有发行的交付验证。** 仍需核对发布页显示的标签、目标提交与三个附件。
+| 作业 | 触发条件 | 核验内容 |
+| --- | --- | --- |
+| `checks` | 每次推送至主分支 | 复用[常规检查](../../.github/workflows/ci.yml)，运行 Python 和 Node 测试，构建并试装。无需模型账号。 |
+| `please` | 常规检查成功 | [Release Please](https://github.com/googleapis/release-please-action) 根据[配置](../../release-please-config.json)和提交历史判断是否需要发布，维护版本 PR。仅测试或文档改动通常不触发版本更新。 |
+| `candidate` | 生成或更新版本 PR | 直接检查版本分支，避免依赖机器人创建 PR 后的二次触发。由维护者审阅并合并版本 PR。 |
+| `assets` | 版本 PR 合并后，Release Please 创建标签与 Release | 核对标签的目标提交，按该提交构建并上传三个附件。 |
+| `download` | 附件上传成功 | 使用只读权限重新下载三个附件，核对版本、校验值和逐文件内容，在临时项目安装并卸载。 |
 
-第一版从 `0.1.0` 开始。[版本清单](../../.release-please-manifest.json)初始为空，由版本 PR 写入。发布版本以 `package.json` 为准，锁文件、清单、首页命令和上手教程随版本 PR 同步。`pyproject.toml` 只管理项目的 Python 测试环境。
+私有发行验收需要核实远端标签、目标提交、正式 Release、三个附件和 `download` 的结果。版本依据 [package.json](../../package.json) 核对。版本 PR 同步锁文件、[版本清单](../../.release-please-manifest.json)、首页及安装指南中的命令。`pyproject.toml` 仅管理开发测试环境。
 
-## 本地怎样复查
+## 本地验证
 
-在仓库根目录使用 Node.js 22.20.0 或更高版本、npm 和项目的 Python 环境。选择一个尚不存在的输出目录。
+在仓库根目录使用 Node.js 22.20.0 或更高版本、npm 和项目的 Python 环境。为构建指定尚不存在的目录。
 
 ```sh
 uv run --locked python scripts/release.py build dist/candidate --install
 uv run --locked python scripts/release.py check dist/candidate
 ```
 
-第一条打包、解包核对并试装。第二条只检查已有文件。测试时使用临时的个人目录和项目，npx 可能需要联网。用户包不会带上这段 Python 程序。
+`build` 生成并检查文件，`--install` 另在临时用户目录和项目中执行安装与卸载。`check` 复查已有附件。npx 可能需要联网获取依赖。
 
-正式下载验收时，先检出对应标签的代码，在新目录取回三个附件。给 `check` 追加 `--tag v版本号 --install`，用实际标签替换示例值。[检查脚本](../../scripts/release.py)会逐个比对文件。单看压缩包能打开，发现不了多带了开发资料的情况。
+核对已发布的附件时，请在**相应版本标签的源码**中运行 [check](../../scripts/release.py)，使用实际版本替换 `v版本号` 并追加 `--tag v版本号 --install`。npm 包包含发行时的根 README。主分支即使只改了 README，逐字节比较也会出现差异。
 
-## 出错后先看哪里
+## 发布异常处理
 
-- 没有版本 PR，先看 `please` 日志是否确实有需要发布的提交。仓库需允许 [Actions 创建 PR](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests)。GitHub 将创建和批准绑定在同一开关，本工作流没有自动批准或合并步骤。
-- 已有版本但附件不全，检查 `assets`。下载校验失败看 `download`。网络中断可重跑失败的作业。发现部分同名附件时先核对字节和标签，不自动覆盖、移动已有标签或另发一版。
-- 新版本有问题时，用户可指定之前已核验的安装包运行 `update`。先保留手工改动并预览。维护者通过修复 PR 补发新版本。
+- **未创建版本 PR**　检查 `please` 日志是否有需要发布的提交，再检查仓库的 [Actions 权限](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests)。GitHub 共用创建和批准 PR 的开关，本工作流不自动批准或合并。
+- **缺少附件或校验失败**　分别检查 `assets` 和 `download`。网络中断后可重跑失败作业。已有同名附件时先核对字节和标签，避免覆盖、移动标签或重复发版。
+- **版本回退**　用户可指定已核验的旧安装包运行 `update`，先保存手工改动并预览。维护者通过修复 PR 发布新版本。
 
-## 公共 npm 保持关闭
+## 公共 npm 发布
 
-当前 `package.json` 标记为 `private: true`。没有启用 `SHANNON_PUBLISH_NPM`。私有发行不需要 npm 发布凭据。
+当前 `package.json` 使用 `private: true`，仓库未启用 `SHANNON_PUBLISH_NPM`。私有发布无需 npm 发布凭据。
 
-只有在作者明确确认分发范围、演讲 PDF 的分发授权和发布身份后，才考虑单独审阅公开发布配置。届时还需要核对包名与仓库信息、将包显式设为可公开发布，按 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 绑定本仓库的 `release.yml`，再开启仓库变量 `SHANNON_PUBLISH_NPM=true`。可选的 `npm` 作业只用短期身份凭据，在下载验收通过后发布同一份安装器。这个公开发布路径没有实发验证。
+公开前需确认分发范围、演讲 PDF 授权、包名和发布身份。启用时需单独审查包的公开标志，按 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 绑定本仓库的 `release.yml`，并设置仓库变量。可选的 `npm` 作业使用短期身份凭据，发布通过下载验证的同一份安装器。该路径尚未实际发布验证。
