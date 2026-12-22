@@ -1,8 +1,10 @@
-# 安装与打包测试
+# 测试目录
 
-| 目录 | 检查内容 | 运行命令 |
+从仓库根目录运行下面的命令。根据改动位置选择对应目录，完整的环境要求和手动检查步骤见[测试指南](../docs/team/testing.md)。
+
+| 目录 | 负责检查 | 运行方式 |
 | --- | --- | --- |
-| [package/](package/) | 独立 Skill 的引用、版本号、发行附件和校验文件 | `uv run --locked pytest -q` |
-| [installation/](installation/) | 文件清单、安装预览、写入、更新、卸载和失败回退 | `npm ci --ignore-scripts` 后运行 `npm test` |
+| [package/](package/) | Skill 能否独立复制，版本与安装命令是否一致，发行附件是否完整。 | `uv run --locked pytest -q` |
+| [installation/](installation/) | npm 包含哪些文件，安装器将写到哪里，更新与卸载能否保留用户配置。 | 先运行 `npm ci --ignore-scripts`，再运行 `npm test`。 |
 
-在仓库根目录执行。安装器测试使用临时项目和临时用户目录。环境要求和手动检查步骤见[测试指南](../docs/team/testing.md)。
+要用真正的 `.tgz` 文件试装，按[本地验证](../docs/team/deployment.md#本地验证)构建附件。脚本会创建临时项目和个人目录，安装后再卸载。

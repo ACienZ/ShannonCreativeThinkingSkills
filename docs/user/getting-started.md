@@ -1,30 +1,39 @@
-# 安装与维护
+# 安装、更新与卸载
 
-本指南适用于 Codex 和 Claude Code。项目级安装仅针对当前目录及客户端识别的项目范围。用户级安装供当前用户在多个项目中使用。
+在一个项目里使用 Shannon Thinking，选择“当前目录”。希望在多个项目里共用，选择“个人全局”。这两种范围都支持 Codex 和 Claude Code。
 
-## 安装方式与环境要求
+[使用 npx 安装](#使用-npx-安装) · [手动安装](#手动安装) · [首次使用](#首次使用) · [更新与卸载](#更新与卸载)
 
-从 [GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest) 的 **Assets** 下载对应版本。私有仓库要求账号具有访问权限。
+## 选择安装包
 
-| 文件 | 用途 | 环境要求 |
-| --- | --- | --- |
-| `shannon-thinking-版本号.tgz` | [交互式安装](#使用-npx-安装)、更新、卸载 | Node.js ≥ 22.20.0、npm 和 npx。首次运行可能需要联网获取依赖 |
-| `shannon-thinking-版本号.zip` | [手动安装](#手动安装)独立 Skill | 能解压 ZIP 和复制目录 |
-| `SHA256SUMS` | 验证两个安装包的完整性 | 可计算 SHA-256 的工具 |
+登录有权访问此仓库的 GitHub 账号，打开[最新版本](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases/latest)的 **Assets**。按用途下载对应文件。
 
-GitHub 自动生成的 Source code 归档包含整个仓库。下文命令使用发行附件，适用于 macOS 和 Linux。
+| 文件 | 用途 |
+| --- | --- |
+| `shannon-thinking-版本号.tgz` | 运行交互式安装器。可以预览文件变更、添加短触发指令，之后还能用安装器更新和卸载。 |
+| `shannon-thinking-版本号.zip` | 手动复制独立 Skill。适合只需要 Skill 文件的用户，无需 Node.js。 |
+| `SHA256SUMS` | 可选。用于核对同一版本的两个安装包。 |
 
-### 检查下载是否完整
+GitHub 另列的 **Source code** 包含整个源码仓库。以下命令适用于 macOS 和 Linux。
 
-将同一版本的两个压缩包与 `SHA256SUMS` 放在同一目录。进入该目录执行以下命令，两个文件均应显示 `OK`。若校验失败，请重新核对版本和下载内容。
+<details>
+<summary>如何校验下载的文件</summary>
+
+将同一版本的两个安装包与 `SHA256SUMS` 放在同一个目录，在该目录运行以下命令。两行结果都应为 `OK`。
 
 ```sh
 shasum -a 256 -c SHA256SUMS
 ```
 
+</details>
+
 ## 使用 npx 安装
 
-在目标项目的根目录打开终端，设置安装包的实际路径。保留 `.tgz` 文件，无需解压。
+需要 Node.js 22.20.0 或更高版本，以及 npm 和 npx。首次运行时，npx 可能需要联网下载依赖。
+
+1. 将 `.tgz` 文件保存到下载目录，保持压缩格式。
+2. 在你要使用 Skill 的项目根目录打开终端。
+3. 执行下面两行命令。文件放在别处时，把第一行改成实际路径。
 
 <!-- x-release-please-start-version -->
 ```sh
@@ -33,57 +42,75 @@ npx --yes --package="$pkg" shannon-thinking
 ```
 <!-- x-release-please-end -->
 
-[npx](https://docs.npmjs.com/cli/v11/commands/npx/) 运行本地安装包中的程序。命令开头的 `--yes` 允许 npx 准备程序，安装器仍会在写入前单独确认。后续示例复用 `pkg`，更换终端后需要重新设置。
+[`npx --yes`](https://docs.npmjs.com/cli/v11/commands/npx/) 允许 npx 准备并启动安装程序。安装器还会单独列出要修改的文件，请在预览后确认。
 
-| 提示 | 选择方法 |
-| --- | --- |
-| 安装范围 | 选择“当前目录”或“个人全局”。项目级安装使用终端当前目录。 |
-| 客户端 | 选择“两者”、Codex 或 Claude Code。 |
-| 保存方式 | 仅在双客户端时询问。默认共享同一份文件，环境不支持软链接时选“各存一份”。 |
-| 短触发指令 | 默认跳过。选择“添加”后，安装器会在预览中列出需要修改的指令文件。 |
-| 写入确认 | 核对路径和文件列表，输入 `y` 确认。直接回车取消，也可以在任一步输入 `q` 退出。 |
+| 提示 | 按回车时的默认选择 | 什么时候改选 |
+| --- | --- | --- |
+| 安装范围 | `1` 当前目录 | 想在多个项目使用时选 `2` 个人全局。 |
+| 客户端 | `1` 两者 | 只用 Codex 选 `2`，只用 Claude Code 选 `3`。 |
+| 保存方式 | `1` 共享一份 | 两个客户端需要独立副本，或系统无法创建软链接时选 `2`。单客户端自动复制。 |
+| 添加短触发指令 | `1` 跳过 | 希望 Agent 遇到陌生任务或反复受阻时收到使用提示，选 `2`。 |
 
-[配置参考](configuration.md)列出了对应参数、默认值、目录和预览方法。
+确认预览中的安装范围、Skill 目录和指令文件。输入 `y` 写入，直接回车取消。也可以在任一提示处输入 `q` 退出。
+
+安装器在选定范围内保存 `.shannon-thinking/install.json`。更新和卸载都要用到这份记录，请一并保留。[配置参考](configuration.md)列出了所有参数和文件位置。
 
 ## 手动安装
 
-解压独立 ZIP，或从源码取出 [shannon-thinking 目录](../../skills/shannon-thinking/)。将该目录完整复制到[客户端的目标位置](configuration.md#安装目录)，保留 `SKILL.md` 和同级的 `references/`。如有同名目录，请先备份并比较内容。
+解压独立 ZIP，把整个 `shannon-thinking/` 文件夹复制到[对应的安装目录](configuration.md#安装目录)。也可以直接复制仓库中的 [Skill 目录](../../skills/shannon-thinking/)。遇到已有同名目录时，先备份并比较内容。
 
-例如，手动安装到当前项目的 Codex 后，入口路径为 `.agents/skills/shannon-thinking/SKILL.md`。手动复制不会写入触发指令或安装记录，后续更新和删除也由使用者自行管理。
+例如，手动安装到当前项目的 Codex 后，目录应为
 
-## 安装验证
+```text
+.agents/skills/shannon-thinking/
+├── SKILL.md
+└── references/
+    ├── methods.md
+    ├── cases.md
+    └── claude-shannon-creative-thinking-1952.pdf
+```
 
-新建客户端会话，选择对应命令。安装在项目内时，请从该项目启动客户端。
+手动安装只涉及这四个文件。更新时备份个人改动后替换该文件夹，卸载时移除手动复制的文件。手动副本由你自行维护。
 
-| 客户端 | 验证消息 |
-| --- | --- |
-| Codex | `$shannon-thinking 请读取 SKILL.md，列出四档探索深度。` |
-| Claude Code | `/shannon-thinking 请读取 SKILL.md，列出四档探索深度。` |
+## 首次使用
 
-核对工具记录中的调用或入口读取事件，并检查回复是否列出 Direct、Quick scan、Structured exploration 和 Deep exploration。调用失败时，参见[故障排查](configuration.md#故障排查)。
+从目标项目打开新会话，在消息中输入对应的调用命令。
+
+- **Codex**　`$shannon-thinking 团队对同一个功能有三种方案。帮我找出各自依赖的假设。`
+- **Claude Code**　`/shannon-thinking 团队对同一个功能有三种方案。帮我找出各自依赖的假设。`
+
+可以在客户端的 Skill 列表或调用记录里确认 `shannon-thinking` 已加载。找不到时，先看[故障排查](configuration.md#故障排查)。需要更完整的提问示例，见[使用指南](overview.md)。
 
 ## 更新与卸载
 
-以下命令适用于安装器管理的副本。项目级操作需在原目录执行。用户级操作将 `project` 换为 `global`。可先在命令末尾追加 `--dry-run` 预览。
+以下命令适用于用 `.tgz` 安装的副本。回到当初安装的项目目录。个人全局安装请将 `project` 改为 `global`。新开终端后，先按[安装步骤](#使用-npx-安装)重新设置 `pkg`。
 
-**更新**前将 `pkg` 改为新版 `.tgz` 的路径。更新沿用已记录的客户端、保存方式和触发选项。
+### 更新到新版本
+
+下载新版 `.tgz`，将 `pkg` 指向新文件。先预览，再执行更新。
 
 ```sh
+npx --yes --package="$pkg" shannon-thinking update --scope project --dry-run
 npx --yes --package="$pkg" shannon-thinking update --scope project
 ```
 
-**卸载**时保留 `.shannon-thinking/install.json` 供安装器核对。需要更换客户端或保存方式时，先卸载再按新选项安装。
+更新沿用原来的客户端、保存方式和触发指令设置。若要更换这些选项，先卸载原副本，再按新选项安装。
+
+### 卸载
 
 ```sh
+npx --yes --package="$pkg" shannon-thinking uninstall --scope project --dry-run
 npx --yes --package="$pkg" shannon-thinking uninstall --scope project
 ```
 
-## 从本仓库打包
+检查预览后确认。安装器会移除安装记录中列出的 Skill 文件、软链接和它添加的指令段，保留你在指令段以外写的内容。若提示文件被修改，按[冲突处理说明](configuration.md#故障排查)保留个人改动。
 
-已检出源码的用户可在 **ShannonCreativeThinkingSkills 仓库根目录**运行 [npm pack](https://docs.npmjs.com/cli/v11/commands/npm-pack/)。确保下载目录已存在。
+## 从源码制作安装包
+
+已检出仓库时，可在仓库根目录用 [npm pack](https://docs.npmjs.com/cli/v11/commands/npm-pack/) 生成 `.tgz`。先确认下载目录已存在。
 
 ```sh
 npm pack --ignore-scripts --pack-destination "$HOME/Downloads"
 ```
 
-将 `pkg` 指向生成的文件。切换到**目标项目根目录**后，按[交互式安装步骤](#使用-npx-安装)操作。
+记下生成的文件名，切换到目标项目的根目录，再按[使用 npx 安装](#使用-npx-安装)操作。

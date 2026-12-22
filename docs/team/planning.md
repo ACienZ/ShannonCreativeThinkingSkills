@@ -1,17 +1,33 @@
 # 技术方案与实施范围
 
-[产品需求](spec.md) · [安装规划 #1](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/1)
+本页记录关键决策和对应实现。产品目标见[需求与验收标准](spec.md)，进度见 [GitHub Issues](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues)。
 
 ## 已实施
 
-| 模块 | 设计决策 | 实现与验证 |
-| --- | --- | --- |
-| 独立 Skill | 用六种方法帮助用户转化问题、比较选项和完成任务。入口、方法、案例和演讲原文同目录分发。 | [协作用法 #30](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/30) · [文件边界](api.md#独立-skill) |
-| 安装器 | `npx` 运行与 Skill 同版本的安装器。先预览，再按安装记录管理文件和短指令。 | [预览 #18](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/18) · [安装与维护 #19](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/19) |
-| 用户文档 | 分开说明安装维护、日常使用和配置排障。 | [使用说明 #20](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/20) · [用户入口](../user/getting-started.md) |
-| 发布 | Release Please 管理版本 PR。用户附件发布至私有 GitHub Releases，工作流重新下载附件并试装。 | [发布流程 #21](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/21) · [发行与校验](deployment.md) |
-| 验证 | 检查独立 Skill、安装流程和发行附件。 | [测试指南](testing.md) |
+### 将思维方法与安装器分开
 
-## 未启用
+用户可以手动复制 Skill，也可以用安装器维护它。两种方式使用同一份英文入口、方法、案例和香农演讲原文，避免不同客户端各自维护一套内容。客户端按需读取资料，运行 Skill 时无需启动 Node.js。
 
-公共 npm 发布保持关闭。公开分发前需确认分发范围、演讲 PDF 授权及发布身份。具体条件见[公共 npm 发布](deployment.md#公共-npm-发布)。
+[初始规划 #1](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/1) · [独立 Skill #3](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/3) · [面向用户的协作方式 #31](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/31)
+
+### 先预览，再维护用户选定的文件
+
+客户端可能已有自己的规则和同名目录。安装器先解析路径，向用户展示将要复制、链接和追加的内容。用户确认后，安装器保存这次选择和文件校验值，供更新与卸载时核对。
+
+[安装预览 #18](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/18) · [更新与卸载 #19](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/19) · [内部接口](api.md)
+
+### 按读者任务组织文档
+
+英文首页提供中文入口。用户可以分别查阅[安装步骤](../user/getting-started.md)、[使用案例](../user/overview.md)和[配置与排障](../user/configuration.md)。安装器实现、文件保护、测试和发布步骤由维护文档说明。
+
+[使用指南 #20](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/20) · [双语入口 #29](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/29)
+
+### 由版本标签生成两种安装包
+
+Release Please 管理版本和变更日志。GitHub Actions 从发布标签构建两个安装包，上传后重新下载并试装，确保用户实际获取的文件与发布提交一致。
+
+[发布流程 #21](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/21) · [发布指南](deployment.md) · [测试指南](testing.md)
+
+## 尚未启用的分发方式
+
+目前通过私有 GitHub Releases 分发。公开发布到 npm 前，需要确认拟公开的文件范围、演讲 PDF 的分发授权和发布身份，详见[公共 npm 发布](deployment.md#公共-npm-发布)。

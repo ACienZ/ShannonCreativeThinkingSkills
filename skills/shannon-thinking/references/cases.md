@@ -1,119 +1,82 @@
-# Helping someone use a different perspective
+# Worked examples
 
-Choose the example closest to the user's question. The Nim machine comes
-from Shannon's talk. The other situations are illustrative.
+Each example starts with a user's difficulty and shows how a different
+question can change the next step. The Nim machine comes from Shannon's talk.
 
-## Would renting another room fix the schedule?
+## What if the win rate is hard to estimate?
 
-**An organizer asks.** “We have three rooms and two time slots for five
-workshops, A through E. Each needs one room for one full slot. The pairs AB,
-BC, CD, DE and EA share speakers. Could another room solve this?”
+A user exploring the [Kelly criterion](https://www.kiv.zcu.cz/~vavra/zti/KELLY.PDF)
+wants to know how to size a stock position. Even with the possible gain and
+loss fixed, they have trouble estimating the probability of a profitable trade.
 
-**Start with the decision.** “Keep the room budget for now. Even with an
-empty room, a speaker cannot teach two workshops at once.”
+**Restate the goal.** What decision needs the exact probability? If the
+user is choosing which opportunities deserve attention, start by ranking
+them. If they are choosing how much to commit, a ranking alone leaves open
+how large the advantage might be.
 
-**Borrow a method from map coloring.** On a map, neighboring regions need
-different colors. Here each workshop is a region, a shared speaker makes
-two regions neighbors, and each color represents a **time slot**. Connect
-the conflicts. They form a loop.
+**Borrow a forecasting technique.** Weather forecasters can group days by
+the predicted probability of rain and count the days it rained. For each
+group of trades with similar predictions, compare the forecast with the
+fraction that actually made money. Use predictions recorded before the
+outcomes were known. This can reveal where the estimates are consistently
+too optimistic.
 
-```text
-A ── B
-│    │
-E    C
- ╲  ╱
-  D
-```
+**Work backward.** For a proposed position and stated payoffs, ask what
+win rate would make expected log growth positive. That threshold tells the
+user which uncertainty could change the decision. Finding the position that
+maximizes growth is a separate question.
 
-With two slots, assigning A to the first forces B into the second, C into
-the first, D into the second and E into the first. E and A share a speaker.
-Swapping the slot names gives the same conflict. This is a graph coloring
-problem. The five-edge loop requires a third color.
+**Restore the complications.** Actual gains and losses can vary. Prices can
+jump past planned exits, and costs can erode an apparent edge. If several
+return distributions remain plausible, [robust Kelly optimization](https://web.stanford.edu/~boyd/papers/robust_kelly.html)
+compares the worst growth each position could achieve across that set.
 
-**Give the organizer a choice.** Ask which is easier to change, the timetable
-or who teaches. Offer the schedules directly.
+A useful follow-up is to ask which information the user already has.
+A report of strong earnings might confirm what the market expected.
+What did the report reveal that the price had not already reflected?
 
-| Change | Slot 1 | Slot 2 | Slot 3 |
-| --- | --- | --- | --- |
-| Keep every speaker and add a slot | A, C | B, D | E |
-| Keep two slots and arrange a substitute to remove the EA conflict | A, C, E | B, D | — |
+## Can a match identify the original?
 
-The second option assumes the substitute creates no new conflicts. Both
-schedules fit three rooms. Check room capacity, equipment and availability
-separately. The conflict graph captures simultaneous demands on speakers.
-A useful check for a revised schedule is to draw a line for each remaining
-conflict and see whether any line joins two workshops in the same slot.
+In the [Nim machine example on page 3](claude-shannon-creative-thinking-1952.pdf#page=3),
+Shannon describes a costly calculation from a given P to an unknown S.
+The reverse direction was easier. Try a value of S, calculate the implied
+P, compare it with the given P and use the difference to adjust S.
 
-## Can I recover the original from a match?
+**Apply the inversion to a new problem.** A photographer wants the exact
+number of frames on a lost contact sheet. The printer fills rows of six
+from left to right. The print record shows four rows, and the layout
+preview is still available.
 
-**Shannon's example.** In the [Nim machine, p. 3](claude-shannon-creative-thinking-1952.pdf#page=3),
-computing a required number S from the given P would take many relays.
-Shannon found the other direction easier. Try a value for S, compute the P
-it would imply, and compare it with the given P. Feedback lets the machine
-vary S until the two agree. The talk sketches the feedback loop.
-
-**Try the same inversion on a contact sheet.** A photographer needs the exact
-number of frames on a lost sheet. The printer fits six frames per row, fills
-every row before starting the next and reports four rows. You can still run
-its layout preview for any frame count.
-
-| Frames tried | Rows in preview | Decision |
+| Trial | Preview | What we learn |
 | --- | --- | --- |
-| 18 | 3 | Too few |
-| 19 | 4 | First match |
-| 20 | 4 | A second match defeats the claim that 19 is the answer |
-| 24, then 25 | 4, then 5 | The complete range is 19 through 24 |
+| 18 frames | Three rows | The fourth row requires another frame. |
+| 19 frames | Four rows | This is the smallest possible count. |
+| 20 frames | Four rows | More than one answer fits. |
+| 24 and 25 frames | Four and five rows | The largest possible count is 24. |
 
-Ask the photographer for an observation that varies *within* that range. A thumbnail shows two occupied cells in the last row.
-That gives `3 × 6 + 2 = 20`. Replay 20 and check both observations. If the
-printer allowed blank spacer cells, check the earlier rows too.
+A useful reply is “The record narrows it to 19 through 24 frames. Can you
+see how many cells are occupied in the last row?” If a thumbnail shows two,
+the first three full rows and those two frames give 20. Preview that count
+and check both the row count and the last row.
 
-## Which step brings an old edit back?
+## Why does an old edit come back?
 
-A user types A, then B. Twice you increase the autosave delay. The editor
-still sometimes shows A after both saves finish. The requirement is B both
-on screen and after reopening.
+A user types A and then B. Increasing the autosave delay twice has not
+solved the problem. Sometimes the screen returns to A after both saves.
+The user needs B to remain visible and survive reopening.
 
-**Simplify.** Replace typing with two labeled requests. Hold both replies
-until the writes finish, then release B's reply before A's. Dropping the
-second request makes every test pass by removing the race.
+**Simplify.** Send two labeled edits. Hold the replies until both writes
+finish, then deliver B's reply before A's. Record the order in which the
+writes reached storage.
 
-**Restate and decompose.** Ask where A first becomes current again. Record
-the durable write order, reply order and displayed value separately. Two
-runs can end on the same wrong screen.
+**Decompose.** The same screen can hide two different faults. Ask the
+user what they see after reopening the file, or read it from storage.
 
-| Writes committed | Replies delivered | Screen | Fresh read from storage | Next experiment |
+| Writes committed | Replies delivered | Screen | Fresh read | Next step |
 | --- | --- | --- | --- | --- |
-| A, B | B, A | A | B | Ignore stale replies in the editor and replay |
-| B, A | B, A | A | A | Enforce edit order at the write boundary and replay |
+| A, B | B, A | A | B | Ignore stale replies in the editor and replay the sequence. |
+| B, A | B, A | A | A | Enforce edit order when writing to storage and replay. |
 
-In the second run a screen-only fix can pass until the next reload. Start
-with the failing order. Then restore real typing, the original timer and the
-network. Replay both reply orders and reopen the document after each run.
-
-For the user, the most useful first question is “After you reopen the
-file, which edit do you see?” The answer helps locate the next check.
-
-## Can a tune survive a change of key?
-
-Design a three-note call that singers can start on any comfortable pitch.
-A second call must sound different. Both go up and then down, so a sketch
-of the contour gives the same symbol for both.
-
-**Analogy.** A hiker can describe a trail by changes in elevation. Moving
-the whole trail uphill preserves each signed climb. Map elevation to pitch
-in semitones and each climb to the difference between successive notes.
-
-**Generalize.** Adding any constant to all pitches cancels in each difference.
-One score now covers every transposition. Try the calls below.
-
-| Pitches | Signed steps | Verdict for the first call |
-| --- | --- | --- |
-| 60, 64, 62 | +4, −2 | Reference |
-| 65, 69, 67 | +4, −2 | Same intervals in a new key |
-| 65, 66, 64 | +1, −2 | Same contour, different call |
-
-**Where the analogy ends.** Steps omit rhythm. Restore the intended beat
-lengths and play both calls in several keys, in shuffled order. Ask
-listeners to identify the calls. Their responses tell the composer
-whether the difference survives a change of singer and key.
+In the second case, a change to the display alone could appear to work
+until the file is reopened. Restore normal typing and the original timer.
+Try both reply orders and check the screen and a fresh read each time.
