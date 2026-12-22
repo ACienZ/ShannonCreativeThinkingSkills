@@ -6,7 +6,7 @@
 
 ### 将思维方法与安装器分开
 
-[Skills CLI](../user/getting-started.md#从-github-直接安装) 可从仓库直接安装独立 Skill。用户可以手动将提示词追加到 `AGENTS.md` 或 `CLAUDE.md`，也可在首次安装时让项目安装器代为写入。手动复制的目录也包含相同的英文入口、方法、案例和香农演讲原文。客户端按需读取资料，运行 Skill 时无需启动 Node.js。
+[Skills CLI](../user/zh-CN/getting-started.md#从-github-直接安装) 可从仓库直接安装独立 Skill。用户可以手动将提示词追加到 `AGENTS.md` 或 `CLAUDE.md`，也可在首次安装时让项目安装器代为写入。手动复制的目录也包含相同的英文入口、方法、案例和香农演讲原文。客户端按需读取资料，运行 Skill 时无需启动 Node.js。
 
 [初始规划 #1](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/1) · [独立 Skill #3](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/3) · [面向用户的协作方式 #31](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/31)
 
@@ -18,9 +18,9 @@
 
 ### 按读者任务组织文档
 
-英文首页提供中文入口。用户可以分别查阅[安装步骤](../user/getting-started.md)、[使用案例](../user/overview.md)和[配置与排障](../user/configuration.md)。安装器实现、文件保护、测试和发布步骤由维护文档说明。
+根目录的两版首页和 `docs/` 下的两版目录都支持切换语言。`docs/user/en/` 和 `docs/user/zh-CN/` 使用相同的文件名，页首链接直接切换到对应页面。用户可以分别查阅[安装步骤](../user/zh-CN/getting-started.md)、[使用案例](../user/zh-CN/overview.md)和[配置与排障](../user/zh-CN/configuration.md)。维护文档统一使用中文。
 
-[使用指南 #20](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/20) · [双语入口 #29](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/29)
+[使用指南 #20](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/20) · [双语入口 #29](https://github.com/ACienZ/ShannonCreativeThinkingSkills/pull/29) · [双语用户指南 #37](https://github.com/ACienZ/ShannonCreativeThinkingSkills/issues/37)
 
 ### 由版本标签生成两种安装包
 

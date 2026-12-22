@@ -1,6 +1,6 @@
 # 版本发布与安装包验证
 
-`npx skills add` 直接从仓库的默认分支安装 Skill。[GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 为指定版本提供三个附件。`.tgz` 包含安装器和对应版本的 Skill，`.zip` 只包含独立 Skill，`SHA256SUMS` 列出两个压缩包的校验值。[安装指南](../user/getting-started.md#发布附件与校验)说明用户该下载哪个文件。
+`npx skills add` 直接从仓库的默认分支安装 Skill。[GitHub Releases](https://github.com/ACienZ/ShannonCreativeThinkingSkills/releases) 为指定版本提供三个附件。`.tgz` 包含安装器和对应版本的 Skill，`.zip` 只包含独立 Skill，`SHA256SUMS` 列出两个压缩包的校验值。[安装指南](../user/zh-CN/getting-started.md#发布附件与校验)说明用户该下载哪个文件。
 
 ## 如何确认发布状态
 
@@ -30,7 +30,7 @@
 | [package.json](../../package.json) 和 [package-lock.json](../../package-lock.json) | 包版本与锁文件中的根包版本一致。 |
 | [版本清单](../../.github/.release-please-manifest.json) | 根包 `.` 指向同一版本。 |
 | [变更日志](../../.github/CHANGELOG.md) | 新版本条目位于已有记录之前。 |
-| [英文首页](../../README.md)、[中文首页](../README.zh-CN.md)、[安装指南](../user/getting-started.md) | 三处示例都引用同一版本的 `.tgz`。 |
+| [英文首页](../../README.md)、[中文首页](../../README.zh-CN.md)、[英文安装指南](../user/en/getting-started.md)、[中文安装指南](../user/zh-CN/getting-started.md) | 四处示例都引用同一版本的 `.tgz`。 |
 
 编辑安装示例时，保留代码块前后的 `x-release-please-start-version` 和 `x-release-please-end` 标记。[打包脚本](../../scripts/release.py)会检查配置中 `extra-files` 列出的文档。
 
@@ -45,14 +45,14 @@ uv run --locked python scripts/release.py check dist/candidate
 
 `build` 生成并检查三个附件。`--install` 会额外创建临时用户目录和项目，通过 npx 安装到两个客户端，再卸载并检查残留文件。npx 可能需要联网获取依赖。`check` 复查指定目录中的附件。
 
-检查已发布版本时，先检出该版本标签，再把从 GitHub 下载的三个附件单独放进一个目录。用 `check` 指向该目录，追加 `--tag v版本号 --install`，将版本号替换为实际值。npm 包包含发布时的英文首页，即使只在主分支改过 README，也会影响逐字节比对。
+检查已发布版本时，先检出该版本标签，再把从 GitHub 下载的三个附件单独放进一个目录。用 `check` 指向该目录，追加 `--tag v版本号 --install`，将版本号替换为实际值。安装包的文件清单以发布标签为准。当前的 `.tgz` 包含中英文首页，两版首页互相链接，详细指南链接到 GitHub。主分支上的文档改动也会影响逐字节比对。
 
 ## 发布异常处理
 
 - **没出现预期的版本 PR。** 先读 `please` 日志，确认提交是否触发版本变更。如果日志显示权限不足，再检查[仓库的 Actions 权限](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests)。GitHub 把创建和批准 PR 放在同一个开关下，调整前需确认权限范围。
 - **版本 PR 等待运行检查。** 核对触发检查的提交和工作流内容，再由有权限的维护者放行该次工作流。
 - **附件缺失或校验失败。** 对照 `assets` 与 `download` 的标签、提交和文件名。临时下载错误可重跑失败作业。已有同名附件时先比对内容，保留原标签和发布记录。
-- **用户需要退回旧版。** 使用已核验的旧版 `.tgz` 执行 [update](../user/getting-started.md#更新到新版本)。仓库通过修复 PR 发布后续版本。
+- **用户需要退回旧版。** 使用已核验的旧版 `.tgz` 执行 [update](../user/zh-CN/getting-started.md#更新到新版本)。仓库通过修复 PR 发布后续版本。
 
 ## 公共 npm 发布
 

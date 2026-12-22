@@ -1,6 +1,6 @@
 # Shannon Thinking
 
-English · [简体中文](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/README.zh-CN.md)
+English · [简体中文](README.zh-CN.md)
 
 Shannon Thinking is a skill for AI agents based on the six problem-solving methods Claude Shannon presented in his 1952 talk [*Creative Thinking*](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf).
 
@@ -59,7 +59,7 @@ Download `shannon-thinking-<version>.zip` from **Assets** on [GitHub Releases](h
 
 This prompt asks your agent to use Shannon Thinking when a task is unfamiliar, constraints compete, or repeated attempts fail.
 
-Append the prompt to the file for your client and installation scope. Create the file if needed. If your project uses custom instructions, [check which file your client reads](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/configuration.md#提示词写入哪个文件) first. Skip this step if the installer already added the prompt.
+Append the prompt to the file for your client and installation scope. Create the file if needed. If your project uses custom instructions, [check which file your client reads](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/en/configuration.md#where-the-installer-writes-the-prompt) first. Skip this step if the installer already added the prompt.
 
 | Client | Current project | All your projects |
 | --- | --- | --- |
@@ -111,12 +111,11 @@ To pursue the ranking idea, you could ask the agent to investigate further.
 
 > How do researchers rank trading opportunities? How do investment firms use rankings? Which methods turn ranks into probabilities of profit? If I only have price histories and earnings reports, what could I try and what data would I still need? Link to papers, technical documentation, or public implementations.
 
-The [full example in Chinese](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md#从六种方法到四条研究路线) shows how the six methods combine into four lines of research.
+The [full example](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/en/overview.md#four-lines-of-research) shows how the six methods combine into four lines of research.
 
 ## Documentation
 
-The detailed guides are available in Simplified Chinese.
-
-- [Installation, updates, and removal](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/getting-started.md)
-- [User guide and worked example](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/overview.md)
-- [Installer settings and troubleshooting](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/configuration.md)
+- [Documentation index](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/README.md)
+- [Installation, updates, and removal](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/en/getting-started.md)
+- [User guide and worked example](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/en/overview.md)
+- [Installer settings and troubleshooting](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/user/en/configuration.md)

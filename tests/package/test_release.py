@@ -9,6 +9,13 @@ import pytest
 
 from scripts import release
 
+INSTALL_GUIDES = (
+    "README.md",
+    "README.zh-CN.md",
+    "docs/user/en/getting-started.md",
+    "docs/user/zh-CN/getting-started.md",
+)
+
 
 def test_tag_requires_the_recorded_release(monkeypatch):
     version = release.check_version(None)
@@ -36,23 +43,22 @@ def test_release_paths_and_installation_guides():
     config = release.read_json(release.CONFIG)["packages"]["."]
     assert config["changelog-path"] == ".github/CHANGELOG.md"
     assert (release.ROOT / config["changelog-path"]).is_file()
-    assert set(config["extra-files"]) == {
-        "README.md", "docs/README.zh-CN.md", "docs/user/getting-started.md",
-    }
+    assert set(config["extra-files"]) == set(INSTALL_GUIDES)
 
 
-def test_outdated_chinese_example_fails_release_check(tmp_path, monkeypatch):
+@pytest.mark.parametrize("guide", INSTALL_GUIDES)
+def test_outdated_example_fails_release_check(tmp_path, monkeypatch, guide):
     version = release.check_version(None)
-    guide = "docs/README.zh-CN.md"
     for name in ("package.json", "package-lock.json", release.CONFIG, release.MANIFEST,
-                 "README.md", guide, "docs/user/getting-started.md"):
+                 *INSTALL_GUIDES):
         target = tmp_path / name
         target.parent.mkdir(exist_ok=True, parents=True)
         text = (release.ROOT / name).read_text()
         target.write_text(text.replace(f"-{version}.tgz", "-0.0.0.tgz") if name == guide else text)
     monkeypatch.setattr(release, "ROOT", tmp_path)
-    with pytest.raises(ValueError, match="README.zh-CN.md"):
+    with pytest.raises(ValueError) as error:
         release.check_version(f"v{version}")
+    assert guide in str(error.value)
 
 
 def mock_tarball(target: Path, extra=False):
