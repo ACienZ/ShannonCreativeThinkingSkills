@@ -1,7 +1,7 @@
-# Finding a different next move
+# Choosing a useful perspective
 
-Choose the obstacle you recognize. Each section starts with an idea from
-the talk and ends with a practical check for an agent.
+Use the user's sticking point to choose a method. Give them the observation,
+example or question that makes the next step clearer.
 
 ## Simplification
 
@@ -63,7 +63,9 @@ then translate that solution back.
 
 Identify which relationships make the borrowed solution work. Pick a
 difference that could break one of them and test it in the target setting.
-A familiar name or shape alone gives little evidence.
+In the [workshop schedule](cases.md#would-renting-another-room-fix-the-schedule),
+coloring a graph resolves shared speakers. Counting workshops per slot
+checks the separate limit on rooms.
 
 ## Source
 
@@ -73,11 +75,11 @@ Bell Labs, March 20, 1952 ([online copy](https://oandre.gal/files/2025/05/Creati
 [Page 2](claude-shannon-creative-thinking-1952.pdf#page=2) covers simplification,
 related solved problems (analogy), restatement and generalization.
 [Page 3](claude-shannon-creative-thinking-1952.pdf#page=3) continues generalization
-and gives structural analysis and inversion. Shannon offers no fixed sequence
-or measured success rate.
+and gives structural analysis and inversion.
 
-The workflow, depth levels, triggers, checks and recovery rules are modern
-adaptations. Two later commentaries inform the exercises.
+The guidance for working with users, depth levels, triggers, checks and
+recovery rules are modern adaptations. Two later commentaries inform
+the exercises.
 
 - [Robert Gallager, section 3](https://www.itsoc.org/sites/default/files/2021-01/NITS-Dec2019_web.pdf#page=11)
   explains why finding a useful split is itself creative work. In the editor

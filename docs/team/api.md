@@ -1,10 +1,10 @@
 # 模块职责与内部接口
 
-核心 Skill、安装器和实验工具各自独立。安装器负责复制 Skill 及管理客户端指令，实验工具在临时项目中加载副本。用户运行 Skill 时不依赖这两个模块。
+安装器复制 Skill，并按用户选择维护客户端指令。安装完成后，客户端直接加载本地 Skill。
 
 ## 独立 Skill
 
-客户端根据 [SKILL.md](../../skills/shannon-thinking/SKILL.md) 的名称和描述发现 Skill，显式调用或自动选择后加载正文。入口引导 Agent 根据任务选择探索深度、执行并验证。已有约束和工具权限仍由客户端及用户决定。
+客户端根据 [SKILL.md](../../skills/shannon-thinking/SKILL.md) 的名称和描述发现 Skill，显式调用或自动选择后加载正文。入口引导 Agent 找出用户要做的决定，选择适合的方法，解释可借用的知识并完成请求。已有约束和工具权限仍由客户端及用户决定。
 
 [方法](../../skills/shannon-thinking/references/methods.md)、[案例](../../skills/shannon-thinking/references/cases.md)和[演讲原文](../../skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf)通过相对路径访问。分发时必须保留四个文件的目录关系。Skill 本身不写入安装配置。
 
@@ -31,9 +31,3 @@
 
 - **更新** 沿用已记录的选项，使用当前安装包中的文件。指令位置改变时暂停，切换选项需卸载后重新安装。
 - **卸载** 仅移除原位置中内容匹配的受管文件与指令段。保留原有文件、标记外修改、新增覆盖规则及非空目录。
-
-## 实验工具
-
-[固定题库](../../tests/behavior/README.md)与[单题评测](../../tests/skill_eval/README.md)共用临时项目和客户端事件检查。提问版与混合版只改临时副本。
-
-单题评测输入 Markdown 题面和 TOML 配置，可单独提供仅供评审查阅的材料。每个批次在 `tests/skill_eval/runs/` 下保存快照、逐次记录、`report.md` 和 `answers.md`。完成筛选或对照返回 0，会话中断返回 1，配置或环境检查失败返回 2。

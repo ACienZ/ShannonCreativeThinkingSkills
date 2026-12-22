@@ -11,12 +11,10 @@ wheels/
 # Virtual environments
 .venv
 
-# Private run artifacts, including visible agent answers
-/tests/behavior/runs/
-/tests/skill_eval/runs/
-/tests/skill_eval/question.md
-/tests/skill_eval/criteria.md
-/tests/skill_eval/config.local.toml
+# Local experiments
+/docs/team/experiments/
+/tests/behavior/
+/tests/skill_eval/
 
 # macOS
 .DS_Store

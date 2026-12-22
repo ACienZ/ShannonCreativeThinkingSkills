@@ -61,7 +61,7 @@ def mock_tarball(target: Path, extra=False):
         for path in release.package_files():
             archive.add(path, arcname="package/" + path.relative_to(release.ROOT).as_posix())
         if extra:
-            item = tarfile.TarInfo("package/tests/behavior/runs/notes.txt")
+            item = tarfile.TarInfo("package/tests/notes.txt")
             item.size = 1
             archive.addfile(item, io.BytesIO(b"x"))
 
