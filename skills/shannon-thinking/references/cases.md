@@ -1,7 +1,48 @@
-# When a plausible answer survives the wrong test
+# Helping someone use a different perspective
 
-Only the Nim account comes from the talk. The three exercises use invented
-data. Pick the one that matches the uncertainty.
+Choose the example closest to the user's question. The Nim machine comes
+from Shannon's talk. The other situations are illustrative.
+
+## Would renting another room fix the schedule?
+
+**An organizer asks.** “We have three rooms and two time slots for five
+workshops, A through E. Each needs one room for one full slot. The pairs AB,
+BC, CD, DE and EA share speakers. Could another room solve this?”
+
+**Start with the decision.** “Keep the room budget for now. Even with an
+empty room, a speaker cannot teach two workshops at once.”
+
+**Borrow a method from map coloring.** On a map, neighboring regions need
+different colors. Here each workshop is a region, a shared speaker makes
+two regions neighbors, and each color represents a **time slot**. Connect
+the conflicts. They form a loop.
+
+```text
+A ── B
+│    │
+E    C
+ ╲  ╱
+  D
+```
+
+With two slots, assigning A to the first forces B into the second, C into
+the first, D into the second and E into the first. E and A share a speaker.
+Swapping the slot names gives the same conflict. This is a graph coloring
+problem. The five-edge loop requires a third color.
+
+**Give the organizer a choice.** Ask which is easier to change, the timetable
+or who teaches. Offer the schedules directly.
+
+| Change | Slot 1 | Slot 2 | Slot 3 |
+| --- | --- | --- | --- |
+| Keep every speaker and add a slot | A, C | B, D | E |
+| Keep two slots and arrange a substitute to remove the EA conflict | A, C, E | B, D | — |
+
+The second option assumes the substitute creates no new conflicts. Both
+schedules fit three rooms. Check room capacity, equipment and availability
+separately. The conflict graph captures simultaneous demands on speakers.
+A useful check for a revised schedule is to draw a line for each remaining
+conflict and see whether any line joins two workshops in the same slot.
 
 ## Can I recover the original from a match?
 
@@ -9,8 +50,7 @@ data. Pick the one that matches the uncertainty.
 computing a required number S from the given P would take many relays.
 Shannon found the other direction easier. Try a value for S, compute the P
 it would imply, and compare it with the given P. Feedback lets the machine
-vary S until the two agree. The talk sketches this loop without giving a
-circuit or a formula for that calculation.
+vary S until the two agree. The talk sketches the feedback loop.
 
 **Try the same inversion on a contact sheet.** A photographer needs the exact
 number of frames on a lost sheet. The printer fits six frames per row, fills
@@ -24,11 +64,9 @@ its layout preview for any frame count.
 | 20 | 4 | A second match defeats the claim that 19 is the answer |
 | 24, then 25 | 4, then 5 | The complete range is 19 through 24 |
 
-The preview can now tell you nothing more. Ask for evidence that varies
-*within* that range. A thumbnail shows two occupied cells in the last row.
+Ask the photographer for an observation that varies *within* that range. A thumbnail shows two occupied cells in the last row.
 That gives `3 × 6 + 2 = 20`. Replay 20 and check both observations. If the
-printer allowed blank spacer cells, check the earlier rows too. Without that
-check, the exact count remains open.
+printer allowed blank spacer cells, check the earlier rows too.
 
 ## Which step brings an old edit back?
 
@@ -53,6 +91,9 @@ In the second run a screen-only fix can pass until the next reload. Start
 with the failing order. Then restore real typing, the original timer and the
 network. Replay both reply orders and reopen the document after each run.
 
+For the user, the most useful first question is “After you reopen the
+file, which edit do you see?” The answer helps locate the next check.
+
 ## Can a tune survive a change of key?
 
 Design a three-note call that singers can start on any comfortable pitch.
@@ -73,6 +114,6 @@ One score now covers every transposition. Try the calls below.
 | 65, 66, 64 | +1, −2 | Same contour, different call |
 
 **Where the analogy ends.** Steps omit rhythm. Restore the intended beat
-lengths and play both calls in several keys, in shuffled order. The table
-establishes different intervals. Only a listening trial can tell you whether
-the intended audience reliably distinguishes the calls.
+lengths and play both calls in several keys, in shuffled order. Ask
+listeners to identify the calls. Their responses tell the composer
+whether the difference survives a change of singer and key.

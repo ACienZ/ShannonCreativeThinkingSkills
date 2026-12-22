@@ -2,9 +2,11 @@
 
 English · [简体中文](https://github.com/ACienZ/ShannonCreativeThinkingSkills/blob/main/docs/README.zh-CN.md)
 
-Shannon Thinking is an Agent Skill for **Codex** and **Claude Code**. Use it when a problem is unfamiliar, constraints conflict, or the same fix keeps failing.
+Shannon Thinking helps you work through a difficult problem with **Codex** or **Claude Code**. Describe where you're stuck. The agent can draw on a related problem from another field, explain why its solution fits, and help you decide what to try.
 
-The skill helps the agent isolate a small example, try a different approach, and check the result against the original requirements. It draws on six methods from Claude Shannon’s 1952 talk [Creative Thinking](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) — simplification, restatement, generalization, decomposition, inversion, and analogy.
+For example, five workshops keep clashing. Would renting another room help? [Treat the schedule like a map-coloring problem](#scheduling-five-workshops) and you can see which change would actually resolve the conflict.
+
+The skill draws on six methods from Claude Shannon’s 1952 talk [Creative Thinking](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf) — simplification, restatement, generalization, decomposition, inversion, and analogy.
 
 ## Installation
 
@@ -36,27 +38,27 @@ Review the file paths and enter `y` to install.
 
 ## Usage
 
-Start a new session in your project. Here is a debugging task you can try in either client.
+Start a new session in your project. To request the skill directly, begin your message with `$shannon-thinking` in Codex or `/shannon-thinking` in Claude Code. If you added the optional instruction, you can describe the problem in your own words and let the agent choose.
 
-**Codex**
-
-```text
-$shannon-thinking Our daily report drops orders. The deduplication key
-joins customer ID and order ID with a colon. Both IDs can contain colons.
-Reproduce and fix the bug. Verify that we keep the first copy of each
-order and preserve the input order.
-```
-
-**Claude Code**
+### Scheduling five workshops
 
 ```text
-/shannon-thinking Our daily report drops orders. The deduplication key
-joins customer ID and order ID with a colon. Both IDs can contain colons.
-Reproduce and fix the bug. Verify that we keep the first copy of each
-order and preserve the input order.
+$shannon-thinking We have three rooms and two time slots for five workshops.
+Each workshop takes one room for a full slot. The pairs AB, BC, CD, DE and EA
+each share a speaker. Would renting another room help?
+Show me how to check the schedule and what we could change.
 ```
 
-For a minimal test, use `("c:a", "b")`, `("c", "a:b")`, and a repeat of the first record. Both distinct orders produce the key `c:a:b`. A correct fix keeps the first two records in order and drops the repeat.
+**Keep the room budget.** The constraint is speaker availability. Think of coloring a map. Workshops are regions, shared speakers make two regions neighbors, and colors stand for time slots.
+
+Start A in slot 1. Then B needs slot 2, C needs 1, D needs 2, and E needs 1. That puts A and E in the same slot with the same speaker. Swapping the names of the two slots leaves the conflict in place.
+
+| What you can change | Slot 1 | Slot 2 | Slot 3 |
+| --- | --- | --- | --- |
+| Keep every speaker and add a time slot | A, C | B, D | E |
+| Keep two slots and find a substitute who removes the A–E conflict | A, C, E | B, D | — |
+
+To check a revised schedule, verify that every pair sharing a speaker is split across slots and that each slot fits the three rooms.
 
 ## User guides
 

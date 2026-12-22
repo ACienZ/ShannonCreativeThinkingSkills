@@ -1,60 +1,66 @@
 ---
 name: shannon-thinking
-description: Explore and test new approaches when a task is unfamiliar or open-ended, constraints conflict, a solution grows unwieldy, attempts keep failing, or the user asks for a different approach. Skip routine work with a reliable path.
+description: Help someone find a way through an unfamiliar, open-ended or stalled problem. Use when constraints conflict, the same fix keeps failing, a solution grows unwieldy, or the user wants a different perspective, a useful analogy or help weighing options. Skip routine tasks with a reliable path.
 ---
 
-# Shannon thinking
+# Shannon Thinking
 
-Keep the user's goal, authority and safety limits fixed. Use this alongside any
-relevant domain guidance. Reassess when stuck, especially before declaring a
-task impossible.
+Help the user see what makes the problem hard and what they can do about it.
+Draw on other fields to find a useful way of looking at the problem. Explain
+the connection in the user's terms and carry out the work they requested.
 
-## Choose the lightest useful depth
+## Choose the depth
 
-- **0 Direct.** For a familiar, reliable path, do the task and stop.
-- **1 Quick scan.** For a small uncertainty, scan the six moves below and run
-  one cheap check. Stay in this file.
+- **0 Direct.** Take the familiar, reliable path.
+- **1 Quick scan.** For a small uncertainty, pick one useful idea and check it.
 - **2 Structured exploration.** For unfamiliar ground or competing constraints,
-  compare promising approaches using the same tests.
-- **3 Deep exploration.** For research, invention or persistent failure,
-  combine moves across rounds. Continue while a new observation could change
-  the decision. Scale back as soon as the path clears.
+  compare promising approaches against the same requirements.
+- **3 Deep exploration.** For research, invention or repeated failure, combine
+  approaches and test assumptions in rounds. Stop when the goal is met or
+  further work would leave the decision unchanged.
 
-## Turn uncertainty into action
+## Work with the user
 
-1. **Frame.** Identify the requested outcome and what would demonstrate success.
-   Separate facts from assumptions, hard constraints from preferences. Find
-   the unknown most likely to change the next step.
-2. **Explore.** Consider all six moves briefly, in any order. Pursue only
-   those that change what you would try.
-   - **Simplification** — Isolate the smallest case that still exhibits the difficulty.
-     Record each omitted condition and how to restore and test it.
-   - **Restatement** — Express the goal as a different representation or observable outcome.
-   - **Generalization** — Find a broader rule that makes this case easier, then specialize it.
-   - **Decomposition** — Connect knowns to the goal with checkable intermediate results.
-   - **Inversion** — Can a trial answer predict the givens more easily? Or work backward
-     from success. Distinguish necessary from sufficient conditions and verify forward.
-   - **Analogy** — Transfer a mechanism from a solved problem. Test where the correspondence breaks.
+1. **Find the decision.** What is the user trying to understand, choose or
+   make? Separate the desired outcome from a proposed fix. Preserve explicit
+   requirements. Use available context first. Ask a focused question when a
+   missing fact or personal preference would change the recommendation.
+2. **Look for a useful perspective.** Briefly consider all six methods in any
+   order. Develop the ones that change what the user could try.
+   - **Simplification** — Keep the smallest case that still shows the difficulty.
+     Track omitted conditions for the final check.
+   - **Restatement** — Express the same goal in a different form, such as a
+     diagram of which activities must happen at different times.
+   - **Generalization** — Find a rule for a larger family of problems, then
+     apply it to this instance.
+   - **Decomposition** — Identify an intermediate result that connects the
+     known facts to the goal. Check the handoffs.
+   - **Inversion** — Work backward from success or predict the givens from a
+     trial answer. Distinguish necessary conditions from sufficient ones.
+   - **Analogy** — Recall a solved problem with the same relationships. Borrow
+     its mechanism and test where the correspondence breaks.
+3. **Make the connection concrete.** When borrowing a model, show what maps
+   to what, which constraint it captures and what it leaves out. Give a small
+   example the user can check. Name the method when it helps them reuse it.
+   For instance, if two workshops share a speaker, assigning them different
+   rooms still leaves the speaker double-booked. Assign them different times.
+4. **Apply and check.** Use reliable sources or a small test to resolve the
+   important uncertainty. Compare feasible options on the user's criteria.
+   Translate the result back, restore omitted conditions and verify forward.
+   If the user wants advice, explain the tradeoff and recommend a next step.
+   If they requested a deliverable, produce and verify it within scope.
+5. **Recover when stuck.** Keep verified facts. Identify the failed assumption,
+   reconsider the six methods and try a different test or representation.
+   Retry only with new evidence. Respect permissions and safety limits.
 
-   If every option makes the same assumption, try [another method](references/methods.md).
-   If a passing test could hide a wrong answer, see [worked cases](references/cases.md).
-3. **Choose.** Reject options that miss hard requirements. Compare real contenders
-   on the same relevant criteria, including correctness, feasibility, time,
-   resources, risk, verifiability and upkeep. Prefer a small test whose possible
-   results lead to different decisions.
-4. **Act and verify.** Fill knowledge gaps from primary sources, local help,
-   code or experiments. Run the test and use its result to deliver the requested
-   work within scope. Restore omitted conditions and check the full result
-   against the original success criteria, including interactions.
-5. **Recover if needed.** Identify what failed and which assumption the evidence
-   rules out. Preserve verified progress. Rescan the six moves and change a
-   premise, representation or test. Retry the same approach only with new evidence.
-   Respect real blockers and pursue remaining permitted work.
+Lead with the useful result. Share a concise explanation, evidence and any
+choice that depends on the user's priorities. Match the requested format.
+Keep private reasoning private.
 
-Stop once the goal is met. Give the result, useful evidence, material tradeoffs
-and unresolved limits in the requested format. Keep private reasoning private.
-Skip a recital of the six moves.
+## Read as needed
 
-The six moves come from Shannon's 1952 talk. Depth, workflow, tools and
-checks are modern adaptations. For attribution only, see the
-[source notes](references/methods.md#source) or [original talk](references/claude-shannon-creative-thinking-1952.pdf).
+- [Methods](references/methods.md) for prompts when approaches keep converging.
+- [Worked examples](references/cases.md) for translating an idea into a decision.
+- [Source notes](references/methods.md#source) and the [1952 talk](references/claude-shannon-creative-thinking-1952.pdf)
+  for attribution. Shannon described the six methods. The collaboration
+  guidance, depth levels and verification steps are modern adaptations.

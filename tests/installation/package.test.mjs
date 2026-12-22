@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { version } from '../../installer/layout.mjs';
+import { NAME, trigger, version } from '../../installer/layout.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
@@ -31,6 +31,8 @@ test('npm exposes one executable and only the selected installer and Skill files
   ].sort());
 });
 
-test('the short instruction matches the version tested in the first comparison', () => {
-  assert.equal(read('installer/trigger.md'), read('tests/behavior/instructions/trigger.md'));
+test('the optional instruction names the bundled skill', () => {
+  const metadata = read(`skills/${NAME}/SKILL.md`).split('---')[1];
+  assert.ok(metadata.split(/\r?\n/).includes(`name: ${NAME}`));
+  assert.ok(trigger.includes('`' + NAME + '`'));
 });

@@ -8,7 +8,7 @@
 
 | 作业 | 触发条件 | 核验内容 |
 | --- | --- | --- |
-| `checks` | 每次推送至主分支 | 复用[常规检查](../../.github/workflows/ci.yml)，运行 Python 和 Node 测试，构建并试装。无需模型账号。 |
+| `checks` | 每次推送至主分支 | 复用[常规检查](../../.github/workflows/ci.yml)，运行 Python 和 Node 测试，构建并试装。 |
 | `please` | 常规检查成功 | [Release Please](https://github.com/googleapis/release-please-action) 根据[配置](../../.github/release-please-config.json)和提交历史判断是否需要发布，维护版本 PR。仅测试或文档改动通常不触发版本更新。 |
 | `candidate` | 生成或更新版本 PR | 直接检查版本分支，避免依赖机器人创建 PR 后的二次触发。由维护者审阅并合并版本 PR。 |
 | `assets` | 版本 PR 合并后，Release Please 创建标签与 Release | 核对标签的目标提交，按该提交构建并上传三个附件。 |
