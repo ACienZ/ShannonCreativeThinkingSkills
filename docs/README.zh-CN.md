@@ -4,7 +4,7 @@
 
 Shannon Thinking 是一款面向 AI Agent 的 Skill，核心是克劳德·香农在 1952 年演讲[《Creative Thinking》](../skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf)中介绍的六种思维方法。
 
-面对复杂问题，Agent 可以帮你理清关键条件，换一种更容易求解的问法，再把目标拆成可以逐步完成的任务。遇到陌生难题，它还可以从个案中找出普遍规律，借用其他领域的解法，或从期望的结果倒推需要满足的条件。
+其旨在借助 Agent 的跨领域知识，帮助用户抓住复杂问题的关键，发现不同问题背后的共同规律，找到原先未曾考虑的解决思路。
 
 [安装](#安装) · [使用指南](user/overview.md) · [配置与排障](user/configuration.md)
 

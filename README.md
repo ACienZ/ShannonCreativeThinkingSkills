@@ -4,7 +4,7 @@ English · [简体中文](https://github.com/ACienZ/ShannonCreativeThinkingSkill
 
 Shannon Thinking is a skill for AI agents built around the six problem-solving methods Claude Shannon described in his 1952 talk [*Creative Thinking*](skills/shannon-thinking/references/claude-shannon-creative-thinking-1952.pdf).
 
-An agent can help you isolate the constraints that matter, rephrase a vague goal, and break it into questions you can tackle individually. When the problem is unfamiliar, it can look for a general rule, borrow a solution from another field, or work backward from the outcome you want to identify missing steps.
+It aims to draw on an agent’s knowledge across disciplines to help you identify what matters most in a complex problem, spot patterns shared by seemingly unrelated problems, and uncover approaches you might otherwise overlook.
 
 [Installation](#installation) · [Usage](#usage) · [User guides](#user-guides)
 
